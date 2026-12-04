@@ -1,6 +1,5 @@
 ---
 import type { SiteCopy } from '../i18n/types';
-import Section from './Section.astro';
 
 interface Props {
   copy: SiteCopy;
@@ -9,32 +8,67 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<Section id="faq" ariaLabel={copy.faq.heading}>
-  <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
-      {copy.faq.eyebrow}
-    </p>
-    <h2 class="section-h2 reveal mt-3 text-balance text-text">
-      {copy.faq.heading}
-    </h2>
-  </div>
-
-  <div class="glass liquid-edge mx-auto mt-12 max-w-[840px] divide-y divide-white/[0.1] overflow-hidden">
-    {copy.faq.items.map((item) => (
-      <details class="group px-6 py-5 sm:px-8">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-text select-none hover:text-white">
-          <span>{item.q}</span>
-          <span
-            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.06] text-text-secondary transition-transform duration-200 group-open:rotate-45"
-            aria-hidden="true"
-          >
-            +
-          </span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-          {item.a}
+<!-- Warm Bone Editorial Hairline Split FAQ (Andrew.cards #faq craft) -->
+<section id="faq" aria-label={copy.faq.heading} class="border-t border-[#c9c3b7] bg-[#e9e7e4] py-16 text-[#161e2e] sm:py-24">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <div class="lg:sticky lg:top-24 lg:col-span-4">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
+          {copy.faq.eyebrow}
         </p>
-      </details>
-    ))}
+        <h2 data-word-blur class="section-h2 font-editorial mt-3 text-[#161e2e]">
+          {copy.faq.heading}
+        </h2>
+      </div>
+
+      <div class="border-t border-[#c9c3b7] lg:col-span-8">
+        {copy.faq.items.map((item, idx) => (
+          <details class="faq-item group border-b border-[#c9c3b7]">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-[#161e2e] select-none transition-colors hover:text-[#0b101b] sm:py-6 sm:text-[17px]">
+              <span class="flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] font-semibold text-[#525866]">0{idx + 1}</span>
+                <span>{item.q}</span>
+              </span>
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#161e2e]/20 text-[#161e2e] transition-transform duration-300 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <div class="faq-body pb-6 pl-7 text-sm leading-relaxed text-[#464e61] sm:text-[15px]">
+              {item.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
   </div>
-</Section>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] .faq-body {
+    animation: faq-fade 240ms var(--ease-apple-expo);
+  }
+
+  @keyframes faq-fade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item[open] .faq-body {
+      animation: none;
+    }
+  }
+</style>

@@ -104,21 +104,21 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
         <Compare copy={copy} />
       </div>
 
-      <div data-theme-band="dark" class="border-t border-white/[0.06]">
-        <Trust copy={copy} />
-      </div>
-
       <div data-theme-band="bone" class="theme-light band-bone">
+        <Trust copy={copy} />
         <OrbitalShowcase copy={copy} />
       </div>
 
       <div data-theme-band="dark">
         <DevelopersCorner copy={copy} />
+      </div>
+
+      <div data-theme-band="bone" class="theme-light band-bone">
         <AuthorNote copy={copy} />
         <FAQ copy={copy} />
       </div>
 
-      <div data-theme-band="white" class="theme-light band-white">
+      <div data-theme-band="dark">
         <DownloadCTA
           copy={copy}
           releaseTag={release.tag}
@@ -140,6 +140,8 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       import { initAnalyticsListeners } from '../scripts/analytics';
       import { initDownloadExperience } from '../scripts/download';
       import { initHeroUnfold } from '../scripts/hero-unfold';
+      import { initVolumetricRays } from '../scripts/volumetric-rays';
+      import { initCinemaScroll } from '../scripts/cinema-scroll';
       import { initAppleMotion } from '../scripts/apple-motion';
       import { initOrbitalShowcase } from '../scripts/orbital-showcase';
       import { initGroundingDemo } from '../scripts/grounding-demo';
@@ -153,6 +155,8 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       initAnalyticsListeners();
       initDownloadExperience();
       initHeroUnfold();
+      initVolumetricRays();
+      initCinemaScroll();
       initAppleMotion();
       initOrbitalShowcase();
       initGroundingDemo();

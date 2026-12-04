@@ -16,19 +16,19 @@ const switchHref = `${base}${copy.footer.switchLangHref}`;
 const appHref = `${base}app/`;
 ---
 
-<footer class="theme-light band-light border-hairline border-t py-10 text-sm text-text-muted">
+<footer class="border-t border-white/[0.1] bg-[#020812] py-10 text-xs text-[#a8b0be] sm:text-sm">
   <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2.5 text-[#f8f3ef]/85">
       <Image src={iconImg} alt="BetterMe" width={44} height={44} class="h-5 w-5 rounded" />
       <span>{copy.footer.copyright}</span>
     </div>
 
-    <div class="flex flex-wrap items-center justify-center gap-5">
+    <div class="flex flex-wrap items-center justify-center gap-6">
       <a
         href="https://github.com/nanfengovo/better-me-site"
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-text"
+        class="transition-colors hover:text-white"
       >
         {copy.footer.github}
       </a>
@@ -37,12 +37,14 @@ const appHref = `${base}app/`;
         data-changelog-link
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-text"
+        class="transition-colors hover:text-white"
       >
         {copy.footer.changelog}
       </a>
-      <a href={appHref} data-try-online-source="footer" class="hover:text-text">{copy.footer.tryOnline}</a>
-      <a href={switchHref} class="font-medium text-accent hover:underline">
+      <a href={appHref} data-try-online-source="footer" class="transition-colors hover:text-white">
+        {copy.footer.tryOnline}
+      </a>
+      <a href={switchHref} class="font-medium text-[#c9c3b7] underline decoration-[#c9c3b7]/40 underline-offset-4 hover:text-white">
         {copy.footer.switchLang}
       </a>
     </div>

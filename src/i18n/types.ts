@@ -20,12 +20,17 @@ export interface SiteCopy {
     switchLang: string;
     switchLangHref: string;
     cmdHint: string;
+    menuOpen: string;
+    menuClose: string;
+    drawerCaption: string;
   };
   hero: {
     eyebrow: string;
     titleLine1: string;
     titleLine2: string;
     subtitle: string;
+    switchThemeNight: string;
+    switchThemeDawn: string;
     primaryCtaMacArm: string;
     primaryCtaMacIntel: string;
     primaryCtaWin: string;

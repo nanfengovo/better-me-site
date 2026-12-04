@@ -1,135 +1,259 @@
 ---
+import { Picture } from 'astro:assets';
 import type { SiteCopy } from '../i18n/types';
-import Section from './Section.astro';
+import inventoryImg from '../assets/media/inventory-factbase.png';
+import resumeDesignImg from '../assets/media/04-resume-design.png';
+import writingCopilotImg from '../assets/media/03-writing-copilot.png';
 
 interface Props {
   copy: SiteCopy;
 }
 
 const { copy } = Astro.props;
+const slideImages = [inventoryImg, resumeDesignImg, writingCopilotImg];
+const diagramSteps = [
+  { num: '01', label: copy.trust.diagram.step1 },
+  { num: '02', label: copy.trust.diagram.step2Title },
+  { num: '03', label: copy.trust.diagram.step3 },
+  { num: '04', label: copy.trust.diagram.step4Title },
+  { num: '05', label: copy.trust.diagram.step5 },
+];
 ---
 
-<Section id="trust" ariaLabel={copy.trust.heading}>
-  <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
-      {copy.trust.eyebrow}
-    </p>
-    <h2 class="section-h2 reveal mt-3 text-balance text-text">
-      {copy.trust.heading}
-    </h2>
-    <p class="lead reveal mt-4 text-pretty">
-      {copy.trust.subheading}
-    </p>
-  </div>
+<!-- 50/50 Sticky Curtain-Wipe Scroll Stage (Andrew.cards #concierge choreography) -->
+<section
+  id="trust"
+  aria-label={copy.trust.heading}
+  data-trust-stage
+  data-active-beat="0"
+  class="trust-concierge relative bg-[#e9e7e4] text-[#161e2e]"
+>
+  <!-- Desktop Sticky Scroll Track (240svh -> 3 silky curtain-wipe beats) -->
+  <div data-trust-track class="hidden lg:block lg:h-[245svh]">
+    <div class="sticky top-0 grid h-[100svh] grid-cols-12 overflow-hidden border-b border-[#161e2e]/10">
+      <!-- Left 50%: Warm Bone Editorial Column -->
+      <div class="col-span-6 flex flex-col justify-between px-10 pt-24 pb-12 xl:px-16">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
+            {copy.trust.eyebrow}
+          </p>
+          <h2 data-word-blur class="section-h2 font-editorial mt-3 text-[#161e2e]">
+            {copy.trust.heading}
+          </h2>
+          <p class="mt-4 max-w-[480px] text-sm leading-relaxed text-[#4b5263] xl:text-base">
+            {copy.trust.subheading}
+          </p>
 
-  <!-- Evidence-Grounding Pipeline Diagram with Glowing Particle -->
-  <div class="scroll-zoom glass liquid-edge relative mt-12 p-6 sm:p-10">
-    <!-- Desktop SVG Path + Animated Light Dot (hidden on mobile) -->
-    <div class="pointer-events-none absolute inset-x-10 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden="true">
-      <svg viewBox="0 0 1000 20" class="h-5 w-full overflow-visible" fill="none">
-        <path
-          d="M 40 10 L 960 10"
-          stroke="rgba(255, 255, 255, 0.15)"
-          stroke-width="1.5"
-          stroke-dasharray="4 4"
-        />
-      </svg>
-      <span class="trust-flow-dot"></span>
-    </div>
-
-    <div class="relative z-10 grid items-center gap-4 lg:grid-cols-5">
-      <!-- Step 1 -->
-      <div class="rounded-2xl border border-white/[0.14] bg-[#0b0f15]/90 p-4 text-center">
-        <div class="font-mono text-xs font-semibold text-text-muted">01</div>
-        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step1}</div>
-      </div>
-
-      <!-- Step 2: FactBase split -->
-      <div class="rounded-2xl border border-accent/35 bg-[#0b0f15]/95 p-4">
-        <div class="text-center font-mono text-xs font-bold tracking-wide text-accent">
-          {copy.trust.diagram.step2Title}
-        </div>
-        <div class="mt-2.5 space-y-2 font-mono text-[11px] font-medium">
-          <div class="rounded-lg border border-success/35 bg-success-soft px-2.5 py-1.5 text-success">
-            {copy.trust.diagram.step2Verified}
-          </div>
-          <div class="rounded-lg border border-warning-border bg-warning-soft px-2.5 py-1.5 text-warning">
-            {copy.trust.diagram.step2Pending}
+          <!-- Compact Editorial 5-Node Proof Flow -->
+          <div class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 border-y border-[#161e2e]/12 py-3.5 text-[11px] font-medium text-[#3b4252]">
+            {diagramSteps.map((s, idx) => (
+              <span class="inline-flex items-center gap-1.5">
+                <span class="font-mono text-[10px] font-semibold text-[#161e2e]">{s.num}</span>
+                <span>{s.label}</span>
+                {idx < diagramSteps.length - 1 && (
+                  <span class="ml-1 text-[#161e2e]/30" aria-hidden="true">→</span>
+                )}
+              </span>
+            ))}
           </div>
         </div>
-      </div>
 
-      <!-- Step 3 -->
-      <div class="rounded-2xl border border-white/[0.14] bg-[#0b0f15]/90 p-4 text-center">
-        <div class="font-mono text-xs font-semibold text-text-muted">03</div>
-        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step3}</div>
-      </div>
+        <!-- Synchronized Beat Copy + 3 Andrew.cards Expanding Progress Bars -->
+        <div class="max-w-[520px]">
+          <div class="relative min-h-[168px]">
+            {copy.trust.pillars.map((pillar, idx) => (
+              <article
+                data-trust-beat-copy={idx}
+                class:list={[
+                  'trust-beat-copy transition-all duration-400',
+                  idx === 0 ? 'is-active' : '',
+                ]}
+              >
+                <div class="flex items-center gap-2.5 text-xs font-semibold tracking-wider uppercase text-[#464e61]">
+                  <span class="font-mono text-[#161e2e]">0{idx + 1}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{pillar.badge}</span>
+                </div>
+                <h3 class="font-editorial mt-2.5 text-2xl font-semibold tracking-tight text-[#161e2e] xl:text-[28px]">
+                  {pillar.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#464e61]">
+                  {pillar.desc}
+                </p>
+                <p class="mt-3 font-mono text-[11px] font-medium text-[#363d4d]">
+                  {pillar.tags}
+                </p>
+              </article>
+            ))}
+          </div>
 
-      <!-- Step 4: Grounding Guard -->
-      <div class="rounded-2xl border border-danger-border bg-[#0b0f15]/95 p-4 text-center">
-        <div class="font-mono text-xs font-bold text-danger">{copy.trust.diagram.step4Title}</div>
-        <div class="mt-1.5 text-xs leading-relaxed text-text-secondary">
-          {copy.trust.diagram.step4Desc}
+          <!-- 3 Horizontal Expanding Scroll-Linked Progress Bars -->
+          <div class="mt-7 flex max-w-[360px] items-center gap-3" role="tablist" aria-label={copy.trust.heading}>
+            {copy.trust.pillars.map((pillar, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-label={`${pillar.badge}: ${pillar.title}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-trust-bar={idx}
+                class:list={[
+                  'trust-progress-btn relative h-5 cursor-pointer py-2',
+                  idx === 0 ? 'is-active' : '',
+                ]}
+              >
+                <span class="trust-progress-track block h-[3px] w-full overflow-hidden rounded-full bg-[#161e2e]/15">
+                  <span
+                    data-trust-bar-fill={idx}
+                    class="trust-progress-fill block h-full w-full origin-left rounded-full bg-[#161e2e]"
+                    style={idx === 0 ? 'transform: scaleX(0.35);' : 'transform: scaleX(0);'}
+                  ></span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <!-- Step 5 -->
-      <div class="rounded-2xl border border-success/40 bg-[#0b0f15]/95 p-4 text-center">
-        <div class="font-mono text-xs font-semibold text-success">05</div>
-        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step5}</div>
+      <!-- Right 50%: Non-Distorting GPU Clip-Path Curtain-Wipe Visual Stage -->
+      <div class="relative col-span-6 h-full overflow-hidden bg-[#161e2e]">
+        {copy.trust.pillars.map((pillar, idx) => (
+          <div
+            data-trust-slide={idx}
+            class="trust-wipe-slide absolute inset-0 overflow-hidden"
+            style={`z-index: ${idx + 1}; --wipe-p: ${idx === 0 ? 1 : 0}; --img-zoom: ${idx === 0 ? 1.03 : 1.1};`}
+          >
+            <div class="relative flex h-full w-full items-center justify-center bg-[#0d1422] p-8 xl:p-12">
+              <!-- Subtle warm studio backdrop behind framed desktop window -->
+              <div
+                class="pointer-events-none absolute inset-0 opacity-70"
+                style={
+                  idx === 0
+                    ? 'background: radial-gradient(circle at 30% 25%, rgba(91,143,191,0.28), transparent 60%), linear-gradient(150deg, #0b1322 0%, #162236 100%);'
+                    : idx === 1
+                      ? 'background: radial-gradient(circle at 70% 20%, rgba(201,195,183,0.24), transparent 58%), linear-gradient(150deg, #1b1a18 0%, #2b2722 100%);'
+                      : 'background: radial-gradient(circle at 25% 75%, rgba(94,234,212,0.2), transparent 58%), linear-gradient(150deg, #08191e 0%, #112232 100%);'
+                }
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative z-10 w-full overflow-hidden rounded-2xl border border-white/[0.16] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)]">
+                <Picture
+                  src={slideImages[idx]}
+                  formats={['avif', 'webp']}
+                  widths={[640, 1024]}
+                  sizes="50vw"
+                  alt={pillar.title}
+                  loading="lazy"
+                  class="trust-wipe-img block h-auto w-full"
+                />
+              </div>
+
+              <!-- Quiet Bottom Caption Tag inside Visual Stage -->
+              <div class="absolute right-8 bottom-7 left-8 z-20 flex items-center justify-between text-[11px] font-mono text-[#f8f3ef]/75">
+                <span>0{idx + 1} / 03 · {pillar.badge}</span>
+                <span>{pillar.tags}</span>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 
-  <div class="mt-8 grid gap-6 md:grid-cols-3">
-    {copy.trust.pillars.map((pillar, i) => (
-      <article
-        class="reveal glass liquid-edge spotlight apple-tile p-7"
-        style={`--delay: ${i * 60}ms`}
-      >
-        <span class="mono-chip mb-3 text-accent">{pillar.badge}</span>
-        <h3 class="text-lg font-semibold text-text">{pillar.title}</h3>
-        <p class="mt-3 text-sm leading-relaxed text-text-secondary">{pillar.desc}</p>
-        <p class="mt-4 font-mono text-[11px] text-text-muted">{pillar.tags}</p>
-      </article>
-    ))}
+  <!-- Mobile & Tablet Stacked Editorial View (< lg) -->
+  <div class="mx-auto max-w-[960px] border-b border-[#161e2e]/10 px-5 py-16 sm:px-8 lg:hidden">
+    <div class="max-w-[680px]">
+      <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
+        {copy.trust.eyebrow}
+      </p>
+      <h2 class="section-h2 font-editorial mt-3 text-[#161e2e]">
+        {copy.trust.heading}
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-[#4b5263] sm:text-base">
+        {copy.trust.subheading}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+      {copy.trust.pillars.map((pillar, idx) => (
+        <article class="overflow-hidden rounded-2xl border border-[#161e2e]/12 bg-white/75 shadow-sm">
+          <Picture
+            src={slideImages[idx]}
+            formats={['avif', 'webp']}
+            widths={[480, 760]}
+            sizes="(max-width: 640px) 100vw, 33vw"
+            alt={pillar.title}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+          <div class="p-5">
+            <span class="font-mono text-[11px] font-semibold text-[#464e61]">0{idx + 1} · {pillar.badge}</span>
+            <h3 class="font-editorial mt-2 text-lg font-semibold text-[#161e2e]">{pillar.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#464e61]">{pillar.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
-</Section>
+</section>
 
 <style>
-  @keyframes flow-particle {
-    0% {
-      offset-distance: 0%;
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-    }
-    90% {
-      opacity: 1;
-    }
-    100% {
-      offset-distance: 100%;
-      opacity: 0;
-    }
+  .trust-beat-copy {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(5px);
+    pointer-events: none;
+    transition:
+      opacity 380ms var(--ease-apple-expo),
+      transform 380ms var(--ease-apple-expo),
+      filter 420ms var(--ease-apple-expo);
   }
 
-  .trust-flow-dot {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #7dd3fc;
-    box-shadow: 0 0 14px 4px rgba(125, 211, 252, 0.75), -14px 0 12px rgba(94, 234, 212, 0.45);
-    offset-path: path("M 40 10 L 960 10");
-    animation: flow-particle 5s linear infinite;
+  .trust-beat-copy.is-active {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  .trust-progress-btn {
+    flex: 1 0 0px;
+    transition: flex-basis 340ms var(--ease-spring), flex-grow 340ms var(--ease-spring);
+  }
+
+  .trust-progress-btn.is-active {
+    flex: 0 0 92px;
+  }
+
+  .trust-progress-fill {
+    will-change: transform;
+  }
+
+  /* Non-distorting GPU clip-path curtain wipe */
+  .trust-wipe-slide {
+    clip-path: inset(calc((1 - var(--wipe-p, 1)) * 100%) 0 0 0);
+    will-change: clip-path;
+  }
+
+  .trust-wipe-img {
+    transform: scale(var(--img-zoom, 1));
+    transition: transform 240ms linear;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .trust-flow-dot {
-      display: none;
+    .trust-beat-copy {
+      filter: none !important;
+      transform: none !important;
+      transition: opacity 150ms ease;
+    }
+    .trust-wipe-slide {
+      clip-path: none !important;
+    }
+    .trust-wipe-img {
+      transform: none !important;
     }
   }
 </style>

@@ -19,6 +19,13 @@ export function initAppleMotion() {
           return rect.top <= probeY && rect.bottom >= probeY;
         });
         header.classList.toggle('on-light', onLight);
+
+        const midY = window.innerHeight * 0.5;
+        const midOnLight = lightBands.some((band) => {
+          const rect = band.getBoundingClientRect();
+          return rect.top <= midY && rect.bottom >= midY;
+        });
+        document.documentElement.dataset.chrome = midOnLight ? 'light' : 'dark';
       }
     };
 

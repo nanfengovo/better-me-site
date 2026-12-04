@@ -117,10 +117,6 @@ const firstItem = orb.items[0];
   <span id="step-5" class="sr-only" aria-hidden="true"></span>
   <span id="desktop" class="sr-only" aria-hidden="true"></span>
 
-  <!-- Left / Right subtle Andrew.cards-inspired orbital horizon anchor dots -->
-  <span class="pointer-events-none absolute top-1/2 left-4 z-30 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#161e2e]/70 lg:block" aria-hidden="true"></span>
-  <span class="pointer-events-none absolute top-1/2 right-4 z-30 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#161e2e]/70 lg:block" aria-hidden="true"></span>
-
   <!-- 3D Cylindrical Ring Stage -->
   <div class="orbital-stage relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center">
     <div
@@ -141,7 +137,7 @@ const firstItem = orb.items[0];
         <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#434a59]">
           {orb.eyebrow}
         </p>
-        <h2 class="section-h2 font-editorial mt-2.5 text-[#161e2e]">
+        <h2 data-word-blur class="section-h2 font-editorial mt-2.5 text-[#161e2e]">
           {orb.heading}
         </h2>
         <p class="mx-auto mt-2.5 max-w-[440px] text-xs leading-relaxed text-[#434a59] sm:text-sm">
@@ -203,14 +199,18 @@ const firstItem = orb.items[0];
       <button
         type="button"
         data-orbital-open-active
-        class="pin-corners mt-4 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#161e2e] px-6 py-2.5 text-xs font-semibold tracking-wide text-[#f8f3ef] shadow-[0_12px_28px_-10px_rgba(22,30,46,0.45)] transition-[transform,background-color] duration-200 hover:bg-[#0b101b] active:scale-[0.97] sm:text-sm"
+        class="andrew-btn andrew-btn--dark mt-4 min-h-[42px] px-6 text-xs tracking-wide shadow-[0_12px_28px_-10px_rgba(22,30,46,0.45)] sm:text-sm"
       >
-        <span class="pin-dot top-1.5 left-2.5" aria-hidden="true"></span>
-        <span class="pin-dot bottom-1.5 left-2.5" aria-hidden="true"></span>
-        <span class="pin-dot top-1.5 right-2.5" aria-hidden="true"></span>
-        <span class="pin-dot right-2.5 bottom-1.5" aria-hidden="true"></span>
-        <span>{orb.openDetailBtn}</span>
-        <span aria-hidden="true">→</span>
+        <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
+        <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
+        <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
+        <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
+        <span class="btn-roll-mask">
+          <span class="btn-roll-track">
+            <span>{orb.openDetailBtn} →</span>
+            <span class="btn-roll-clone" aria-hidden="true">{orb.openDetailBtn} →</span>
+          </span>
+        </span>
       </button>
     </div>
 
