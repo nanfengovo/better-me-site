@@ -1,4 +1,5 @@
 import { getLenis } from './smooth-scroll';
+import { trackEvent } from './analytics';
 
 export type PlatformTarget = 'mac-arm' | 'mac-x64' | 'win-x64' | 'linux-x64';
 export type GuideOs = 'mac' | 'win' | 'linux';
@@ -262,6 +263,7 @@ export function initDownloadExperience() {
     if (!dialog.open) {
       getLenis()?.stop();
       dialog.showModal();
+      trackEvent('install_guide_open', { os });
     }
   };
 
@@ -292,8 +294,10 @@ export function initDownloadExperience() {
     dialog.querySelectorAll<HTMLButtonElement>('[data-copy-cmd]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const cmd = btn.dataset.copyCmd || '';
+        const cmdType = btn.dataset.cmdType || 'cmd';
         const defaultLabel = btn.dataset.labelDefault || 'Copy';
         const copiedLabel = btn.dataset.labelCopied || 'Copied';
+        trackEvent('copy_xattr_cmd', { cmd_type: cmdType });
         try {
           await navigator.clipboard.writeText(cmd);
           btn.textContent = copiedLabel;
@@ -320,6 +324,8 @@ export function initDownloadExperience() {
     if (!targetEl) return;
 
     if (targetEl.dataset.mobileMode === 'true') {
+      event.preventDefault();
+      trackEvent('mobile_copy_link', { source: 'hero-primary' });
       const copiedToast = document.getElementById('mobile-copy-toast');
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(window.location.href).catch(() => {});
@@ -335,9 +341,40 @@ export function initDownloadExperience() {
 
     const platform = targetEl.dataset.downloadTarget as PlatformTarget | undefined;
     if (!platform) return;
+    trackEvent('download_click', {
+      target: platform,
+      source: targetEl.dataset.downloadSource || 'card',
+    });
     // Allow browser to start download via href, and pop open the install guide
     openInstallGuide(platform, targetEl.dataset.assetName || undefined);
   });
+
+  // Mobile retention card: live mailto URL + quick copy button
+  const remindEmailLink = document.querySelector<HTMLAnchorElement>('[data-mobile-remind-email]');
+  if (remindEmailLink) {
+    const subject = remindEmailLink.dataset.emailSubject || 'BetterMe';
+    const prefix = remindEmailLink.dataset.emailBodyPrefix || '';
+    remindEmailLink.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${prefix}${window.location.href}`)}`;
+    remindEmailLink.addEventListener('click', () => {
+      trackEvent('mobile_remind_email', { source: 'hero-retention' });
+    });
+  }
+
+  const mobileCopyBtn = document.querySelector<HTMLButtonElement>('[data-mobile-copy-btn]');
+  if (mobileCopyBtn) {
+    mobileCopyBtn.addEventListener('click', () => {
+      trackEvent('mobile_copy_link', { source: 'hero-retention' });
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      const defLabel = mobileCopyBtn.dataset.labelDefault || mobileCopyBtn.textContent || '';
+      const copiedLabel = mobileCopyBtn.dataset.labelCopied || defLabel;
+      mobileCopyBtn.textContent = copiedLabel;
+      setTimeout(() => {
+        mobileCopyBtn.textContent = defLabel;
+      }, 2200);
+    });
+  }
 
   applyReleaseToDom(release);
   detectDevice().then(applyDetectedDevice);

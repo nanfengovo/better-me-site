@@ -1,0 +1,59 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const lv = copy.launchVideo;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const mp4Url = `${base}media/launch-demo.mp4`;
+const webmUrl = `${base}media/launch-demo.webm`;
+const posterUrl = `${base}media/launch-demo-poster.jpg`;
+---
+
+<dialog
+  id="launch-video-dialog"
+  data-lenis-prevent
+  aria-labelledby="launch-video-title"
+  class="glass-blur liquid-edge m-auto w-[min(95vw,980px)] overflow-hidden p-0 text-text shadow-2xl"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-white/[0.1] px-5 py-3.5 sm:px-6">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2.5">
+        <span class="mono-chip text-accent">{lv.duration}</span>
+        <h3 id="launch-video-title" class="truncate text-sm font-semibold text-text sm:text-base">
+          {lv.title}
+        </h3>
+      </div>
+      <p class="mt-0.5 truncate text-xs text-text-muted">{lv.subtitle}</p>
+    </div>
+
+    <button
+      type="button"
+      data-close-launch-video
+      aria-label={lv.close}
+      class="shrink-0 rounded-full border border-white/[0.16] bg-white/[0.06] px-3 py-1 text-xs font-medium text-text-secondary hover:text-white"
+    >
+      {lv.close}
+    </button>
+  </div>
+
+  <div class="relative aspect-video w-full bg-[#05070a]">
+    <video
+      data-launch-video
+      data-mp4={mp4Url}
+      data-webm={webmUrl}
+      poster={posterUrl}
+      controls
+      playsinline
+      preload="none"
+      width="1280"
+      height="720"
+      class="block h-full w-full bg-[#05070a] object-contain"
+    ></video>
+  </div>
+</dialog>

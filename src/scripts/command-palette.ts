@@ -1,4 +1,5 @@
 import { getLenis, scrollToEl } from './smooth-scroll';
+import { trackEvent } from './analytics';
 
 export function initCommandPalette() {
   const dialog = document.getElementById('command-palette-dialog') as HTMLDialogElement | null;
@@ -78,6 +79,7 @@ export function initCommandPalette() {
         if (dl) scrollToEl(dl);
       }
     } else if (action === 'app') {
+      trackEvent('try_online_click', { source: 'palette' });
       const appUrl = dialog.dataset.appHref;
       if (appUrl) window.location.assign(appUrl);
     } else if (action === 'lang') {

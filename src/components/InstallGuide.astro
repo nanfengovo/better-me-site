@@ -78,6 +78,7 @@ const g = copy.installGuide;
           <button
             type="button"
             data-copy-cmd={g.mac.damagedCmd}
+            data-cmd-type="xattr"
             data-label-default={g.copyBtn}
             data-label-copied={g.copiedBtn}
             class="shrink-0 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#05070a] hover:bg-white"
@@ -110,6 +111,7 @@ const g = copy.installGuide;
           <button
             type="button"
             data-copy-cmd={g.win.shaCmd}
+            data-cmd-type="sha"
             data-label-default={g.copyBtn}
             data-label-copied={g.copiedBtn}
             class="shrink-0 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#05070a] hover:bg-white"
@@ -130,6 +132,7 @@ const g = copy.installGuide;
         <button
           type="button"
           data-copy-cmd={g.linux.chmodCmd}
+          data-cmd-type="chmod"
           data-label-default={g.copyBtn}
           data-label-copied={g.copiedBtn}
           class="shrink-0 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#05070a] hover:bg-white"

@@ -9,8 +9,10 @@ export interface SiteCopy {
     ogDescription: string;
   };
   nav: {
+    brandName: string;
     journey: string;
     trust: string;
+    author: string;
     faq: string;
     download: string;
     tryOnline: string;
@@ -29,13 +31,26 @@ export interface SiteCopy {
     primaryCtaLinux: string;
     primaryCtaMobile: string;
     secondaryCta: string;
+    watchDemoCta: string;
     metaPrefix: string;
     metaFree: string;
     metaPlatforms: string;
     metaOtherLink: string;
     metaIntelLink: string;
     mobileCopied: string;
+    mobileHint: string;
+    mobileEmailCta: string;
+    mobileEmailSubject: string;
+    mobileEmailBodyPrefix: string;
+    mobileCopyCta: string;
+    mobileCopiedBtn: string;
     windowTitle: string;
+  };
+  launchVideo: {
+    title: string;
+    subtitle: string;
+    close: string;
+    duration: string;
   };
   groundingDemo: {
     header: string;
@@ -174,6 +189,28 @@ export interface SiteCopy {
       other: string;
       betterMe: string;
     }[];
+  };
+  developers: {
+    eyebrow: string;
+    summary: string;
+    summaryHint: string;
+    items: {
+      chip: string;
+      title: string;
+      desc: string;
+    }[];
+  };
+  author: {
+    eyebrow: string;
+    heading: string;
+    name: string;
+    handle: string;
+    role: string;
+    bio: string;
+    note: string;
+    githubLabel: string;
+    issuesLabel: string;
+    releasesLabel: string;
   };
   faq: {
     eyebrow: string;

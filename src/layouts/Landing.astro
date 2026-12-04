@@ -12,10 +12,13 @@ import AtlasShowcase from '../components/AtlasShowcase.astro';
 import Trust from '../components/Trust.astro';
 import Desktop from '../components/Desktop.astro';
 import Compare from '../components/Compare.astro';
+import DevelopersCorner from '../components/DevelopersCorner.astro';
+import AuthorNote from '../components/AuthorNote.astro';
 import FAQ from '../components/FAQ.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import InstallGuide from '../components/InstallGuide.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import LaunchVideoModal from '../components/LaunchVideoModal.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -33,7 +36,14 @@ const siteOrigin = 'https://nanfengovo.github.io';
 const zhUrl = `${siteOrigin}${base}`;
 const enUrl = `${siteOrigin}${base}en/`;
 const canonicalUrl = copy.lang === 'zh' ? zhUrl : enUrl;
-const ogImageUrl = `${siteOrigin}${base}og.png`;
+const ogImageUrl = copy.lang === 'zh' ? `${siteOrigin}${base}og.png` : `${siteOrigin}${base}og-en.png`;
+
+// Optional cookie-free analytics (inactive when env vars are unset)
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '';
+const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://plausible.io/js/script.js';
 ---
 
 <!doctype html>
@@ -63,6 +73,31 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
     <meta name="twitter:title" content={copy.seo.ogTitle} />
     <meta name="twitter:description" content={copy.seo.ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    {cfBeaconToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      ></script>
+    )}
+    {umamiWebsiteId && (
+      <script
+        is:inline
+        defer
+        src={umamiScriptUrl}
+        data-website-id={umamiWebsiteId}
+      ></script>
+    )}
+    {plausibleDomain && (
+      <script
+        is:inline
+        defer
+        data-domain={plausibleDomain}
+        src={plausibleScriptUrl}
+      ></script>
+    )}
   </head>
   <body class="text-text antialiased">
     <Header copy={copy} />
@@ -82,6 +117,8 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
         <Trust copy={copy} />
         <Desktop copy={copy} />
         <Compare copy={copy} />
+        <DevelopersCorner copy={copy} />
+        <AuthorNote copy={copy} />
         <FAQ copy={copy} />
       </div>
 
@@ -97,6 +134,7 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
 
     <InstallGuide copy={copy} />
     <CommandPalette copy={copy} />
+    <LaunchVideoModal copy={copy} />
 
     <!-- macOS Keycap HUD (kept outside <main> so reveal transform does not break fixed positioning) -->
     <div
@@ -132,18 +170,22 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
 
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll';
+      import { initAnalyticsListeners } from '../scripts/analytics';
       import { initDownloadExperience } from '../scripts/download';
       import { initHeroUnfold } from '../scripts/hero-unfold';
       import { initGroundingDemo } from '../scripts/grounding-demo';
+      import { initLaunchVideo } from '../scripts/launch-video';
       import { initAtsCompare } from '../scripts/ats-compare';
       import { initCommuteDial } from '../scripts/commute-dial';
       import { initCommandPalette } from '../scripts/command-palette';
       import { initKeycaps } from '../scripts/keycaps';
 
       initSmoothScroll();
+      initAnalyticsListeners();
       initDownloadExperience();
       initHeroUnfold();
       initGroundingDemo();
+      initLaunchVideo();
 
       const deferInit = () => {
         initAtsCompare();
