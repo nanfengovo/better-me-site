@@ -22,7 +22,7 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
 
 <section class="relative overflow-hidden pt-12 pb-16 text-text sm:pt-16 sm:pb-24">
   <div class="relative mx-auto max-w-[1200px] px-5 sm:px-8">
-    <div class="mx-auto max-w-[900px] text-center">
+    <div class="hero-copy mx-auto max-w-[900px] text-center">
       <p class="reveal in mb-5 inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-accent">
         <span class="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#7dd3fc]" aria-hidden="true"></span>
         <span>{copy.hero.eyebrow}</span>
@@ -162,32 +162,52 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
   .hero-unfold {
     transform-origin: center top;
     transform:
-      rotateX(calc((1 - var(--p)) * 8deg))
-      scale(calc(0.95 + var(--p) * 0.05))
-      translateY(calc((1 - var(--p)) * 16px));
+      rotateX(calc((1 - var(--p)) * 10deg))
+      scale(calc(0.93 + var(--p) * 0.07))
+      translateY(calc((1 - var(--p)) * 20px));
     will-change: transform;
   }
 
   @supports (animation-timeline: scroll()) {
     @keyframes hero-unfold-anim {
       from {
-        transform: rotateX(8deg) scale(0.95) translateY(16px);
+        transform: rotateX(10deg) scale(0.93) translateY(20px);
       }
       to {
         transform: rotateX(0deg) scale(1) translateY(0px);
       }
     }
 
+    @keyframes hero-copy-recede {
+      from {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+      }
+      to {
+        opacity: 0.38;
+        transform: translateY(-20px) scale(0.985);
+      }
+    }
+
     .hero-unfold {
       animation: hero-unfold-anim linear both;
       animation-timeline: scroll(root);
-      animation-range: 0px 300px;
+      animation-range: 0px 340px;
+    }
+
+    .hero-copy {
+      animation: hero-copy-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 340px;
+      will-change: transform, opacity;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-unfold {
+    .hero-unfold,
+    .hero-copy {
       animation: none !important;
+      opacity: 1 !important;
       transform: none !important;
     }
   }

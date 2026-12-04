@@ -17,8 +17,8 @@ const appHref = `${base}app/`;
 ---
 
 <header id="site-header" class="sticky top-3 z-40 mx-auto w-full max-w-[1100px] px-4 sm:px-6">
-  <div class="header-pill glass-blur liquid-edge flex h-14 items-center justify-between gap-3 rounded-full px-4 sm:px-6 transition-colors duration-200">
-    <a href={homeHref} class="flex items-center gap-2.5 font-semibold tracking-tight text-text no-underline">
+  <div class="header-pill glass-blur liquid-edge flex h-14 items-center justify-between gap-3 rounded-full px-4 sm:px-6">
+    <a href={homeHref} class="header-brand flex items-center gap-2.5 font-semibold tracking-tight text-text no-underline transition-colors duration-200">
       <Image
         src={iconImg}
         alt="BetterMe"
@@ -30,12 +30,12 @@ const appHref = `${base}app/`;
       <span class="text-sm font-bold sm:text-base">{copy.nav.brandName}</span>
     </a>
 
-    <nav class="hidden items-center gap-6 text-sm font-medium text-text-secondary md:flex" aria-label="Main navigation">
-      <a href="#journey" class="transition-colors hover:text-white">{copy.nav.journey}</a>
-      <a href="#trust" class="transition-colors hover:text-white">{copy.nav.trust}</a>
-      <a href="#author" class="transition-colors hover:text-white">{copy.nav.author}</a>
-      <a href="#faq" class="transition-colors hover:text-white">{copy.nav.faq}</a>
-      <a href={appHref} data-try-online-source="header" class="transition-colors hover:text-white">{copy.nav.tryOnline}</a>
+    <nav class="hidden items-center gap-5 text-sm font-medium text-text-secondary md:flex lg:gap-6" aria-label="Main navigation">
+      <a href="#compare" class="nav-link transition-colors hover:text-white">{copy.nav.compare}</a>
+      <a href="#trust" class="nav-link transition-colors hover:text-white">{copy.nav.trust}</a>
+      <a href="#journey" class="nav-link transition-colors hover:text-white">{copy.nav.journey}</a>
+      <a href="#author" class="nav-link transition-colors hover:text-white">{copy.nav.author}</a>
+      <a href={appHref} data-try-online-source="header" class="nav-link transition-colors hover:text-white">{copy.nav.tryOnline}</a>
     </nav>
 
     <div class="flex items-center gap-2">
@@ -44,19 +44,19 @@ const appHref = `${base}app/`;
         data-open-palette
         title={copy.nav.cmdHint}
         aria-label={`${copy.nav.cmdHint} Command Palette`}
-        class="mono-chip hidden cursor-pointer transition-colors hover:border-accent/50 hover:text-white sm:inline-flex"
+        class="header-cmd mono-chip hidden cursor-pointer transition-colors hover:border-accent/50 hover:text-white sm:inline-flex"
       >
         {copy.nav.cmdHint}
       </button>
       <a
         href={switchHref}
-        class="rounded-full border border-white/[0.14] bg-white/[0.05] px-3 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-white/30 hover:text-white"
+        class="header-lang rounded-full border border-white/[0.14] bg-white/[0.05] px-3 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-white/30 hover:text-white"
       >
         {copy.nav.switchLang}
       </a>
       <a
         href="#download"
-        class="btn-primary px-4 py-1.5 text-xs sm:text-sm"
+        class="header-cta btn-primary px-4 py-1.5 text-xs sm:text-sm"
       >
         {copy.nav.download}
       </a>
@@ -65,8 +65,68 @@ const appHref = `${base}app/`;
 </header>
 
 <style>
+  .header-pill {
+    transition:
+      background-color 320ms var(--ease-apple-decel),
+      border-color 320ms var(--ease-apple-decel),
+      box-shadow 320ms var(--ease-apple-decel),
+      color 320ms var(--ease-apple-decel);
+  }
+
   #site-header.scrolled .header-pill {
     background: rgba(16, 22, 32, 0.86);
     border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Apple dynamic frosted glass inversion over light/white page bands */
+  #site-header.on-light .header-pill,
+  #site-header.scrolled.on-light .header-pill {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 12px 32px -12px rgba(0, 0, 0, 0.14);
+    color: #1d1d1f;
+  }
+
+  #site-header.on-light .header-pill::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0.04) 45%, rgba(0, 0, 0, 0.08));
+  }
+
+  #site-header.on-light .header-brand {
+    color: #1d1d1f;
+  }
+
+  #site-header.on-light .nav-link {
+    color: #52525b;
+  }
+
+  #site-header.on-light .nav-link:hover {
+    color: #1d1d1f;
+  }
+
+  #site-header.on-light .header-cmd,
+  #site-header.on-light .header-lang {
+    background: rgba(0, 0, 0, 0.045);
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #3f3f46;
+  }
+
+  #site-header.on-light .header-cmd:hover,
+  #site-header.on-light .header-lang:hover {
+    border-color: rgba(0, 0, 0, 0.26);
+    color: #1d1d1f;
+  }
+
+  #site-header.on-light .header-cta {
+    background: #1d1d1f;
+    color: #ffffff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #site-header.on-light .header-cta:hover {
+      background: #000000;
+      box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.06);
+    }
   }
 </style>

@@ -5,7 +5,7 @@
   --bg: #05070a;
   --bg-1: #0b0f15;
   --bg-2: #111720;
-  --text: #f5f7fa;
+  --text: #f5f5f7;
   --text-2: #a1a1a6;
   --text-3: #86868b;
   --glass: rgba(255, 255, 255, 0.055);
@@ -18,7 +18,11 @@
   --success: #5eead4;
   --warning: #ffd27d;
   --danger: #ffb4b8;
+  /* Apple-derived easing curves */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-decel: cubic-bezier(0, 0, 0.5, 1);
+  --ease-apple-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-apple-ui: cubic-bezier(0.66, 0, 0.1, 1);
 
   /* Semantic tokens mapped from obsidian liquid-glass palette */
   --ui-canvas: var(--bg);
@@ -137,17 +141,18 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Typography */
+/* Apple Optical Typography */
 .hero-h1 {
   font-size: clamp(2.5rem, 6vw, 4.75rem);
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   font-weight: 700;
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
 .hero-h1-line1 {
-  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.55));
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.58));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -162,15 +167,17 @@ body::after {
 
 .section-h2 {
   font-size: clamp(2rem, 4.2vw, 3.5rem);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  font-weight: 700;
+  font-weight: 600;
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
 .lead {
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--ui-text-secondary);
 }
 
@@ -194,12 +201,12 @@ body::after {
 
 @media (min-width: 768px) {
   .section-pad {
-    padding-top: 5.5rem;
-    padding-bottom: 5.5rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
   }
 }
 
-/* Liquid Glass & Craft Components */
+/* Liquid Glass & Apple Craft Components */
 @layer components {
   .glass,
   .craft-card {
@@ -208,7 +215,7 @@ body::after {
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
       0 24px 48px -12px rgba(0, 0, 0, 0.55);
-    border-radius: 24px;
+    border-radius: 28px;
   }
 
   .craft-card {
@@ -217,12 +224,31 @@ body::after {
   }
 
   .glass-blur {
-    background: rgba(16, 22, 32, 0.68);
+    background: rgba(16, 22, 32, 0.72);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-highlight), 0 30px 80px -24px rgba(0, 0, 0, 0.72);
-    border-radius: 24px;
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-radius: 28px;
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  /* Apple Bento Tile tactile scale (hover gated to fine pointer devices) */
+  .apple-tile {
+    transition:
+      transform 300ms var(--ease-apple-decel),
+      box-shadow 300ms var(--ease-apple-decel),
+      border-color 260ms var(--ease-apple-decel);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .apple-tile:hover {
+      transform: scale(1.014) translateY(-2px);
+    }
+  }
+
+  .apple-tile:active {
+    transform: scale(0.985);
+    transition-duration: 110ms;
   }
 
   .stage {
@@ -237,7 +263,7 @@ body::after {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(closest-side, rgba(15, 118, 110, 0.10), transparent 70%),
+      radial-gradient(closest-side, rgba(15, 118, 110, 0.11), transparent 70%),
       radial-gradient(60% 50% at 70% 30%, rgba(125, 211, 252, 0.08), transparent 70%),
       radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 22px 22px;
     -webkit-mask: radial-gradient(closest-side, #000 55%, transparent);
@@ -287,15 +313,17 @@ body::after {
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 300ms var(--ease-spring);
+    transition: opacity 300ms var(--ease-apple-decel);
     pointer-events: none;
   }
 
-  .spotlight:hover::after {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover::after {
+      opacity: 1;
+    }
   }
 
-  /* Pill Buttons */
+  /* Apple Pill Buttons with instant :active press scale */
   .btn-primary {
     position: relative;
     overflow: hidden;
@@ -308,7 +336,10 @@ body::after {
     background: rgba(255, 255, 255, 0.94);
     color: #05070a;
     font-weight: 600;
-    transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring), background-color 220ms var(--ease-spring);
+    transition:
+      transform 180ms var(--ease-apple-decel),
+      box-shadow 220ms var(--ease-apple-decel),
+      background-color 200ms var(--ease-apple-decel);
   }
 
   .btn-primary::after {
@@ -318,17 +349,24 @@ body::after {
     z-index: -1;
     background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
     transform: translateX(-120%);
-    transition: transform 600ms var(--ease-spring);
+    transition: transform 600ms var(--ease-apple-expo);
   }
 
-  .btn-primary:hover {
-    background: #ffffff;
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: #ffffff;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(120%);
+    }
   }
 
-  .btn-primary:hover::after {
-    transform: translateX(120%);
+  .btn-primary:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
   }
 
   .btn-secondary {
@@ -342,13 +380,23 @@ body::after {
     box-shadow: var(--glass-highlight);
     color: var(--text);
     font-weight: 600;
-    transition: background-color 220ms var(--ease-spring), border-color 220ms var(--ease-spring), transform 220ms var(--ease-spring);
+    transition:
+      background-color 200ms var(--ease-apple-decel),
+      border-color 200ms var(--ease-apple-decel),
+      transform 180ms var(--ease-apple-decel);
   }
 
-  .btn-secondary:hover {
-    background: var(--glass-hover);
-    border-color: rgba(255, 255, 255, 0.24);
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
   }
 
   /* Monospace Capsule Chips */
@@ -368,13 +416,48 @@ body::after {
   }
 }
 
+/* Apple Scroll-Linked Zoom & Depth (CSS view-timeline native GPU animation) */
+@keyframes apple-scroll-zoom {
+  from {
+    opacity: 0.78;
+    transform: translateY(20px) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-zoom {
+    animation: apple-scroll-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+    will-change: transform, opacity;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .scroll-zoom {
+    opacity: 0.78;
+    transform: translateY(20px) scale(0.955);
+    transition:
+      opacity 520ms var(--ease-apple-expo),
+      transform 520ms var(--ease-apple-expo);
+  }
+  .scroll-zoom.in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Light theme bands (unlayered so overrides take precedence over components) */
 .theme-light {
   color-scheme: light;
   --text: #1d1d1f;
   --text-2: #6e6e73;
   --text-3: #6e6e73;
-  --glass: rgba(255, 255, 255, 0.9);
+  --glass: rgba(255, 255, 255, 0.92);
   --glass-hover: #ffffff;
   --glass-border: rgba(0, 0, 0, 0.08);
   --glass-highlight: inset 0 1px 0 #ffffff;
@@ -410,17 +493,17 @@ body::after {
 }
 
 .theme-light .glass {
-  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.86));
+  background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -16px rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -20px rgba(0, 0, 0, 0.12);
 }
 
 .theme-light .liquid-edge::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0.04) 45%, rgba(0, 0, 0, 0.06));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0.03) 45%, rgba(0, 0, 0, 0.06));
 }
 
 .theme-light .spotlight::after {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(3, 105, 161, 0.28), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(3, 105, 161, 0.24), transparent 45%);
 }
 
 .theme-light .mono-chip {
@@ -432,9 +515,11 @@ body::after {
   color: #ffffff;
 }
 
-.theme-light .btn-primary:hover {
-  background: #000000;
-  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.06);
+@media (hover: hover) and (pointer: fine) {
+  .theme-light .btn-primary:hover {
+    background: #000000;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.06);
+  }
 }
 
 .theme-light .btn-secondary {
@@ -451,13 +536,29 @@ body::after {
     radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1.2px) 0 0 / 22px 22px;
 }
 
+/* Modal Apple Scale-In Entry (never scale(0); command-palette stays instant for keyboard speed) */
+dialog[open]:not(#command-palette-dialog) {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 220ms var(--ease-apple-expo),
+    transform 240ms var(--ease-apple-expo);
+}
+
+@starting-style {
+  dialog[open]:not(#command-palette-dialog) {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
 /* Reveal Animation */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 450ms var(--ease-spring) var(--delay, 0ms),
-    transform 450ms var(--ease-spring) var(--delay, 0ms);
+    opacity 480ms var(--ease-apple-expo) var(--delay, 0ms),
+    transform 480ms var(--ease-apple-expo) var(--delay, 0ms);
 }
 
 .reveal.in {
@@ -475,10 +576,42 @@ body::after {
   .btn-primary::after {
     display: none;
   }
+  .scroll-zoom {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .apple-tile,
+  .btn-primary,
+  .btn-secondary {
+    transition: opacity 180ms ease, background-color 180ms ease;
+  }
+  .apple-tile:hover,
+  .apple-tile:active,
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-secondary:hover,
+  .btn-secondary:active {
+    transform: none !important;
+  }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-blur,
+  .craft-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #111720 !important;
+  }
+  .theme-light .glass-blur,
+  #site-header.on-light .header-pill {
+    background: #ffffff !important;
   }
 }
 

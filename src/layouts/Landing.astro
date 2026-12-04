@@ -104,6 +104,11 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
     <main>
       <div data-theme-band="dark">
         <Hero copy={copy} releaseTag={release.tag} />
+        <Compare copy={copy} />
+      </div>
+
+      <div data-theme-band="dark" class="border-t border-white/[0.06]">
+        <Trust copy={copy} />
         <GuardSection copy={copy} />
       </div>
 
@@ -114,9 +119,7 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
 
       <div data-theme-band="dark">
         <AtlasShowcase copy={copy} />
-        <Trust copy={copy} />
         <Desktop copy={copy} />
-        <Compare copy={copy} />
         <DevelopersCorner copy={copy} />
         <AuthorNote copy={copy} />
         <FAQ copy={copy} />
@@ -173,6 +176,7 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       import { initAnalyticsListeners } from '../scripts/analytics';
       import { initDownloadExperience } from '../scripts/download';
       import { initHeroUnfold } from '../scripts/hero-unfold';
+      import { initAppleMotion } from '../scripts/apple-motion';
       import { initGroundingDemo } from '../scripts/grounding-demo';
       import { initLaunchVideo } from '../scripts/launch-video';
       import { initAtsCompare } from '../scripts/ats-compare';
@@ -184,6 +188,7 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       initAnalyticsListeners();
       initDownloadExperience();
       initHeroUnfold();
+      initAppleMotion();
       initGroundingDemo();
       initLaunchVideo();
 
@@ -198,14 +203,6 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       } else {
         setTimeout(deferInit, 16);
       }
-
-      const header = document.getElementById('site-header');
-      const syncHeader = () => {
-        if (!header) return;
-        header.classList.toggle('scrolled', window.scrollY > 18);
-      };
-      syncHeader();
-      window.addEventListener('scroll', syncHeader, { passive: true });
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const revealEls = document.querySelectorAll('.reveal:not(.in)');
@@ -253,7 +250,9 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
                 const video = entry.target as HTMLVideoElement;
                 if (entry.isIntersecting) {
                   if (video.preload === 'none') video.preload = 'metadata';
-                  video.play().catch(() => {});
+                  if (video.dataset.userPaused !== 'true') {
+                    video.play().catch(() => {});
+                  }
                 } else {
                   video.pause();
                 }

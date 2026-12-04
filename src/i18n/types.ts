@@ -10,8 +10,9 @@ export interface SiteCopy {
   };
   nav: {
     brandName: string;
-    journey: string;
+    compare: string;
     trust: string;
+    journey: string;
     author: string;
     faq: string;
     download: string;
@@ -136,6 +137,7 @@ export interface SiteCopy {
       step5: string;
     };
     pillars: {
+      badge: string;
       title: string;
       desc: string;
       tags: string;
@@ -181,6 +183,12 @@ export interface SiteCopy {
   compare: {
     eyebrow: string;
     heading: string;
+    subheading: string;
+    highlights: {
+      badge: string;
+      lead: string;
+      desc: string;
+    }[];
     colDimension: string;
     colOther: string;
     colBetterMe: string;
@@ -194,6 +202,7 @@ export interface SiteCopy {
     eyebrow: string;
     summary: string;
     summaryHint: string;
+    ecosystemNote: string;
     items: {
       chip: string;
       title: string;

@@ -5,15 +5,16 @@ export const zh: SiteCopy = {
   seo: {
     title: 'BetterMe — 不编造经历的 AI 求职桌面应用',
     description:
-      '把真实经历变成可复用的职业资产：从履历盘点、防编造简历写作、3D 岗位地图与通勤测算，到模拟面试与投递推进，100% 本地优先，免费下载桌面版。',
+      '把真实经历变成可复用的职业资产：从一份底稿同步多平台简历、防编造写作、3D 岗位地图与通勤测算，到模拟面试与投递推进，100% 本地优先，免费下载桌面版。',
     ogTitle: 'BetterMe — 不编造经历的 AI 求职桌面应用',
     ogDescription:
-      '一份真实经历驱动 119 套版式、3D 岗位地图、真机只读整理与中英文模拟面试。所有数据只存在你自己电脑上。',
+      '不编造、本地安全、告别多平台简历偏差。一份真实经历驱动 119 套版式、3D 岗位地图与中英文模拟面试。',
   },
   nav: {
     brandName: 'BetterMe',
+    compare: '优势对比',
+    trust: '安全与防编造',
     journey: '核心功能',
-    trust: '为什么可信',
     author: '关于作者',
     faq: '常见问题',
     download: '下载桌面版',
@@ -54,6 +55,98 @@ export const zh: SiteCopy = {
     close: '关闭',
     duration: '0:39',
   },
+  compare: {
+    eyebrow: '先看核心差异',
+    heading: '为什么换掉传统简历工具。',
+    subheading: '先解决真实性、隐私和多平台打架这三个最痛的问题，再谈效率。',
+    highlights: [
+      {
+        badge: '01 · 绝不编造',
+        lead: '数字只来自你的真实经历。',
+        desc: 'AI 只润色表达；未核实的量化数字自动拦截为 [X]，再也不怕面试一问就露馅。',
+      },
+      {
+        badge: '02 · 数据本地化',
+        lead: '个人隐私只存在自己电脑。',
+        desc: '姓名、薪资、履历与面试复盘全程留在本地，不上传中心云端，随时完整带走。',
+      },
+      {
+        badge: '03 · 告别偏差',
+        lead: '一份底稿同步所有招聘平台。',
+        desc: '告别在多个平台各改一版导致的时间线和数字偏差，面试官反复核对也严丝合缝。',
+      },
+      {
+        badge: '04 · 全程闭环',
+        lead: '写简历、选 Offer、练面试一站搞定。',
+        desc: '不止生成 PDF，还能在 3D 地图算清通勤与真实时薪、拿真简历做逐字模拟面试。',
+      },
+    ],
+    colDimension: '维度',
+    colOther: '常见 AI 简历工具',
+    colBetterMe: 'BetterMe 桌面端',
+    rows: [
+      {
+        dimension: '数据归属与安全',
+        other: '存在第三方云端，隐私不可控',
+        betterMe: '100% 存在本机，随时一键导出',
+      },
+      {
+        dimension: '多平台简历维护',
+        other: '各平台分开改稿，口径偏差易被质疑',
+        betterMe: '唯一经历底稿同步派生，全程口径一致',
+      },
+      {
+        dimension: '数字真实性',
+        other: '模型随手编造百分比，面试露馅',
+        betterMe: '新数字自动拦截，[X] 提醒补证',
+      },
+      {
+        dimension: '排版与筛选',
+        other: '换模板就要重排，机器解析看不清',
+        betterMe: '119 套版式，可视化对照招聘系统视角',
+      },
+      {
+        dimension: '找工作与面试',
+        other: '写完简历就结束，通勤房租靠手算',
+        betterMe: '3D 地图算清时薪 → 真简历模拟面试',
+      },
+    ],
+  },
+  trust: {
+    eyebrow: '本地安全 · 口径统一',
+    heading: '安全在本地，口径不打架。',
+    subheading: '把多平台简历维护成本、内容偏差被质疑和隐私泄露风险，一次彻底清零。',
+    diagram: {
+      step1: '你的真实经历',
+      step2Title: '唯一个人经历库',
+      step2Verified: '✓ 已核实指标',
+      step2Pending: '⚠ 待核实隔离区',
+      step3: 'AI 表达润色',
+      step4Title: '防编造守卫',
+      step4Desc: '拦截新出现的数字，改为 [X] 占位提示',
+      step5: '多平台一致导出',
+    },
+    pillars: [
+      {
+        badge: '个人数据安全',
+        title: '100% 本地优先，隐私绝不出门。',
+        desc: '你的姓名、电话、目标薪资、工作履历与面试记录全部保存在自己电脑上，无中心服务器收集，彻底告别云端泄露担忧。',
+        tags: '本地存储 · 随时带走',
+      },
+      {
+        badge: '多平台零偏差',
+        title: '一份经历底稿，消除平台口径矛盾。',
+        desc: '在 BOSS、猎聘、领英和企业官网投递时，手动维护多份简历成本高且极易出现时间线或数据偏差引发质疑；改一处底稿，所有投递版本保持绝对一致。',
+        tags: '单一底稿 · 多版同步',
+      },
+      {
+        badge: '透明可控',
+        title: '自由接模型，关键操作人工在环。',
+        desc: '填入 DeepSeek、OpenAI 或 Gemini 密钥即可，也可完全断网离线运行；AI 改写逐条确认，登录、验证码与最终投递永远由你本人操作。',
+        tags: '自带密钥 · 绝不代投',
+      },
+    ],
+  },
   groundingDemo: {
     header: '防编造护栏 · 实时演练',
     factBaseLabel: '个人经历库',
@@ -75,7 +168,7 @@ export const zh: SiteCopy = {
     subheading: 'AI 只负责把话说好。没核实的数字，一个也写不进简历。',
   },
   write: {
-    eyebrow: '02 · 写简历',
+    eyebrow: '它能做什么 · 写简历',
     heading: '一份经历，119 种版式。',
     subheading: '改一处，所有版本同步。切到招聘系统视角，看清机器读到什么。',
     anchors: [
@@ -85,7 +178,7 @@ export const zh: SiteCopy = {
     ],
   },
   atlas: {
-    eyebrow: '03 · 找工作',
+    eyebrow: '它能做什么 · 找工作',
     heading: '把 Offer 放进 3D 真实世界。',
     subheading: '算清通勤、房租与有效时薪，再决定去哪家公司。',
     windowTitle: '3D 岗位地图 · 通勤等时圈',
@@ -97,7 +190,7 @@ export const zh: SiteCopy = {
     ],
   },
   steps: {
-    eyebrow: '还有三步',
+    eyebrow: '它能做什么 · 其余三步',
     heading: '其余三步，同样不将就。',
     cards: [
       {
@@ -149,40 +242,8 @@ export const zh: SiteCopy = {
       { minutes: 60, label: '60 min', rent: 2900, roundTripHours: 2 },
     ],
   },
-  trust: {
-    eyebrow: '隐私与可控',
-    heading: '不编造、不出门、不锁死',
-    subheading: '可信写进数据流，而不是口号。',
-    diagram: {
-      step1: '你的真实经历',
-      step2Title: '唯一个人经历库',
-      step2Verified: '✓ 已核实指标',
-      step2Pending: '⚠ 待核实隔离区',
-      step3: 'AI 表达润色',
-      step4Title: '防编造守卫',
-      step4Desc: '拦截新出现的数字，改为 [X] 占位提示',
-      step5: '可溯源简历与导出',
-    },
-    pillars: [
-      {
-        title: '数据只留在你电脑',
-        desc: '简历、岗位与面试记录全部保存在本机，随时一键完整导出带走。',
-        tags: '本地存储 · 随时带走',
-      },
-      {
-        title: '自由接模型，也可断网用',
-        desc: '填入 DeepSeek、OpenAI 或 Gemini 密钥即可，也支持本机离线免费运行。',
-        tags: '自带密钥 · 支持离线',
-      },
-      {
-        title: '关键操作永远人工确认',
-        desc: 'AI 改写逐条确认；登录、验证码与最终投递始终由你本人操作。',
-        tags: '全程可控 · 绝不代投',
-      },
-    ],
-  },
   desktop: {
-    eyebrow: '桌面端体验',
+    eyebrow: '原生桌面体验',
     heading: '像系统自带一样顺手。',
     subheading: '全键盘操作，秒开响应，告别臃肿卡顿。',
     perfChip: '秒开响应 · 丝滑流畅',
@@ -218,19 +279,21 @@ export const zh: SiteCopy = {
     ],
   },
   commandPalette: {
-    placeholder: '搜索功能、步骤、开发者参数、作者或下载…',
+    placeholder: '搜索优势对比、隐私安全、功能、沙箱生态或下载…',
     empty: '没有找到匹配的命令',
     footerHint: '↑↓ 选择 · Enter 执行 · Esc 关闭',
     close: '关闭',
     items: [
-      { id: 'step-1', group: '求职旅程', label: '01 · 盘点经历与个人经历库', keywords: '01 盘点 经历 factbase inventory', action: 'scroll', target: '#step-1' },
-      { id: 'step-2', group: '求职旅程', label: '02 · 写简历 · 119 套版式与 ATS 对比', keywords: '02 写简历 模板 ats 对比', action: 'scroll', target: '#step-2' },
-      { id: 'step-3', group: '求职旅程', label: '03 · 3D 岗位地图与通勤测算', keywords: '03 找工作 地图 通勤 等时圈', action: 'scroll', target: '#step-3' },
-      { id: 'step-4', group: '求职旅程', label: '04 · 中英文模拟面试与复练', keywords: '04 模拟面试 训练', action: 'scroll', target: '#step-4' },
-      { id: 'step-5', group: '求职旅程', label: '05 · 今日中枢与投递跟进', keywords: '05 今日中枢 autopilot', action: 'scroll', target: '#step-5' },
-      { id: 'trust', group: '导航', label: '查看防编造原理与隐私承诺', keywords: '可信 防编造 隐私 本地', action: 'scroll', target: '#trust' },
-      { id: 'desktop', group: '导航', label: '桌面端体验与快捷键', keywords: '桌面 快捷键 键帽 sequoia', action: 'scroll', target: '#desktop' },
-      { id: 'developers', group: '极客', label: '为开发者与高级玩家准备（MCP / Docker / 基准）', keywords: 'developer mcp docker sqlite json resume rendercv quickjs p50', action: 'scroll', target: '#developers' },
+      { id: 'compare', group: '核心优势', label: '为什么换掉传统 AI 简历工具（优势对比）', keywords: '对比 优势 差异 compare', action: 'scroll', target: '#compare' },
+      { id: 'trust', group: '安全与防编造', label: '数据本地化安全与多平台零偏差', keywords: '可信 防编造 隐私 本地 多平台 偏差', action: 'scroll', target: '#trust' },
+      { id: 'guard', group: '安全与防编造', label: '防编造护栏实时演练', keywords: '护栏 拦截 guard [x]', action: 'scroll', target: '#guard' },
+      { id: 'step-2', group: '它能做什么', label: '写简历 · 119 套版式与 ATS 对比', keywords: '写简历 模板 ats 对比', action: 'scroll', target: '#step-2' },
+      { id: 'step-1', group: '它能做什么', label: '01 · 盘点经历与个人经历库', keywords: '01 盘点 经历 factbase inventory', action: 'scroll', target: '#step-1' },
+      { id: 'step-3', group: '它能做什么', label: '3D 岗位地图与通勤测算', keywords: '找工作 地图 通勤 等时圈', action: 'scroll', target: '#step-3' },
+      { id: 'step-4', group: '它能做什么', label: '04 · 中英文模拟面试与复练', keywords: '04 模拟面试 训练', action: 'scroll', target: '#step-4' },
+      { id: 'step-5', group: '它能做什么', label: '05 · 今日中枢与投递跟进', keywords: '05 今日中枢 autopilot', action: 'scroll', target: '#step-5' },
+      { id: 'desktop', group: '导航', label: '原生桌面体验与快捷键', keywords: '桌面 快捷键 键帽 sequoia', action: 'scroll', target: '#desktop' },
+      { id: 'developers', group: '沙箱与扩展', label: '沙箱隔离架构、MCP 与可扩展生态', keywords: 'developer mcp docker sqlite json resume rendercv quickjs p50 沙箱 插件', action: 'scroll', target: '#developers' },
       { id: 'author', group: '信任', label: '关于作者（南枫ovo）与问题反馈', keywords: '作者 author github issues 反馈 联系', action: 'scroll', target: '#author' },
       { id: 'faq', group: '导航', label: '常见问题（安装拦截 / 免费 / 模型）', keywords: 'faq 问题 已损坏 拦截 免费', action: 'scroll', target: '#faq' },
       { id: 'download-section', group: '下载', label: '下载桌面端（全平台安装包）', keywords: '下载 download mac windows linux dmg exe', action: 'scroll', target: '#download' },
@@ -239,69 +302,42 @@ export const zh: SiteCopy = {
       { id: 'switch-lang', group: '快捷操作', label: 'Switch to English', keywords: 'english 语言 switch', action: 'lang' },
     ],
   },
-  compare: {
-    eyebrow: '对比',
-    heading: '差别，一眼看清。',
-    colDimension: '维度',
-    colOther: '常见 AI 简历工具',
-    colBetterMe: 'BetterMe 桌面端',
-    rows: [
-      {
-        dimension: '数据归属',
-        other: '存在第三方云端',
-        betterMe: '100% 存在本机，随时导出',
-      },
-      {
-        dimension: '数字真实性',
-        other: '模型随手编造百分比',
-        betterMe: '新数字自动拦截，[X] 提醒补证',
-      },
-      {
-        dimension: '排版与导出',
-        other: '换模板就要重排',
-        betterMe: '119 套版式，一键英文筛选格式',
-      },
-      {
-        dimension: '找岗位决策',
-        other: '通勤房租靠自己算',
-        betterMe: '3D 地图算清通勤与时薪',
-      },
-      {
-        dimension: '面试与推进',
-        other: '写完简历就结束',
-        betterMe: '模拟面试 → 复练 → 今日跟进',
-      },
-    ],
-  },
   developers: {
-    eyebrow: 'FOR DEVELOPERS & POWER USERS',
-    summary: '为开发者与高级玩家准备（MCP · Docker · 实测基准 · 开放格式）',
-    summaryHint: '点击展开技术细节',
+    eyebrow: 'SANDBOX & EXTENSIBILITY · 为开发者与高级玩家准备',
+    summary: '5 层安全沙箱、本地 MCP 与可扩展微应用底座（点击展开技术细节）',
+    summaryHint: '展开技术架构',
+    ecosystemNote:
+      '已内置 4 套断网沙箱微应用与标准本地 MCP 协议；后续将沿「声明式版式/岗位源包 → 签名沙箱微应用」路线逐步开放更强的社区扩展能力，同时坚守个人简历隐私零外泄边界。',
     items: [
       {
+        chip: 'QuickJS / WASM',
+        title: '单次调用即销毁的纯函数沙箱',
+        desc: '每次执行起独立 Worker + QuickJS WASM（16 MB 堆、256 KB 栈、2s CPU / 4s 墙钟硬限），无文件、无网络、无环境变量桥接。',
+      },
+      {
+        chip: 'Sandboxed Micro-Apps',
+        title: '断网 iframe 宿主 + 逐条记录授权',
+        desc: '内置 Offer 背调雷达、STAR 提词器、五险一金与期权测算 4 套受审微应用；iframe 禁同源禁联网，仅注入你手动勾选的局部记录。',
+      },
+      {
         chip: 'MCP Server',
-        title: '本地 stdio 协议直连 AI IDE',
-        desc: '通过 pnpm mcp:start 将脱敏 FactBase 事实证据、ATS 评分与防编造守卫安全暴露给 Claude Desktop、Cursor 或 Antigravity。',
+        title: '本地 stdio 协议 + 细粒度令牌授权',
+        desc: '通过 pnpm mcp:start 将脱敏 FactBase 证据、ATS 评分与防编造守卫接入 Claude Desktop、Cursor 或 Antigravity，令牌重启即撤。',
       },
       {
-        chip: 'SQLite · IndexedDB',
-        title: '开放标准格式，零厂商锁死',
-        desc: '本机多租户隔离与版本检查点备份；双向兼容 JSON Resume、RenderCV YAML、Markdown、DOCX、PDF 与离线单文件 HTML。',
+        chip: 'SQLite · Open Formats',
+        title: '多租户本地隔离与标准格式互通',
+        desc: '本机 SQLite + IndexedDB 多租户隔离与检查点；双向兼容 JSON Resume、RenderCV YAML、Markdown、DOCX、PDF 与离线 HTML。',
       },
       {
-        chip: 'Benchmarks',
-        title: '全栈工程性能实测指标',
-        desc: '桌面冷启动 p50 提速 6.72×、Web 工作台首屏急切加载体积降低 56.4%、本机 Apple Vision OCR 真机识屏约 ~708ms/屏。',
+        chip: 'Benchmarks · Docker',
+        title: '实测基准与自托管能力',
+        desc: '桌面冷启动 p50 提速 6.72×、Web 首屏急切加载减少 56.4%、本地 Vision OCR 约 ~708ms/屏；支持 Docker Compose、20 节点 Autopilot、BYOK 与 ats-en。',
       },
       {
-        chip: 'Docker · QuickJS',
-        title: '自托管镜像、沙箱与编排引擎',
-        desc: '提供 Docker Compose 自托管与 Linux amd64 镜像归档；受限 QuickJS 沙箱对比 Offer；20 节点 Autopilot；支持 BYOK、Ollama 与 ats-en。',
-      },
-      {
-        chip: 'SHA256SUMS',
-        title: '可核验构建与本地签名说明',
-        desc: '每次 Release 均附全平台 SHA256SUMS 校验文件；当前 macOS 为 ad-hoc 签名，首次打开可用 xattr -cr /Applications/BetterMe.app 放行。',
+        chip: 'OS Sandbox · SHA256',
+        title: '系统级隔离与可核验发布',
+        desc: '支持 macOS sandbox-exec 与 Linux bubblewrap 进程隔离；全平台附 SHA256SUMS，macOS ad-hoc 签名可用 xattr -cr /Applications/BetterMe.app 放行。',
       },
     ],
   },
@@ -311,7 +347,7 @@ export const zh: SiteCopy = {
     name: '南枫ovo',
     handle: '@nanfengovo',
     role: 'BetterMe 独立开发者',
-    bio: '我自己求职时受够了“AI 帮我乱编数字、换模板重排半天、简历和薪资全都传到别人云端”的割裂体验，于是从零做了这套完全免费、100% 本地优先的桌面工作台。',
+    bio: '我自己求职时受够了“AI 帮我乱编数字、多平台简历改来改去口径打架、个人履历和薪资全都传到别人云端”的割裂体验，于是从零做了这套完全免费、100% 本地优先的桌面工作台。',
     note: '目前还是个人独立维护的免费项目，暂未购置商业代码签名证书，所以首次安装会遇到系统拦截提示；所有安装包均附 SHA256 校验，有任何疑问、建议或 Bug，都可以在 GitHub Issues 直接找到我。',
     githubLabel: 'GitHub 主页',
     issuesLabel: '反馈问题 / 提建议（Issues）',

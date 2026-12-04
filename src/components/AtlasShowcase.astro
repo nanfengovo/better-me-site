@@ -27,9 +27,11 @@ const a = copy.atlas;
   </div>
 
   <div class="stage relative mx-auto mt-14 max-w-[1080px] lg:mb-16">
-    <MacWindow title={a.windowTitle}>
-      <VideoLoop srcBase="atlas-commute-isochrone" alt={a.windowTitle} />
-    </MacWindow>
+    <div class="scroll-zoom">
+      <MacWindow title={a.windowTitle}>
+        <VideoLoop srcBase="atlas-commute-isochrone" alt={a.windowTitle} controlPosition="bottom-left" />
+      </MacWindow>
+    </div>
 
     <div class="mt-6 lg:absolute lg:-right-8 lg:-bottom-16 lg:z-20 lg:mt-0 lg:w-[460px]">
       <CommuteDial copy={copy} />

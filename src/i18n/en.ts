@@ -5,15 +5,16 @@ export const en: SiteCopy = {
   seo: {
     title: 'BetterMe Career OS — Evidence-Grounded AI Career Desktop App',
     description:
-      'Turn real experience into verified career assets. From career inventory, non-fabricating resume writing, and 3D Job Atlas commute modeling to mock interviews—100% local-first and free to download.',
+      'Turn real experience into one verified career record that stays 100% local, eliminates multi-platform resume drift, and powers 119 layouts, 3D commute mapping, and mock interviews.',
     ogTitle: 'BetterMe Career OS — Evidence-Grounded AI Career Desktop App',
     ogDescription:
-      'One verified career record driving 119 resume layouts, 3D Job Atlas, read-only phone capture, and bilingual mock interviews. Your data never leaves your computer.',
+      'No fabricated metrics, 100% local-first privacy, zero multi-platform resume drift. One desktop app from resume to offer.',
   },
   nav: {
     brandName: 'BetterMe Career OS',
+    compare: 'Why Switch',
+    trust: 'Privacy & Truth',
     journey: 'Features',
-    trust: 'Privacy',
     author: 'Maker',
     faq: 'FAQ',
     download: 'Download',
@@ -54,6 +55,98 @@ export const en: SiteCopy = {
     close: 'Close',
     duration: '0:39',
   },
+  compare: {
+    eyebrow: 'Start With The Difference',
+    heading: 'Why switch from typical AI resume tools.',
+    subheading: 'Fix truthfulness, privacy, and multi-platform inconsistency before chasing speed.',
+    highlights: [
+      {
+        badge: '01 · Zero Fabrication',
+        lead: 'Numbers come only from your record.',
+        desc: 'AI tightens phrasing while blocking unverified metrics into [X] prompts—never collapse in interviews.',
+      },
+      {
+        badge: '02 · Local Privacy',
+        lead: 'Your career data never leaves your computer.',
+        desc: 'Contact info, salary targets, history, and interview notes stay strictly on your machine.',
+      },
+      {
+        badge: '03 · Zero Drift',
+        lead: 'One source of truth across every job portal.',
+        desc: 'Stop maintaining conflicting resumes across portals—edit once so dates and numbers stay aligned everywhere.',
+      },
+      {
+        badge: '04 · End-to-End',
+        lead: 'Resume, 3D offer math, and interview drills in one.',
+        desc: 'Go beyond PDFs: weigh commute and true hourly pay in 3D, then drill verbatim mock interviews.',
+      },
+    ],
+    colDimension: 'Capability',
+    colOther: 'Typical AI Resume Tools',
+    colBetterMe: 'BetterMe Career OS',
+    rows: [
+      {
+        dimension: 'Data privacy',
+        other: "Uploaded to a vendor's cloud",
+        betterMe: '100% local on your machine, export anytime',
+      },
+      {
+        dimension: 'Multi-portal sync',
+        other: 'Separate edits drift and trigger interview doubt',
+        betterMe: 'One master record projects consistent versions',
+      },
+      {
+        dimension: 'Number integrity',
+        other: 'LLMs invent percentages out of thin air',
+        betterMe: 'New numbers blocked, [X] asks for proof',
+      },
+      {
+        dimension: 'Layout & screening',
+        other: 'Re-layout on every template switch',
+        betterMe: '119 layouts + live recruiter ATS comparison',
+      },
+      {
+        dimension: 'Offers & interviews',
+        other: 'Stops after PDF export',
+        betterMe: '3D commute wage math → verbatim mock drills',
+      },
+    ],
+  },
+  trust: {
+    eyebrow: 'Local Privacy · Single Record',
+    heading: 'Private on your machine. Consistent everywhere.',
+    subheading: 'Eliminate cloud leaks, conflicting portal resumes, and AI-invented metrics in one sweep.',
+    diagram: {
+      step1: 'Your Real Experience',
+      step2Title: 'Single Career Record',
+      step2Verified: '✓ Verified Metrics',
+      step2Pending: '⚠ Unverified Quarantine',
+      step3: 'AI Phrasing Polish',
+      step4Title: 'Grounding Guard',
+      step4Desc: 'Blocks novel numbers and inserts [X] scaffolds',
+      step5: 'Consistent Multi-Portal Export',
+    },
+    pillars: [
+      {
+        badge: 'Local-First Safety',
+        title: '100% on your computer, zero cloud lock-in.',
+        desc: 'Your personal profile, salary targets, saved roles, and interview reflections stay stored locally on your machine with one-click full export anytime.',
+        tags: '100% On-Device · Portable',
+      },
+      {
+        badge: 'Zero Resume Drift',
+        title: 'One master record eliminates cross-portal contradictions.',
+        desc: 'Editing separate resumes across LinkedIn, company portals, and job boards creates date and metric mismatches that raise interviewer doubts. Update once, stay consistent everywhere.',
+        tags: 'Single Master · Synced Outputs',
+      },
+      {
+        badge: 'Always Controllable',
+        title: 'Bring any model, or work completely offline.',
+        desc: 'Connect DeepSeek, OpenAI, or Gemini keys, or run locally offline. AI rewrites need line-by-line approval, and logins or submissions stay strictly in your hands.',
+        tags: 'Your Own Key · Human-in-the-Loop',
+      },
+    ],
+  },
   groundingDemo: {
     header: 'Grounding Guard · Live Walkthrough',
     factBaseLabel: 'Your Career Record',
@@ -75,7 +168,7 @@ export const en: SiteCopy = {
     subheading: 'AI polishes the wording. Unverified numbers never reach your resume.',
   },
   write: {
-    eyebrow: '02 · Write',
+    eyebrow: 'What It Does · Write',
     heading: 'One record, 119 layouts.',
     subheading: 'Edit once, every version syncs. Flip to the ATS view to see what machines read.',
     anchors: [
@@ -85,7 +178,7 @@ export const en: SiteCopy = {
     ],
   },
   atlas: {
-    eyebrow: '03 · Find jobs',
+    eyebrow: 'What It Does · Find Jobs',
     heading: 'Put every offer on a real 3D map.',
     subheading: 'Weigh commute, rent and true hourly pay before you choose.',
     windowTitle: '3D Job Atlas · Commute isochrones',
@@ -97,7 +190,7 @@ export const en: SiteCopy = {
     ],
   },
   steps: {
-    eyebrow: 'Three more steps',
+    eyebrow: 'What It Does · Three More',
     heading: 'The other three, done right.',
     cards: [
       {
@@ -149,38 +242,6 @@ export const en: SiteCopy = {
       { minutes: 60, label: '60 min', rent: 2900, roundTripHours: 2 },
     ],
   },
-  trust: {
-    eyebrow: 'Privacy & control',
-    heading: 'No hallucinations, no cloud lock-in, no silent actions',
-    subheading: 'Trust is built into the data flow, not the slogan.',
-    diagram: {
-      step1: 'Your Real Experience',
-      step2Title: 'Single Career Record',
-      step2Verified: '✓ Verified Metrics',
-      step2Pending: '⚠ Unverified Quarantine',
-      step3: 'AI Phrasing Polish',
-      step4Title: 'Grounding Guard',
-      step4Desc: 'Blocks novel numbers and inserts [X] scaffolds',
-      step5: 'Traceable Resume & Export',
-    },
-    pillars: [
-      {
-        title: 'Your data stays local',
-        desc: 'Profiles, jobs and interview notes live on your computer; export everything anytime.',
-        tags: '100% On-Device · Portable',
-      },
-      {
-        title: 'Any model, or fully offline',
-        desc: 'Connect DeepSeek, OpenAI or Gemini keys, or run locally offline with zero cloud calls.',
-        tags: 'Your Own Key · Offline Ready',
-      },
-      {
-        title: 'Humans approve key actions',
-        desc: 'AI rewrites need your sign-off; logins, captchas and applying stay in your hands.',
-        tags: 'Always Human-in-the-Loop',
-      },
-    ],
-  },
   desktop: {
     eyebrow: 'Desktop Craft',
     heading: 'Feels native from the first keystroke.',
@@ -218,19 +279,21 @@ export const en: SiteCopy = {
     ],
   },
   commandPalette: {
-    placeholder: 'Search features, developer specs, maker, or download…',
+    placeholder: 'Search advantages, privacy, features, sandbox, or download…',
     empty: 'No matching commands found',
     footerHint: '↑↓ Navigate · Enter Run · Esc Close',
     close: 'Close',
     items: [
-      { id: 'step-1', group: 'Workflow', label: '01 · Career Inventory & Record', keywords: '01 inventory factbase', action: 'scroll', target: '#step-1' },
-      { id: 'step-2', group: 'Workflow', label: '02 · Write Resumes · 119 Layouts & ATS', keywords: '02 resume templates ats compare', action: 'scroll', target: '#step-2' },
-      { id: 'step-3', group: 'Workflow', label: '03 · 3D Job Atlas & Commute Modeling', keywords: '03 jobs atlas commute isochrone', action: 'scroll', target: '#step-3' },
-      { id: 'step-4', group: 'Workflow', label: '04 · Bilingual Mock Interviews & Drills', keywords: '04 interview mock practice', action: 'scroll', target: '#step-4' },
-      { id: 'step-5', group: 'Workflow', label: '05 · Today Hub & Follow-Ups', keywords: '05 today hub autopilot', action: 'scroll', target: '#step-5' },
-      { id: 'trust', group: 'Navigate', label: 'Factual Grounding Guard & Local Privacy', keywords: 'trust grounding privacy local', action: 'scroll', target: '#trust' },
+      { id: 'compare', group: 'Advantages', label: 'Why Switch from Typical AI Resume Tools', keywords: 'compare difference advantages', action: 'scroll', target: '#compare' },
+      { id: 'trust', group: 'Privacy & Truth', label: 'Local Privacy & Zero Multi-Portal Drift', keywords: 'trust grounding privacy local drift', action: 'scroll', target: '#trust' },
+      { id: 'guard', group: 'Privacy & Truth', label: 'Grounding Guard Live Walkthrough', keywords: 'guard demo block [x]', action: 'scroll', target: '#guard' },
+      { id: 'step-2', group: 'What It Does', label: 'Write Resumes · 119 Layouts & ATS Compare', keywords: 'resume templates ats compare', action: 'scroll', target: '#step-2' },
+      { id: 'step-1', group: 'What It Does', label: '01 · Career Inventory & Record', keywords: '01 inventory factbase', action: 'scroll', target: '#step-1' },
+      { id: 'step-3', group: 'What It Does', label: '3D Job Atlas & Commute Modeling', keywords: 'jobs atlas commute isochrone', action: 'scroll', target: '#step-3' },
+      { id: 'step-4', group: 'What It Does', label: '04 · Bilingual Mock Interviews & Drills', keywords: '04 interview mock practice', action: 'scroll', target: '#step-4' },
+      { id: 'step-5', group: 'What It Does', label: '05 · Today Hub & Follow-Ups', keywords: '05 today hub autopilot', action: 'scroll', target: '#step-5' },
       { id: 'desktop', group: 'Navigate', label: 'Desktop Craft & Shortcuts', keywords: 'desktop shortcuts keycaps sequoia', action: 'scroll', target: '#desktop' },
-      { id: 'developers', group: 'Power Users', label: 'For Developers (MCP / Docker / Benchmarks)', keywords: 'developer mcp docker sqlite json resume rendercv quickjs p50', action: 'scroll', target: '#developers' },
+      { id: 'developers', group: 'Sandbox & Extensibility', label: '5-Layer Sandbox, MCP & Micro-App Runtime', keywords: 'developer mcp docker sqlite json resume rendercv quickjs p50 sandbox plugin', action: 'scroll', target: '#developers' },
       { id: 'author', group: 'Trust', label: 'About the Maker & Feedback (GitHub Issues)', keywords: 'author maker github issues contact feedback', action: 'scroll', target: '#author' },
       { id: 'faq', group: 'Navigate', label: 'Frequently Asked Questions', keywords: 'faq free gatekeeper smartscreen', action: 'scroll', target: '#faq' },
       { id: 'download-section', group: 'Download', label: 'Download Desktop Installers (All OS)', keywords: 'download mac windows linux dmg exe', action: 'scroll', target: '#download' },
@@ -239,69 +302,42 @@ export const en: SiteCopy = {
       { id: 'switch-lang', group: 'Quick Action', label: '切换到简体中文', keywords: 'chinese 中文 language switch', action: 'lang' },
     ],
   },
-  compare: {
-    eyebrow: 'Compare',
-    heading: 'See the difference.',
-    colDimension: 'Capability',
-    colOther: 'Typical AI Resume Tools',
-    colBetterMe: 'BetterMe Career OS',
-    rows: [
-      {
-        dimension: 'Data ownership',
-        other: "Lives on a vendor's cloud",
-        betterMe: '100% on your machine, export anytime',
-      },
-      {
-        dimension: 'Number integrity',
-        other: 'LLMs invent percentages',
-        betterMe: 'New numbers blocked, [X] asks for proof',
-      },
-      {
-        dimension: 'Layout & export',
-        other: 'Re-layout on every template',
-        betterMe: '119 layouts, one-click English ATS',
-      },
-      {
-        dimension: 'Job decisions',
-        other: 'Commute and rent by hand',
-        betterMe: '3D map prices commute and real pay',
-      },
-      {
-        dimension: 'Interview & follow-up',
-        other: 'Ends at the resume',
-        betterMe: 'Mock interview → drill → daily follow-up',
-      },
-    ],
-  },
   developers: {
-    eyebrow: 'FOR DEVELOPERS & POWER USERS',
-    summary: 'For Developers & Power Users (MCP · Docker · Benchmarks · Open Formats)',
-    summaryHint: 'Expand technical specs',
+    eyebrow: 'SANDBOX & EXTENSIBILITY · FOR DEVELOPERS',
+    summary: '5-Layer Sandbox, Local MCP & Extensible Micro-App Runtime',
+    summaryHint: 'Expand technical architecture',
+    ecosystemNote:
+      'Ships today with 4 airgapped sandbox micro-apps and local stdio MCP; designed to grow cleanly toward declarative template/job-source packs and signed sandboxed micro-apps without compromising local privacy.',
     items: [
       {
+        chip: 'QuickJS / WASM',
+        title: 'Fresh per-call pure transform sandbox',
+        desc: 'Spawns an isolated Worker + QuickJS WASM (16 MB heap, 256 KB stack, 2s CPU / 4s wall limit) with zero filesystem, network, or env bridge.',
+      },
+      {
+        chip: 'Sandboxed Micro-Apps',
+        title: 'Airgapped iframe host + per-record consent',
+        desc: 'Includes 4 reviewed micro-apps (Offer Backcheck, STAR Prompter, Tax/Fund, Equity). No same-origin, no network; only user-checked records enter.',
+      },
+      {
         chip: 'MCP Server',
-        title: 'Local stdio server for AI IDEs',
-        desc: 'Run pnpm mcp:start to expose PII-redacted FactBase evidence, ATS scoring, and the grounding guard to Claude Desktop, Cursor, or Antigravity.',
+        title: 'Local stdio server + scoped delegation tokens',
+        desc: 'Run pnpm mcp:start to expose PII-redacted FactBase evidence and ATS scoring to Claude Desktop, Cursor, or Antigravity; tokens revoke on restart.',
       },
       {
-        chip: 'SQLite · IndexedDB',
-        title: 'Open portable formats, zero lock-in',
-        desc: 'Multi-tenant local storage with checkpoints; bi-directional JSON Resume, RenderCV YAML, Markdown, DOCX, PDF, and offline single-file HTML.',
+        chip: 'SQLite · Open Formats',
+        title: 'Multi-tenant isolation & portable standards',
+        desc: 'Local SQLite + IndexedDB checkpoints; bi-directional JSON Resume, RenderCV YAML, Markdown, DOCX, PDF, and offline single-file HTML.',
       },
       {
-        chip: 'Benchmarks',
-        title: 'Measured full-stack engineering numbers',
-        desc: '6.72× faster desktop cold-start p50, 56.4% smaller initial eager web bundle, and ~708ms/screen local Apple Vision OCR on device mirror.',
+        chip: 'Benchmarks · Docker',
+        title: 'Measured benchmarks & self-hosting',
+        desc: '6.72× faster desktop cold-start p50, 56.4% smaller initial eager web bundle, ~708ms/screen Vision OCR; Docker Compose, 20-node Autopilot, BYOK & ats-en.',
       },
       {
-        chip: 'Docker · QuickJS',
-        title: 'Self-hosting, sandbox & workflow graph',
-        desc: 'Docker Compose & Linux amd64 runtime archive; restricted QuickJS sandbox for offer math; 20-node Autopilot; BYOK, Ollama & ats-en mode.',
-      },
-      {
-        chip: 'SHA256SUMS',
-        title: 'Verifiable builds & ad-hoc signing',
-        desc: 'Every release ships SHA256SUMS-*.txt files. Current macOS builds use ad-hoc signing; run xattr -cr /Applications/BetterMe.app if blocked.',
+        chip: 'OS Sandbox · SHA256',
+        title: 'OS-level isolation & verifiable builds',
+        desc: 'Supports macOS sandbox-exec and Linux bubblewrap isolation; SHA256SUMS on every build, macOS ad-hoc signing via xattr -cr /Applications/BetterMe.app.',
       },
     ],
   },
@@ -311,7 +347,7 @@ export const en: SiteCopy = {
     name: '南枫ovo',
     handle: '@nanfengovo',
     role: 'Independent Creator of BetterMe Career OS',
-    bio: 'I built BetterMe Career OS after getting tired of AI resume tools inventing fake percentages, breaking layouts on every template switch, and locking private career data on third-party clouds.',
+    bio: 'I built BetterMe Career OS after getting tired of AI resume tools inventing fake percentages, drifting versions across job portals, and locking private career data on third-party clouds.',
     note: 'This is a free independent project without commercial code-signing certificates yet, so your OS may show a security prompt on first launch. Every build ships SHA-256 checksums, and you can reach me directly on GitHub Issues.',
     githubLabel: 'GitHub Profile',
     issuesLabel: 'Report Bugs / Feedback (Issues)',

@@ -16,7 +16,7 @@ export function initHeroUnfold() {
   let ticking = false;
   const update = () => {
     ticking = false;
-    const progress = Math.min(1, Math.max(0, window.scrollY / 300));
+    const progress = Math.min(1, Math.max(0, window.scrollY / 340));
     stage.style.setProperty('--p', progress.toFixed(4));
   };
 

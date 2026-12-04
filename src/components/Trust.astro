@@ -23,7 +23,7 @@ const { copy } = Astro.props;
   </div>
 
   <!-- Evidence-Grounding Pipeline Diagram with Glowing Particle -->
-  <div class="reveal glass liquid-edge relative mt-12 p-6 sm:p-10">
+  <div class="scroll-zoom glass liquid-edge relative mt-12 p-6 sm:p-10">
     <!-- Desktop SVG Path + Animated Light Dot (hidden on mobile) -->
     <div class="pointer-events-none absolute inset-x-10 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden="true">
       <svg viewBox="0 0 1000 20" class="h-5 w-full overflow-visible" fill="none">
@@ -84,9 +84,10 @@ const { copy } = Astro.props;
   <div class="mt-8 grid gap-6 md:grid-cols-3">
     {copy.trust.pillars.map((pillar, i) => (
       <article
-        class="reveal glass liquid-edge spotlight p-7"
+        class="reveal glass liquid-edge spotlight apple-tile p-7"
         style={`--delay: ${i * 60}ms`}
       >
+        <span class="mono-chip mb-3 text-accent">{pillar.badge}</span>
         <h3 class="text-lg font-semibold text-text">{pillar.title}</h3>
         <p class="mt-3 text-sm leading-relaxed text-text-secondary">{pillar.desc}</p>
         <p class="mt-4 font-mono text-[11px] text-text-muted">{pillar.tags}</p>
