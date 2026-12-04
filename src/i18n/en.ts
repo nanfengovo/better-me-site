@@ -95,6 +95,7 @@ export const en: SiteCopy = {
           'Real-device mirror & phone-use visual collector (macOS iPhone Mirroring or Android adb + scrcpy, ~708ms/screen local Vision OCR): strictly read-only collection across BOSS Zhipin, 51JOB, Liepin, LinkedIn, and Zhaopin—blocking apply/message writes and pausing for human control on logins or CAPTCHAs.',
         ],
         windowTitle: '3D Job Atlas · Commute Isochrones & Device Mirror',
+        extraAlts: ['3D Job Atlas Commute Isochrones', '3D Job Atlas Nearby Radar'],
         phoneUseTag: 'Device Mirror · Read-Only',
         phoneUseTitle: 'Device Mirror Demo Video Coming Soon',
         phoneUseDesc:
@@ -123,6 +124,7 @@ export const en: SiteCopy = {
           'Orchestrate repeatable job-search steps with the 20-node Autopilot Studio—logins, CAPTCHAs, and final submissions always remain strictly human-in-the-loop.',
         ],
         windowTitle: 'Today & Goals Hub · 20-Node Autopilot',
+        extraAlts: ['20-Node Autopilot Studio'],
       },
     ],
   },
@@ -261,7 +263,6 @@ export const en: SiteCopy = {
         arch: 'M1 / M2 / M3 / M4 (arm64)',
         format: '.dmg installer',
         note: 'Includes full local services and iPhone Mirroring support',
-        fallbackSize: '~140 MB',
       },
       {
         id: 'mac-x64',
@@ -269,15 +270,13 @@ export const en: SiteCopy = {
         arch: 'Intel (x64)',
         format: '.dmg installer',
         note: 'For Intel-based Mac computers',
-        fallbackSize: '~145 MB',
       },
       {
         id: 'win-x64',
         title: 'Windows',
-        arch: 'Windows 10 / 11 (x64)',
+        arch: 'Windows (x64)',
         format: '-setup.exe installer',
         note: 'Custom install path & Android device mirroring ready',
-        fallbackSize: '~120 MB',
       },
       {
         id: 'linux-x64',
@@ -285,7 +284,6 @@ export const en: SiteCopy = {
         arch: 'x64 (glibc ≥ 2.34)',
         format: '.AppImage portable binary',
         note: 'Mark executable and run directly',
-        fallbackSize: '~130 MB',
       },
     ],
   },

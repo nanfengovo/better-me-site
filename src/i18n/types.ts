@@ -61,6 +61,7 @@ export interface SiteCopy {
       phoneUseDesc?: string;
       placeholderTitle?: string;
       placeholderDesc?: string;
+      extraAlts?: string[];
     }[];
   };
   trust: {
@@ -129,7 +130,6 @@ export interface SiteCopy {
       arch: string;
       format: string;
       note: string;
-      fallbackSize: string;
     }[];
   };
   installGuide: {

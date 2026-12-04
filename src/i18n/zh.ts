@@ -95,6 +95,7 @@ export const zh: SiteCopy = {
           '真机镜像视觉采集（macOS iPhone 镜像 / Android adb + scrcpy，本机 Vision OCR 约 708ms/屏）：支持在 BOSS直聘、51JOB、猎聘、LinkedIn、智联招聘 上严格只读整理岗位，底层拦截投递与沟通动作，遇到登录或验证码立即交由人工接管。',
         ],
         windowTitle: '3D 岗位地图 · 通勤等时圈与真机只读采集',
+        extraAlts: ['3D 岗位地图通勤等时圈', '3D 岗位地图周边企业雷达'],
         phoneUseTag: '真机镜像 · 只读采集',
         phoneUseTitle: '真机镜像采集演示视频即将上线',
         phoneUseDesc:
@@ -123,6 +124,7 @@ export const zh: SiteCopy = {
           '20 节点 Autopilot 可视化编排求职任务，登录、验证码与最终提交始终保留人工确认，绝不越权自动投递。',
         ],
         windowTitle: '今日与目标中枢 · 20 节点 Autopilot',
+        extraAlts: ['20 节点 Autopilot 自动化工坊'],
       },
     ],
   },
@@ -261,7 +263,6 @@ export const zh: SiteCopy = {
         arch: 'M1 / M2 / M3 / M4 (arm64)',
         format: '.dmg 安装包',
         note: '含 iPhone 镜像视觉采集等完整桌面能力',
-        fallbackSize: '约 140 MB',
       },
       {
         id: 'mac-x64',
@@ -269,15 +270,13 @@ export const zh: SiteCopy = {
         arch: 'Intel (x64)',
         format: '.dmg 安装包',
         note: '适用于 Intel 处理器的 Mac 电脑',
-        fallbackSize: '约 145 MB',
       },
       {
         id: 'win-x64',
         title: 'Windows',
-        arch: 'Windows 10 / 11 (x64)',
+        arch: 'Windows (x64)',
         format: '-setup.exe 安装包',
         note: '支持自定义安装路径与 Android 真机镜像',
-        fallbackSize: '约 120 MB',
       },
       {
         id: 'linux-x64',
@@ -285,7 +284,6 @@ export const zh: SiteCopy = {
         arch: 'x64 (glibc ≥ 2.34)',
         format: '.AppImage 免安装镜像',
         note: '赋予可执行权限即可直接运行',
-        fallbackSize: '约 130 MB',
       },
     ],
   },

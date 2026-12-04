@@ -1,0 +1,1 @@
+const a="gemini-3.1-flash-lite",i={provider:"gemini",baseUrl:"https://generativelanguage.googleapis.com/v1beta/openai/",apiKey:"",model:a,temperature:.3};function r(e){return e.provider==="gemini"&&e.model==="gemini-1.5-flash"&&new URL(e.baseUrl).origin==="https://generativelanguage.googleapis.com"?{...e,model:a}:e}export{i as D,a,r as u};

@@ -1,14 +1,35 @@
 ---
 import type { SiteCopy } from '../i18n/types';
+import type { ReleaseAsset } from '../lib/release';
 import Section from './Section.astro';
 
 interface Props {
   copy: SiteCopy;
   releaseTag: string;
   changelogUrl: string;
+  releaseAssets: ReleaseAsset[];
 }
 
-const { copy, releaseTag, changelogUrl } = Astro.props;
+const { copy, releaseTag, changelogUrl, releaseAssets } = Astro.props;
+
+const ASSET_REGEX: Record<'mac-arm' | 'mac-x64' | 'win-x64' | 'linux-x64', RegExp> = {
+  'mac-arm': /macos-arm64\.dmg$/i,
+  'mac-x64': /macos-x64\.dmg$/i,
+  'win-x64': /windows-x64-setup\.exe$/i,
+  'linux-x64': /linux-x64\.AppImage$/i,
+};
+
+const SHA_REGEX: Record<'mac-arm' | 'mac-x64' | 'win-x64' | 'linux-x64', RegExp> = {
+  'mac-arm': /^SHA256SUMS-darwin-arm64\.txt$/i,
+  'mac-x64': /^SHA256SUMS-darwin-x64\.txt$/i,
+  'win-x64': /^SHA256SUMS-win32-x64\.txt$/i,
+  'linux-x64': /^SHA256SUMS-linux-x64\.txt$/i,
+};
+
+function formatSize(bytes?: number): string {
+  if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return '';
+  return `${(bytes / (1024 * 1024)).toFixed(0)} MB`;
+}
 ---
 
 <Section id="download" ariaLabel={copy.download.heading} class="border-t border-border/60">
@@ -25,51 +46,58 @@ const { copy, releaseTag, changelogUrl } = Astro.props;
   </div>
 
   <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {copy.download.cards.map((card, i) => (
-      <article
-        data-download-card={card.id}
-        class="reveal flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-shadow hover:shadow-[0_14px_32px_-12px_var(--ui-shadow)]"
-        style={`--delay: ${i * 60}ms`}
-      >
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-text-muted">{card.format}</span>
-            <span
-              data-recommended-badge
-              hidden
-              class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent"
-            >
-              {copy.download.recommendedTag}
-            </span>
-          </div>
-          <h3 class="mt-3 text-lg font-bold text-text">{card.title}</h3>
-          <p class="mt-1 text-xs font-medium text-accent">{card.arch}</p>
-          <p class="mt-3 text-xs leading-relaxed text-text-secondary">{card.note}</p>
-        </div>
+    {copy.download.cards.map((card, i) => {
+      const asset = releaseAssets.find((a) => ASSET_REGEX[card.id].test(a.name));
+      const shaAsset = releaseAssets.find((a) => SHA_REGEX[card.id].test(a.name));
+      const sizeText = formatSize(asset?.size);
 
-        <div class="mt-6 border-t border-border pt-4">
-          <div class="mb-3 flex items-center justify-between text-xs text-text-muted">
-            <span data-size-for={card.id}>{card.fallbackSize}</span>
+      return (
+        <article
+          data-download-card={card.id}
+          class="reveal flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-shadow hover:shadow-[0_14px_32px_-12px_var(--ui-shadow)]"
+          style={`--delay: ${i * 60}ms`}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-text-muted">{card.format}</span>
+              <span
+                data-recommended-badge
+                hidden
+                class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent"
+              >
+                {copy.download.recommendedTag}
+              </span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-text">{card.title}</h3>
+            <p class="mt-1 text-xs font-medium text-accent">{card.arch}</p>
+            <p class="mt-3 text-xs leading-relaxed text-text-secondary">{card.note}</p>
+          </div>
+
+          <div class="mt-6 border-t border-border pt-4">
+            <div class="mb-3 flex items-center justify-between text-xs text-text-muted">
+              <span data-size-for={card.id}>{sizeText}</span>
+              <a
+                href={shaAsset?.url || changelogUrl}
+                data-sha-for={card.id}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-border-strong underline-offset-4 hover:text-text"
+              >
+                {copy.download.shaLabel}
+              </a>
+            </div>
             <a
-              href={changelogUrl}
-              data-sha-for={card.id}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="underline decoration-border-strong underline-offset-4 hover:text-text"
+              href={asset?.url || changelogUrl}
+              data-download-target={card.id}
+              data-asset-name={asset?.name || ''}
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
             >
-              {copy.download.shaLabel}
+              <span>{copy.download.downloadBtn}</span>
             </a>
           </div>
-          <a
-            href={changelogUrl}
-            data-download-target={card.id}
-            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
-          >
-            <span>{copy.download.downloadBtn}</span>
-          </a>
-        </div>
-      </article>
-    ))}
+        </article>
+      );
+    })}
   </div>
 
   <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-text-muted">

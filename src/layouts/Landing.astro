@@ -70,7 +70,12 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
       <Desktop copy={copy} />
       <Compare copy={copy} />
       <FAQ copy={copy} />
-      <DownloadCTA copy={copy} releaseTag={release.tag} changelogUrl={release.htmlUrl} />
+      <DownloadCTA
+        copy={copy}
+        releaseTag={release.tag}
+        changelogUrl={release.htmlUrl}
+        releaseAssets={release.assets}
+      />
     </main>
     <InstallGuide copy={copy} />
     <Footer copy={copy} changelogUrl={release.htmlUrl} />

@@ -1,0 +1,340 @@
+import{_ as g,a as f,b as x,c as b,d as y,e as v,f as w,g as k,h as _,i as z,j,k as S}from"./resume-theme-styles-DwgMrZBS.js";import{s as C,j as I}from"./vendor-react-CgWgFjYT.js";import{E as B,a as A,r as E,F as R}from"./workspace-overlays-z4dY3x5K.js";import{s as P}from"./career-studio-adoption-DaRZP6yO.js";import{f as T}from"./CareerStudioWorkspace-D07npJOU.js";import{o as i,a as $,s as t,_ as H}from"./vendor-zod-BTmUVwCF.js";import"./boot-runtime-B-80TE5-.js";import"./better-me-core-CymU-cdX.js";import"./better-me-opportunities-B7Jq5JXM.js";import"./design-system-DB7JML4P.js";import"./vendor-lucide-BNXcjZch.js";import"./agent-sidebar-shell-9zjwTc7w.js";import"./template-catalogs-DkT70I7P.js";import"./fact-editor-jXX_fUmo.js";import"./desktop-shell-C1NLbtAn.js";import"./vendor-swr-BARq044I.js";import"./vendor-simple-icons-RGbmWh9C.js";import"./career-studio-client-DKuHLI7o.js";import"./career-studio-evidence-C3iqCbB5.js";/* empty css                     */const N=`/* Original BetterMe paper system. System fonts only; all sizing and colour
+   controls come from the selected ResumeView, including when printing. */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 1px 2px #25352c0d, 0 8px 20px #25352c0a, 0 30px 65px -28px #25352c30;
+}
+
+.resume-document {
+  --resume-rule: color-mix(in srgb, var(--resume-accent) 24%, white);
+  --resume-tint: color-mix(in srgb, var(--resume-accent) 4%, white);
+  padding: var(--resume-margin);
+  color: #26332f;
+  font-size: var(--resume-body-size);
+  line-height: var(--resume-line-height);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+.resume-document h1,
+.resume-document h2,
+.resume-document h3,
+.resume-document p { margin: 0; }
+.resume-document a { color: inherit; text-decoration-thickness: .6px; text-underline-offset: 3px; }
+.resume-document a:hover { text-decoration: underline; }
+.resume-sheet.resume-document h1 {
+  font-size: var(--resume-name-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  color: var(--resume-accent);
+}
+.resume-sheet:lang(zh-CN) h1 { letter-spacing: .065em; }
+.resume-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--resume-accent);
+}
+.resume-identity, .resume-contact, .resume-body, .resume-experience-list { min-width: 0; }
+.resume-header.has-avatar { grid-template-columns: minmax(0, 1fr) 23mm; column-gap: 22px; }
+.resume-sheet .resume-headline {
+  margin-top: 9px;
+  color: #3e4c46;
+  font-size: 1.08em;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+.resume-contact { color: #5c6660; font-size: .84em; line-height: 1.7; }
+.resume-contact-details > span { display: inline; }
+.resume-links { display: flex; flex-wrap: wrap; gap: 2px 15px; margin: 4px 0 0; padding: 0; list-style: none; }
+.resume-links > li { min-width: 0; }
+.resume-avatar {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  width: 23mm;
+  height: 30mm;
+  object-fit: cover;
+  border: 1px solid var(--resume-rule);
+  border-radius: 1px;
+}
+.resume-sheet .resume-section { margin-top: var(--resume-section-spacing); }
+.resume-sheet .resume-section h2 {
+  margin-bottom: 11px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--resume-rule);
+  color: var(--resume-accent);
+  font-size: var(--resume-heading-size);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+}
+.resume-sheet:lang(zh-CN) .resume-section h2 { letter-spacing: .09em; }
+.resume-keywords { display: flex; flex-wrap: wrap; gap: 3px 16px; margin: 0; padding: 0; list-style: none; }
+.resume-keywords li { min-width: 0; }
+.resume-experience + .resume-experience { margin-top: calc(var(--resume-section-spacing) * .78); }
+.resume-experience-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 18px; }
+.resume-sheet .resume-experience-heading h3 { flex: 1 1 58%; min-width: 0; font-size: 1.04em; line-height: 1.55; font-weight: 700; color: #23362c; text-wrap: pretty; }
+.resume-role { font-weight: 500; }
+.resume-dates { margin-left: auto !important; color: #657069; font-size: .82em; line-height: 1.65; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resume-project-name { margin-top: 5px !important; font-weight: 600; }
+.resume-tech, .resume-experience-url { margin-top: 4px !important; color: #5a6860; font-size: .87em; line-height: 1.65; }
+.resume-tech strong { font-weight: 600; }
+.resume-experience-url a { text-decoration: underline; }
+.resume-claims { margin: 7px 0 0; padding-left: 1.2em; list-style: disc; white-space: pre-line; }
+.resume-claims li { padding-left: .12em; }
+.resume-claims li::marker { color: color-mix(in srgb, var(--resume-accent) 65%, #78837b); font-size: .7em; }
+.resume-claims li + li { margin-top: .32em; }
+.resume-claims li.resume-claim-subheading { list-style: none; margin-left: -1.2em; margin-top: .65em; margin-bottom: .18em; padding-left: .5em; border-left: 2.5px solid var(--resume-accent); font-weight: 700; color: #1f2e28; font-size: .96em; letter-spacing: .02em; }
+.resume-claims li.resume-claim-subheading:first-child { margin-top: .15em; }
+.resume-claims li.resume-claim-subheading[data-empty-subheading="true"] { display: none; }
+.resume-claims li.resume-claim-project-title { list-style: none; margin-left: -1.2em; margin-top: .3em; margin-bottom: .2em; padding: 2px 7px; border-radius: 4px; background: color-mix(in srgb, var(--resume-accent) 7%, transparent); font-weight: 700; color: var(--resume-accent); }
+.resume-claims li.resume-claim-meta { list-style: none; margin-left: -.5em; padding-left: .5em; border-left: 1.5px solid var(--resume-rule); color: #36453f; }
+.resume-claims li.resume-claim-child { margin-left: .5em; padding-left: .15em; }
+.resume-claims li.resume-claim-continuation { list-style: none; margin-top: .04em; padding-left: .12em; }
+.resume-claims li.resume-claim-continuation.is-child { margin-left: .5em; }
+.resume-template-attribution { clear:both; grid-column:1 / -1; margin-top:var(--resume-section-spacing); padding-top:7px; border-top:1px solid #ddd; color:#656565; font-size:7pt; line-height:1.5; break-inside:avoid; overflow-wrap:anywhere; }
+
+/* CLASSIC — centered identity, serif chapter labels and quiet horizontal rules. */
+.resume-sheet.resume-template-zh-classic .resume-header { gap: 9px; padding-bottom: 21px; }
+.resume-template-zh-classic .resume-identity,
+.resume-template-zh-classic .resume-contact { text-align: center; }
+.resume-template-zh-classic .resume-links { justify-content: center; }
+.resume-sheet.resume-template-zh-classic h1 { font-family: var(--resume-serif-family); font-weight: 600; }
+.resume-sheet.resume-template-zh-classic .resume-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 0;
+  padding: 0;
+  font-family: var(--resume-serif-family);
+  font-weight: 700;
+}
+.resume-template-zh-classic .resume-section h2::after { content: ""; flex: 1; min-width: 8mm; height: 1px; background: var(--resume-rule); }
+.resume-sheet.resume-template-zh-classic:lang(en) .resume-section h2 { font-family: inherit; font-size: var(--resume-heading-size); letter-spacing: .055em; }
+
+/* ATS — a single sequential text column, readable link destinations and no
+   visual reordering. Actual parser compatibility remains a separate check. */
+.resume-sheet.resume-template-en-ats { color: #202020; }
+.resume-sheet.resume-template-en-ats h1 { color: #202020; font-weight: 700; }
+.resume-sheet.resume-template-en-ats .resume-header { display: block; padding-bottom: 15px; border-color: #363636; }
+.resume-sheet.resume-template-en-ats .resume-headline { margin-top: 7px; font-size: 1em; font-weight: 400; color: inherit; }
+.resume-template-en-ats .resume-contact { margin-top: 8px; color: #393939; }
+.resume-template-en-ats .resume-links { display: block; }
+.resume-template-en-ats .resume-links li + li { margin-top: 2px; }
+.resume-template-en-ats .resume-summary,
+.resume-template-en-ats .resume-keywords { display: block; }
+.resume-template-en-ats .resume-keywords li { display: inline; }
+.resume-template-en-ats .resume-keywords li + li::before { content: "; "; }
+.resume-sheet.resume-template-en-ats .resume-section h2 { padding: 0 0 5px; border-color: #c9c9c9; color: #202020; }
+.resume-sheet.resume-template-en-ats:lang(en) .resume-section h2 { text-transform: uppercase; font-size: var(--resume-heading-size); letter-spacing: .065em; }
+.resume-template-en-ats .resume-experience-heading { display: block; }
+.resume-sheet.resume-template-en-ats .resume-experience-heading h3 { color: #202020; }
+.resume-sheet.resume-template-en-ats .resume-dates { margin: 2px 0 0 !important; font-size: .86em; color: #444; }
+.resume-template-en-ats .resume-tech,
+.resume-template-en-ats .resume-experience-url { color: #444; }
+.resume-template-en-ats .resume-claims li::marker { color: #444; }
+
+/* MODERN — an architectural masthead, restrained tint and a fine experience rail. */
+.resume-sheet.resume-template-clean-modern .resume-header {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+  align-items: center;
+  gap: 16px 22px;
+  border: 0;
+  border-top: 3px solid var(--resume-accent);
+  padding: 20px;
+  background: var(--resume-tint);
+}
+.resume-sheet.resume-template-clean-modern .resume-header.has-avatar { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr) 23mm; }
+.resume-template-clean-modern .resume-header.has-avatar .resume-avatar { grid-column: 3; grid-row: 1; }
+.resume-sheet.resume-template-clean-modern .resume-headline { color: var(--resume-accent); font-size: 1.03em; }
+.resume-template-clean-modern .resume-links { display: block; }
+.resume-template-clean-modern .resume-summary { display: flex; flex-wrap: wrap; gap: 0 23px; }
+.resume-template-clean-modern .resume-summary-section { flex: 1 1 180px; min-width: 0; }
+.resume-template-clean-modern .resume-keywords { gap: 5px 6px; }
+.resume-template-clean-modern .resume-keywords li { padding: 2px 7px; border: 1px solid var(--resume-rule); border-radius: 2px; background: var(--resume-tint); color: var(--resume-accent); font-size: .94em; }
+.resume-sheet.resume-template-clean-modern .resume-section h2 { padding-bottom: 7px; border-bottom: 2px solid var(--resume-rule); }
+.resume-template-clean-modern .resume-experience { padding-left: 13px; border-left: 1px solid var(--resume-rule); }
+
+/* EDITORIAL — a broad serif masthead and a consistent marginal label column. */
+.resume-sheet.resume-template-editorial .resume-header { padding-bottom: 25px; gap: 13px; border-bottom: 1px solid var(--resume-accent); }
+.resume-sheet.resume-template-editorial h1 { font-family: var(--resume-serif-family); font-weight: 400; line-height: 1.15; }
+.resume-sheet.resume-template-editorial:lang(zh-CN) h1 { letter-spacing: .035em; }
+.resume-sheet.resume-template-editorial .resume-headline { margin-top: 11px; font-weight: 400; letter-spacing: .015em; }
+.resume-sheet.resume-template-editorial .resume-section { display: grid; grid-template-columns: minmax(0, 29mm) minmax(0, 1fr); gap: 5mm; }
+.resume-sheet.resume-template-editorial .resume-section h2 { margin: 0; padding: 2px 0 0; border: 0; font-family: var(--resume-serif-family); font-weight: 500; letter-spacing: .015em; }
+.resume-sheet.resume-template-editorial:lang(zh-CN) .resume-section h2 { letter-spacing: .02em; }
+.resume-template-editorial .resume-experience-heading { display: block; }
+.resume-sheet.resume-template-editorial .resume-dates { margin: 4px 0 7px !important; font-size: .8em; letter-spacing: .03em; }
+.resume-template-editorial .resume-experience + .resume-experience { margin-top: var(--resume-section-spacing); }
+.resume-template-editorial .resume-keywords { gap: 4px 14px; }
+.resume-template-editorial .resume-avatar { border: 0; border-radius: 0; }
+
+/* SIDEBAR — a restrained personal-information rail and an open main column. */
+.resume-sheet.resume-template-sidebar { display: grid; grid-template-columns: 42mm minmax(0, 1fr); column-gap: 9mm; align-items: start; }
+.resume-sheet.resume-template-sidebar .resume-header { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 17px 13px; border: 0; border-top: 3px solid var(--resume-accent); background: var(--resume-tint); }
+.resume-sheet.resume-template-sidebar h1 { font-size: calc(var(--resume-name-size) * .72); line-height: 1.35; letter-spacing: -.025em; }
+.resume-sheet.resume-template-sidebar:lang(zh-CN) h1 { letter-spacing: .035em; }
+.resume-sheet.resume-template-sidebar .resume-headline { margin-top: 9px; font-size: 1em; line-height: 1.65; }
+.resume-template-sidebar .resume-contact-details { white-space: normal; line-height: 1.9; }
+.resume-template-sidebar .resume-links { display: block; margin-top: 8px; }
+.resume-template-sidebar .resume-links li + li { margin-top: 5px; }
+.resume-template-sidebar .resume-avatar { order: -1; align-self: flex-start; border: 0; border-radius: 0; }
+.resume-sheet.resume-template-sidebar .resume-body > .resume-section:first-child,
+.resume-sheet.resume-template-sidebar .resume-body > .resume-summary:first-child > .resume-section:first-child { margin-top: 0; }
+.resume-sheet.resume-template-sidebar .resume-section h2 { border: 0; padding-bottom: 0; }
+.resume-template-sidebar .resume-experience-heading { display: block; }
+.resume-sheet.resume-template-sidebar .resume-dates { margin: 3px 0 0 !important; }
+.resume-template-sidebar .resume-claims { padding-left: 1.05em; }
+
+/* COMPACT — a clean information band and economical, adjustable rhythm. */
+.resume-sheet.resume-template-compact .resume-header { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 12px 20px; padding-bottom: 13px; border-bottom: 2px solid var(--resume-accent); }
+.resume-sheet.resume-template-compact .resume-header.has-avatar { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) 18mm; gap: 10px; }
+.resume-template-compact .resume-header.has-avatar .resume-avatar { grid-column: 3; grid-row: 1; width: 18mm; height: 24mm; }
+.resume-sheet.resume-template-compact h1 { font-size: calc(var(--resume-name-size) * .85); }
+.resume-sheet.resume-template-compact .resume-contact { font-size: .8em; }
+.resume-sheet.resume-template-compact .resume-section { margin-top: calc(var(--resume-section-spacing) * .7); }
+.resume-sheet.resume-template-compact .resume-section h2 { margin-bottom: 8px; padding: 4px 8px; border: 0; background: var(--resume-tint); }
+.resume-template-compact .resume-experience + .resume-experience { margin-top: calc(var(--resume-section-spacing) * .48); }
+.resume-template-compact .resume-claims li + li { margin-top: .16em; }
+.resume-template-compact .resume-links { gap: 2px 10px; }
+.resume-template-compact .resume-summary { display: flex; gap: 20px; }
+.resume-template-compact .resume-summary-section { flex: 1; min-width: 0; }
+
+@media print {
+  .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .resume-document, .resume-document * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* @page uses the selected margin from ResumePreview. Removing this padding
+     avoids counting that same user-controlled margin a second time. */
+  .resume-sheet.resume-document { font-size: var(--resume-body-size) !important; line-height: var(--resume-line-height) !important; padding: 0 !important; box-shadow: none; }
+  .resume-sheet .resume-header, .resume-sheet .resume-experience-heading { break-inside: avoid; page-break-inside: avoid; }
+  .resume-sheet .resume-section, .resume-sheet .resume-experience, .resume-sheet .resume-claims { break-inside: auto; }
+  /* Imported lead-ins (e.g. 内容 → 核心项目) are headings, not body. Keep
+     them with the next line, but never glue a final label to the next job. */
+  .resume-sheet .resume-section h2,
+  .resume-sheet .resume-experience > :is(.resume-experience-heading, .resume-project-name, .resume-experience-url, .resume-tech):not(:last-child),
+  .resume-sheet .resume-claims > :is(.resume-claim-subheading, .resume-claim-project-title):not(:last-child) { break-after: avoid; page-break-after: avoid; }
+  .resume-sheet .resume-claims > li:first-child { break-before: avoid; page-break-before: avoid; }
+  .resume-sheet .resume-claims > li { break-inside: avoid; page-break-inside: avoid; }
+  .resume-sheet p, .resume-sheet li { orphans: 2; widows: 2; }
+  .resume-sheet.resume-template-clean-modern .resume-summary { display: block; }
+  /* Chromium fragments nested grids before honouring descendants' keep rules.
+     Keep the exact same label/rail widths using normal flow on printed pages. */
+  .resume-sheet.resume-template-editorial .resume-section { display: block; padding-left: 34mm; }
+  .resume-sheet.resume-template-editorial .resume-section > h2 { float: left; width: 29mm; margin-left: -34mm; }
+  .resume-sheet.resume-template-editorial .resume-section::after { content: ""; display: block; clear: both; }
+  .resume-sheet.resume-template-sidebar { display: block !important; }
+  .resume-sheet.resume-template-sidebar .resume-header { float: left; width: 42mm; box-sizing: border-box; }
+  .resume-sheet.resume-template-sidebar .resume-body { margin-left: 51mm; }
+  .resume-sheet a { text-decoration: none; }
+}
+`,O=`/* Theme adapters are opt-in. Legacy documents retain source styling.
+   Geometry belongs to template styles; this file only maps visual tokens. */
+.resume-sheet.resume-document[data-resume-theme] {
+  color-scheme: light;
+  color: var(--resume-text);
+  background-color: var(--resume-paper);
+  font-family: var(--resume-body-font);
+  --resume-tint: var(--resume-accent-soft);
+  --jsonresume-keyword-bg: var(--resume-accent-soft);
+  --jsonresume-keyword-ink: var(--resume-accent);
+}
+.resume-sheet.resume-document[data-resume-theme] :is(h1, .resume-section h2) { color: var(--resume-accent); }
+.resume-sheet.resume-document[data-resume-theme] h1 { font-family: var(--resume-name-font); }
+.resume-sheet.resume-document[data-resume-theme] :is(.resume-section h2, .resume-experience-heading h3) { font-family: var(--resume-heading-font); }
+.resume-sheet.resume-document[data-resume-theme] :is(.resume-body, .resume-section, .resume-experience, .resume-experience-heading h3, .resume-role, .resume-organization, .resume-headline, .resume-claims, .resume-keywords) { color: var(--resume-text); }
+.resume-sheet.resume-document[data-resume-theme] :is(.resume-contact, .resume-contact-details, .resume-links, .resume-dates, .resume-tech, .resume-experience-url, .resume-template-attribution) { color: var(--resume-muted); }
+.resume-sheet.resume-document[data-resume-theme] a { color: inherit; }
+.resume-sheet.resume-document[data-resume-theme] :is(.resume-section h2, .resume-header, .resume-template-attribution) { border-color: var(--resume-rule); }
+.resume-sheet.resume-document[data-resume-theme] .resume-claims li::marker { color: var(--resume-accent); }
+.resume-sheet.resume-document[data-resume-theme] .resume-section h2::after { background-color: var(--resume-rule); }
+
+/* Source layouts share semantic regions even when their palettes are fixed.
+   Use translucent accent surfaces to retain contrast for all built-in themes. */
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="template"] :is(.resume-identity, .resume-contact, .resume-header, .resume-headline, .resume-body, .resume-experience-heading, .resume-experience, .resume-summary, .resume-section) {
+  background-color: var(--resume-paper);
+  background-image: none;
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="template"] .resume-section h2 { background-color: var(--resume-accent-soft); }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="template"] {
+  background-image: none;
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="template"] :is(.resume-skill-list li, .resume-keywords li) {
+  color: var(--resume-text);
+  background-color: var(--resume-accent-soft);
+  border-color: var(--resume-rule);
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="template"] .resume-avatar { border-color: var(--resume-rule); }
+.resume-sheet.resume-document[data-resume-theme][data-template="jsonresume-brutalist"] .resume-section h2::before { color: var(--resume-accent); background-color: var(--resume-accent-soft); }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"] .resume-header :is(.resume-contact, .resume-contact-details, .resume-links) { color: var(--resume-text); }
+
+/* Original layouts support the shared decoration contract. Pseudo elements
+   are reset only here so source-specific ornaments keep their layout rules. */
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"] .resume-section h2 {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 5px;
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"] .resume-section h2::before,
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"] .resume-section h2::after { content: none; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-section-heading="accent-rule"] .resume-section h2 {
+  display: flex; align-items: center; gap: 12px;
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-section-heading="accent-rule"] .resume-section h2::after {
+  content: ""; flex: 1; height: 1px; min-width: 8mm; background: var(--resume-rule);
+}
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-section-heading="underline"] .resume-section h2 { border-bottom: 1px solid var(--resume-rule); }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-section-heading="soft-band"] .resume-section h2 { background: var(--resume-accent-soft); padding: 5px 8px; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-section-heading="side-rule"] .resume-section h2 { border-left: 3px solid var(--resume-accent); padding: 1px 0 1px 9px; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"] .resume-keywords li { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-keyword-style="soft-tag"] .resume-keywords li { background: var(--resume-accent-soft); padding: 2px 7px; border-radius: 3px; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-keyword-style="outlined"] .resume-keywords li { border: 1px solid var(--resume-rule); padding: 1px 7px; border-radius: 3px; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-keyword-style="plain"] .resume-keywords { gap: 3px 16px; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="dashed"] .resume-header { border-bottom-style: dashed; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="none"] .resume-header { border-bottom: 0; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="dashed"] .resume-section h2 { border-style: dashed; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="dashed"] .resume-section h2::after { background: repeating-linear-gradient(90deg, var(--resume-rule) 0 4px, transparent 4px 7px); }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="none"] .resume-section h2 { border-color: transparent; }
+.resume-sheet.resume-document[data-resume-theme][data-theme-decoration="full"][data-divider-style="none"] .resume-section h2::after { content: none; }
+
+.resume-theme-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.resume-theme-actions button, .resume-theme-current button { border: 1px solid var(--ui-border); background: var(--ui-surface-raised); color: var(--ui-text-secondary); border-radius: 7px; padding: 6px 9px; font: inherit; font-size: 11px; cursor: pointer; }
+.resume-theme-actions button[aria-pressed="true"] { border-color: var(--ui-accent); color: var(--ui-accent); background: var(--ui-accent-soft); }
+.resume-theme-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.resume-theme-choice { min-width: 0; padding: 6px; text-align: left; color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); cursor: pointer; }
+.resume-theme-choice[aria-pressed="true"] { border-color: var(--ui-accent); box-shadow: 0 0 0 1px var(--ui-accent); }
+.resume-theme-choice:focus-visible, .resume-theme-panel button:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+.resume-theme-sample { display: block; padding: 14px 12px 12px; border: 1px solid var(--theme-card-rule); border-radius: 5px; color: var(--theme-card-ink); background: var(--theme-card-paper); }
+.resume-theme-sample-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 16px; font-weight: 700; color: var(--theme-card-accent); }
+.resume-theme-sample-role { display: block; margin-top: 3px; font-size: 9px; color: var(--theme-card-muted); }
+.resume-theme-sample-rule { display: block; height: 1px; margin: 10px 0 8px; background: var(--theme-card-rule); }
+.resume-theme-sample-lines { display: grid; gap: 5px; }
+.resume-theme-sample-lines i { display: block; height: 2px; width: 94%; background: var(--theme-card-muted); opacity: .45; }
+.resume-theme-sample-lines i + i { width: 72%; }
+.resume-theme-sample-tags { display: flex; gap: 5px; margin-top: 9px; }
+.resume-theme-sample-tags i { display: block; height: 9px; width: 23%; border-radius: 2px; background: var(--theme-card-soft); }
+.theme-sample-serif { font-family: Georgia, "Songti SC", SimSun, serif; }
+.theme-sample-mono { font-family: Consolas, "Microsoft YaHei", monospace; }
+.resume-theme-choice-title { display: block; font-size: 11px; font-weight: 650; margin: 8px 5px 3px; }
+.resume-theme-choice-description { display: block; font-size: 10px; line-height: 1.6; color: var(--ui-text-secondary); margin: 0 5px 5px; }
+.resume-theme-current { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--ui-surface-soft); color: var(--ui-text-secondary); font-size: 11px; line-height: 1.7; }
+.resume-theme-current strong { color: var(--ui-text); }
+.resume-theme-current p { margin: 5px 0 0; }
+.resume-theme-current button { margin-top: 4px; }
+@media (prefers-reduced-motion: no-preference) { .resume-theme-choice { transition: border-color .15s, box-shadow .15s; } }
+@media print {
+  .resume-sheet.resume-document[data-resume-theme] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .resume-theme-panel { display: none !important; }
+}
+`,d=Object.assign({"../components/templates/best-resume-themes.css":S,"../components/templates/billryan-theme.css":j,"../components/templates/cc-community-themes.css":z,"../components/templates/community-themes.css":_,"../components/templates/deedy-theme.css":k,"../components/templates/jsonresume-community-themes.css":w,"../components/templates/jsonresume-extra-themes.css":v,"../components/templates/jsonresume-themes.css":y,"../components/templates/lppl-community-themes.css":b,"../components/templates/newfuture-theme.css":x,"../components/templates/rendercv-themes.css":f,"../components/templates/rickosborne-theme.css":g}),M=i({operationId:t(),contextId:t(),format:H(["pdf","docx"]),contentHash:t(),sourceSha256:t().regex(/^[a-f0-9]{64}$/),renderedSha256:t().regex(/^[a-f0-9]{64}$/),artifactBase64:t().max(11e6),renderedPdfBase64:t().max(11e6).optional(),receipt:i({id:t(),renderer:i({name:t(),version:t()}).strict(),renderedAt:t().datetime()}).strict(),limitations:$(t()).max(20)}).strict(),L=s=>{let e="";for(let a=0;a<s.length;a+=8192)e+=String.fromCharCode(...s.subarray(a,a+8192));return btoa(e)},c=s=>Uint8Array.from(atob(s),e=>e.charCodeAt(0));function oe(s){return async e=>{const a=()=>{if(e.signal.throwIfAborted(),!P(e.scope,s.getCurrentScope()))throw new Error("最终文件原稿版本已失效。")};a();let m,n;if(e.format==="docx"){const o=await B(e.resume);m=new Uint8Array(await o.blob.arrayBuffer()),n=o.filename}else{const o=C.renderToStaticMarkup(I.jsx(A,{resume:e.resume,templateId:E(e.resume.templateId)})),l=["html,body{margin:0;padding:0}*,*::before,*::after{box-sizing:border-box}ul,ol{margin:0;padding:0;list-style:none}button,input{font:inherit}",N,...Object.keys(d).sort().map(h=>d[h]),O,R(e.resume)].join(`
+`);if(/<\/style/i.test(l))throw new Error("打印样式无效，未导出。");m=new TextEncoder().encode(`<!doctype html><html lang="${e.resume.locale==="en"?"en":"zh-CN"}"><head><meta charset="utf-8"><title>BetterMe</title><style>${l}</style></head><body>${o}</body></html>`),n=`better-me-${e.resume.locale}-${e.operationId.slice(0,80)}.pdf`}a();const u=await T(m),r=M.parse(await s.request("/layout/export",{contextId:s.contextId,operationId:e.operationId,format:e.format,contentHash:e.scope.contentHash,inputSha256:u,inputBase64:L(m),consent:!0},e.signal));if(a(),r.operationId!==e.operationId||r.contextId!==s.contextId||r.format!==e.format||r.contentHash!==e.scope.contentHash||r.sourceSha256!==u)throw new Error("最终文件回执不属于本次输入。");const p={bytes:c(r.artifactBase64),sha256:e.format==="pdf"?r.renderedSha256:r.sourceSha256,filename:n};if(e.format==="docx"&&!r.renderedPdfBase64||e.format==="pdf"&&r.renderedPdfBase64!==void 0)throw new Error("最终文件格式回执不匹配。");return{operationId:e.operationId,format:e.format,scope:{...e.scope},renderBinding:{...e.renderBinding},artifact:p,...r.renderedPdfBase64?{renderedPdf:{bytes:c(r.renderedPdfBase64),sha256:r.renderedSha256,filename:n.replace(/\.docx$/i,"-rendered.pdf")}}:{},receipt:r.receipt}}}export{oe as createCareerFinalExporter};
