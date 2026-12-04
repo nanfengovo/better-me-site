@@ -11,7 +11,7 @@ const { copy } = Astro.props;
 
 <Section id="pain" ariaLabel={copy.pain.heading}>
   <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
       {copy.pain.eyebrow}
     </p>
     <h2 class="section-h2 reveal mt-3 text-balance text-text">
@@ -22,12 +22,10 @@ const { copy } = Astro.props;
   <div class="mt-12 grid gap-6 md:grid-cols-3">
     {copy.pain.items.map((item, i) => (
       <article
-        class="reveal rounded-2xl border border-border bg-surface p-7 shadow-[0_10px_30px_-15px_var(--ui-shadow)]"
+        class="reveal glass liquid-edge spotlight p-7"
         style={`--delay: ${i * 60}ms`}
       >
-        <div class="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">
-          0{i + 1}
-        </div>
+        <div class="mono-chip mb-4 text-accent">0{i + 1}</div>
         <h3 class="text-lg font-semibold leading-snug text-text">
           {item.title}
         </h3>

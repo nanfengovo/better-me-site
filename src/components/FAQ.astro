@@ -11,7 +11,7 @@ const { copy } = Astro.props;
 
 <Section id="faq" ariaLabel={copy.faq.heading}>
   <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
       {copy.faq.eyebrow}
     </p>
     <h2 class="section-h2 reveal mt-3 text-balance text-text">
@@ -19,13 +19,13 @@ const { copy } = Astro.props;
     </h2>
   </div>
 
-  <div class="mx-auto mt-12 max-w-[840px] divide-y divide-border overflow-hidden rounded-3xl border border-border bg-surface">
+  <div class="glass liquid-edge mx-auto mt-12 max-w-[840px] divide-y divide-white/[0.1] overflow-hidden">
     {copy.faq.items.map((item) => (
       <details class="group px-6 py-5 sm:px-8">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-text select-none">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-text select-none hover:text-white">
           <span>{item.q}</span>
           <span
-            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-soft text-text-secondary transition-transform duration-200 group-open:rotate-45"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.06] text-text-secondary transition-transform duration-200 group-open:rotate-45"
             aria-hidden="true"
           >
             +

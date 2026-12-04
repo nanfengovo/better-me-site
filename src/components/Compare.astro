@@ -11,7 +11,7 @@ const { copy } = Astro.props;
 
 <Section id="compare" ariaLabel={copy.compare.heading}>
   <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
       {copy.compare.eyebrow}
     </p>
     <h2 class="section-h2 reveal mt-3 text-balance text-text">
@@ -22,17 +22,17 @@ const { copy } = Astro.props;
   <!-- Mobile stacked cards -->
   <div class="reveal mt-10 space-y-4 md:hidden">
     {copy.compare.rows.map((row) => (
-      <article class="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+      <article class="glass liquid-edge spotlight p-5">
         <h3 class="text-sm font-bold text-text">{row.dimension}</h3>
         <div class="mt-3 space-y-2.5 text-xs leading-relaxed">
-          <div class="rounded-xl border border-border bg-surface-raised px-3.5 py-2.5 text-text-secondary">
+          <div class="rounded-xl border border-white/[0.1] bg-black/30 px-3.5 py-2.5 text-text-secondary">
             <span class="block text-[11px] font-semibold text-text-muted">{copy.compare.colOther}</span>
             <p class="mt-1">
               <span class="mr-1.5 font-bold text-danger" aria-hidden="true">✗</span>
               {row.other}
             </p>
           </div>
-          <div class="rounded-xl border border-accent/30 bg-accent-soft/35 px-3.5 py-2.5 font-medium text-text">
+          <div class="rounded-xl border border-accent/40 bg-accent-soft px-3.5 py-2.5 font-medium text-text">
             <span class="block text-[11px] font-bold text-accent">{copy.compare.colBetterMe}</span>
             <p class="mt-1">
               <span class="mr-1.5 font-bold text-success" aria-hidden="true">✓</span>
@@ -45,16 +45,16 @@ const { copy } = Astro.props;
   </div>
 
   <!-- Desktop comparison table -->
-  <div class="reveal mt-12 hidden overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_14px_40px_-16px_var(--ui-shadow)] md:block">
+  <div class="reveal glass liquid-edge spotlight mt-12 hidden overflow-hidden md:block">
     <table class="w-full border-collapse text-left text-sm">
       <thead>
-        <tr class="border-b border-border bg-surface-raised">
+        <tr class="border-b border-white/[0.12] bg-white/[0.03]">
           <th class="w-[18%] px-6 py-4 font-semibold text-text-muted">{copy.compare.colDimension}</th>
           <th class="w-[38%] px-6 py-4 font-semibold text-text-secondary">{copy.compare.colOther}</th>
-          <th class="w-[44%] bg-accent-soft/50 px-6 py-4 font-bold text-accent">{copy.compare.colBetterMe}</th>
+          <th class="w-[44%] border-l border-accent/35 bg-accent-soft/70 px-6 py-4 font-bold text-accent">{copy.compare.colBetterMe}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-border">
+      <tbody class="divide-y divide-white/[0.08]">
         {copy.compare.rows.map((row) => (
           <tr>
             <td class="px-6 py-4 font-semibold text-text">{row.dimension}</td>
@@ -62,7 +62,7 @@ const { copy } = Astro.props;
               <span class="mr-2 font-bold text-danger" aria-hidden="true">✗</span>
               {row.other}
             </td>
-            <td class="bg-accent-soft/30 px-6 py-4 font-medium text-text">
+            <td class="border-l border-accent/25 bg-accent-soft/35 px-6 py-4 font-medium text-text">
               <span class="mr-2 font-bold text-success" aria-hidden="true">✓</span>
               {row.betterMe}
             </td>

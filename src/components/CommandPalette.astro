@@ -1,0 +1,83 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const cp = copy.commandPalette;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const appHref = `${base}app/`;
+const langHref = `${base}${copy.nav.switchLangHref}`;
+---
+
+<dialog
+  id="command-palette-dialog"
+  data-app-href={appHref}
+  data-lang-href={langHref}
+  aria-label="Command Palette"
+  class="glass-blur liquid-edge m-auto w-[min(92vw,580px)] overflow-hidden p-0 text-text"
+>
+  <div class="flex items-center gap-3 border-b border-white/[0.12] px-4 py-3.5">
+    <span class="mono-chip">⌘K</span>
+    <input
+      type="text"
+      data-cmd-input
+      placeholder={cp.placeholder}
+      autocomplete="off"
+      class="w-full bg-transparent text-sm text-text placeholder:text-text-muted focus:outline-none"
+    />
+    <button
+      type="button"
+      data-cmd-close
+      class="rounded-full border border-white/[0.14] bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-text-secondary hover:text-white"
+    >
+      Esc
+    </button>
+  </div>
+
+  <div data-cmd-list role="listbox" class="max-h-[340px] overflow-y-auto p-2">
+    {cp.items.map((item, idx) => (
+      <button
+        type="button"
+        role="option"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-cmd-item
+        data-action={item.action}
+        data-target={item.target || ''}
+        data-label={item.label}
+        data-group={item.group}
+        data-keywords={item.keywords}
+        class:list={[
+          'cmd-item flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm text-text-secondary transition-colors',
+          idx === 0 && 'is-selected',
+        ]}
+      >
+        <span class="truncate font-medium text-text">{item.label}</span>
+        <span class="mono-chip shrink-0">{item.group}</span>
+      </button>
+    ))}
+
+    <p data-cmd-empty hidden class="px-4 py-8 text-center text-sm text-text-muted">
+      {cp.empty}
+    </p>
+  </div>
+
+  <div class="flex items-center justify-between border-t border-white/[0.1] bg-white/[0.03] px-4 py-2 font-mono text-[11px] text-text-muted">
+    <span>{cp.footerHint}</span>
+    <span>BetterMe</span>
+  </div>
+</dialog>
+
+<style>
+  .cmd-item.is-selected,
+  .cmd-item:hover {
+    background: rgba(125, 211, 252, 0.14);
+  }
+  .cmd-item.is-selected span:first-child {
+    color: #ffffff;
+  }
+</style>

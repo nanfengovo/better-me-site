@@ -1,0 +1,125 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const cd = copy.commuteDial;
+---
+
+<div
+  data-commute-dial
+  data-currency={cd.currency}
+  data-hourly-unit={cd.hourlyUnit}
+  class="glass liquid-edge p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h4 class="text-base font-semibold text-text">{cd.title}</h4>
+      <span class="mono-chip mt-2">{cd.badge}</span>
+    </div>
+
+    <div
+      role="group"
+      aria-label={cd.badge}
+      class="inline-flex rounded-full border border-white/[0.14] bg-black/30 p-1"
+    >
+      {cd.tiers.map((tier) => (
+        <button
+          type="button"
+          data-commute-tier={tier.minutes}
+          data-rent={tier.rent}
+          data-hours={tier.roundTripHours}
+          aria-pressed={tier.minutes === 30 ? 'true' : 'false'}
+          class:list={[
+            'cd-pill rounded-full px-3 py-1 font-mono text-xs font-medium transition-all',
+            tier.minutes === 30 && 'is-active',
+          ]}
+        >
+          {tier.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-6 grid items-center gap-6 sm:grid-cols-[180px_1fr]">
+    <!-- Concentric Isochrone SVG -->
+    <div class="mx-auto flex h-[176px] w-[176px] items-center justify-center">
+      <svg viewBox="0 0 200 200" class="h-full w-full" aria-hidden="true">
+        <circle cx="100" cy="100" r="84" data-commute-ring="60" class="cd-ring" />
+        <circle cx="100" cy="100" r="64" data-commute-ring="45" class="cd-ring" />
+        <circle cx="100" cy="100" r="44" data-commute-ring="30" class="cd-ring is-active is-selected" />
+        <circle cx="100" cy="100" r="24" data-commute-ring="15" class="cd-ring is-active" />
+        <circle cx="100" cy="100" r="5" fill="#7dd3fc" />
+      </svg>
+    </div>
+
+    <!-- Readouts -->
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class="rounded-2xl border border-white/[0.1] bg-black/25 p-4">
+        <div class="text-[11px] text-text-muted">{cd.salaryLabel}</div>
+        <div class="mt-1 font-mono text-lg font-semibold text-text-secondary">
+          {cd.currency}25,000
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/[0.1] bg-black/25 p-4">
+        <div class="text-[11px] text-text-muted">{cd.rentLabel}</div>
+        <div data-commute-rent class="mt-1 font-mono text-lg font-semibold text-warning">
+          {cd.currency}4,900
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-accent/30 bg-accent-soft p-4">
+        <div class="text-[11px] text-accent">{cd.disposableLabel}</div>
+        <div data-commute-disposable class="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
+          {cd.currency}20,100
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-success/30 bg-success-soft p-4">
+        <div class="text-[11px] text-success">{cd.hourlyLabel}</div>
+        <div data-commute-hourly class="mt-1 font-mono text-2xl font-bold text-success tabular-nums">
+          {cd.currency}101.5{cd.hourlyUnit}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 border-t border-white/[0.08] pt-3 font-mono text-[11px] text-text-muted">
+    {cd.footnote}
+  </p>
+</div>
+
+<style>
+  .cd-pill {
+    color: var(--text-3);
+  }
+  .cd-pill:hover {
+    color: var(--text);
+  }
+  .cd-pill.is-active {
+    background: rgba(255, 255, 255, 0.92);
+    color: #05070a;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  .cd-ring {
+    fill: rgba(125, 211, 252, 0.02);
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1.2;
+    transition:
+      fill 420ms var(--ease-spring),
+      stroke 420ms var(--ease-spring),
+      stroke-width 420ms var(--ease-spring);
+  }
+  .cd-ring.is-active {
+    fill: rgba(125, 211, 252, 0.08);
+    stroke: rgba(125, 211, 252, 0.52);
+  }
+  .cd-ring.is-selected {
+    stroke: #7dd3fc;
+    stroke-width: 2;
+  }
+</style>

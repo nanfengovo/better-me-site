@@ -12,6 +12,7 @@ import Compare from '../components/Compare.astro';
 import FAQ from '../components/FAQ.astro';
 import DownloadCTA from '../components/DownloadCTA.astro';
 import InstallGuide from '../components/InstallGuide.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -60,7 +61,7 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
     <meta name="twitter:description" content={copy.seo.ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
   </head>
-  <body class="bg-canvas text-text antialiased">
+  <body class="text-text antialiased">
     <Header copy={copy} />
     <main>
       <Hero copy={copy} releaseTag={release.tag} />
@@ -78,12 +79,33 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
       />
     </main>
     <InstallGuide copy={copy} />
+    <CommandPalette copy={copy} />
     <Footer copy={copy} changelogUrl={release.htmlUrl} />
 
     <script>
       import { initDownloadExperience } from '../scripts/download';
+      import { initHeroUnfold } from '../scripts/hero-unfold';
+      import { initGroundingDemo } from '../scripts/grounding-demo';
+      import { initJourneySticky } from '../scripts/journey-sticky';
+      import { initAtsCompare } from '../scripts/ats-compare';
+      import { initCommuteDial } from '../scripts/commute-dial';
+      import { initCommandPalette } from '../scripts/command-palette';
 
       initDownloadExperience();
+      initHeroUnfold();
+      initGroundingDemo();
+
+      const deferInit = () => {
+        initJourneySticky();
+        initAtsCompare();
+        initCommuteDial();
+        initCommandPalette();
+      };
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(deferInit);
+      } else {
+        setTimeout(deferInit, 16);
+      }
 
       const header = document.getElementById('site-header');
       const syncHeader = () => {
@@ -130,6 +152,34 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
           { threshold: 0.2 }
         );
         videos.forEach((v) => videoObserver.observe(v));
+      }
+
+      // Spotlight border effect (single delegated rAF listener)
+      if (!prefersReduced) {
+        let spotRaf = 0;
+        let lastX = 0;
+        let lastY = 0;
+        let lastEl: HTMLElement | null = null;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.spotlight');
+            if (!card) return;
+            lastEl = card;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (!spotRaf) {
+              spotRaf = requestAnimationFrame(() => {
+                spotRaf = 0;
+                if (!lastEl) return;
+                const rect = lastEl.getBoundingClientRect();
+                lastEl.style.setProperty('--mx', `${lastX - rect.left}px`);
+                lastEl.style.setProperty('--my', `${lastY - rect.top}px`);
+              });
+            }
+          },
+          { passive: true }
+        );
       }
     </script>
   </body>

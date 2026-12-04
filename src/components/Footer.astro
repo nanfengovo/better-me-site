@@ -14,7 +14,7 @@ const switchHref = `${base}${copy.footer.switchLangHref}`;
 const appHref = `${base}app/`;
 ---
 
-<footer class="border-t border-border bg-surface-raised py-10 text-sm text-text-muted">
+<footer class="border-t border-white/[0.08] bg-[#070a10] py-10 text-sm text-text-muted">
   <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
     <div class="flex items-center gap-2.5">
       <img src={`${base}betterme-icon.png`} alt="BetterMe" width="22" height="22" class="h-5 w-5 rounded" />
@@ -26,7 +26,7 @@ const appHref = `${base}app/`;
         href="https://github.com/nanfengovo/better-me-site"
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-text"
+        class="hover:text-white"
       >
         {copy.footer.github}
       </a>
@@ -35,11 +35,11 @@ const appHref = `${base}app/`;
         data-changelog-link
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-text"
+        class="hover:text-white"
       >
         {copy.footer.changelog}
       </a>
-      <a href={appHref} class="hover:text-text">{copy.footer.tryOnline}</a>
+      <a href={appHref} class="hover:text-white">{copy.footer.tryOnline}</a>
       <a href={switchHref} class="font-medium text-accent hover:underline">
         {copy.footer.switchLang}
       </a>

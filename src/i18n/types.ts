@@ -16,6 +16,7 @@ export interface SiteCopy {
     tryOnline: string;
     switchLang: string;
     switchLangHref: string;
+    cmdHint: string;
   };
   hero: {
     eyebrow: string;
@@ -37,6 +38,20 @@ export interface SiteCopy {
     badges: string[];
     windowTitle: string;
   };
+  groundingDemo: {
+    header: string;
+    factBaseLabel: string;
+    verifiedChip: string;
+    pendingChip: string;
+    aiLabel: string;
+    line1Prefix: string;
+    line1FakeNum: string;
+    line1BlockedMsg: string;
+    line2Prefix: string;
+    line2RealNum: string;
+    line2VerifiedMsg: string;
+    footnote: string;
+  };
   pain: {
     eyebrow: string;
     heading: string;
@@ -50,6 +65,8 @@ export interface SiteCopy {
     heading: string;
     subheading: string;
     acts: {
+      num: string;
+      shortTitle: string;
       step: string;
       title: string;
       subtitle: string;
@@ -59,9 +76,30 @@ export interface SiteCopy {
       phoneUseTag?: string;
       phoneUseTitle?: string;
       phoneUseDesc?: string;
-      placeholderTitle?: string;
-      placeholderDesc?: string;
       extraAlts?: string[];
+    }[];
+  };
+  atsCompare: {
+    visualLabel: string;
+    parserLabel: string;
+    sliderAriaLabel: string;
+    hint: string;
+  };
+  commuteDial: {
+    title: string;
+    badge: string;
+    salaryLabel: string;
+    rentLabel: string;
+    disposableLabel: string;
+    hourlyLabel: string;
+    hourlyUnit: string;
+    currency: string;
+    footnote: string;
+    tiers: {
+      minutes: 15 | 30 | 45 | 60;
+      label: string;
+      rent: number;
+      roundTripHours: number;
     }[];
   };
   trust: {
@@ -87,13 +125,38 @@ export interface SiteCopy {
     eyebrow: string;
     heading: string;
     subheading: string;
+    perfChip: string;
     features: {
       title: string;
       desc: string;
+      chip?: string;
     }[];
     shortcutsWindowTitle: string;
+    shellWindowTitle: string;
     shellPlaceholderTitle: string;
     shellPlaceholderDesc: string;
+    keycapsTitle: string;
+    keycapsHint: string;
+    keycaps: {
+      combo: string;
+      label: string;
+      detail: string;
+      opensPalette?: boolean;
+    }[];
+  };
+  commandPalette: {
+    placeholder: string;
+    empty: string;
+    footerHint: string;
+    close: string;
+    items: {
+      id: string;
+      group: string;
+      label: string;
+      keywords: string;
+      action: 'scroll' | 'download-native' | 'app' | 'lang';
+      target?: string;
+    }[];
   };
   compare: {
     eyebrow: string;

@@ -1,22 +1,17 @@
 ---
 interface Props {
   id?: string;
-  dark?: boolean;
   class?: string;
   ariaLabel?: string;
 }
 
-const { id, dark = false, class: className = '', ariaLabel } = Astro.props;
+const { id, class: className = '', ariaLabel } = Astro.props;
 ---
 
 <section
   id={id}
-  data-theme={dark ? 'dark' : undefined}
   aria-label={ariaLabel}
-  class:list={[
-    'section-pad relative w-full bg-canvas text-text',
-    className,
-  ]}
+  class:list={['section-pad relative w-full text-text', className]}
 >
   <div class="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
     <slot />

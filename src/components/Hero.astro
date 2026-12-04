@@ -3,9 +3,8 @@ import { Picture } from 'astro:assets';
 import type { SiteCopy } from '../i18n/types';
 import Badge from './Badge.astro';
 import MacWindow from './MacWindow.astro';
+import GroundingDemo from './GroundingDemo.astro';
 import studioDark from '../assets/media/02-resume-studio-dark-hd.png';
-import studioLightZh from '../assets/media/01-resume-studio-light-hd.png';
-import studioLightEn from '../assets/media/04-resume-studio-en-hd.png';
 
 interface Props {
   copy: SiteCopy;
@@ -17,29 +16,19 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const appHref = `${base}app/`;
-const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
 ---
 
-<section
-  data-theme="dark"
-  class="relative overflow-hidden bg-canvas pt-14 pb-20 text-text sm:pt-20 sm:pb-28"
->
-  <div
-    class="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-[460px] max-w-[960px] rounded-full opacity-25 blur-3xl"
-    style="background: radial-gradient(circle, #1864d9 0%, #53cdef 45%, transparent 72%);"
-    aria-hidden="true"
-  ></div>
-
+<section class="relative overflow-hidden pt-12 pb-20 text-text sm:pt-16 sm:pb-32">
   <div class="relative mx-auto max-w-[1200px] px-5 sm:px-8">
-    <div class="mx-auto max-w-[880px] text-center">
-      <p class="reveal in mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium text-accent">
-        <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+    <div class="mx-auto max-w-[900px] text-center">
+      <p class="reveal in mb-5 inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-accent">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#7dd3fc]" aria-hidden="true"></span>
         <span>{copy.hero.eyebrow}</span>
       </p>
 
-      <h1 class="hero-h1 reveal in text-balance text-text">
-        <span class="block">{copy.hero.titleLine1}</span>
-        <span class="mt-2 block text-accent">{copy.hero.titleLine2}</span>
+      <h1 class="hero-h1 reveal in text-balance">
+        <span class="hero-h1-line1 block">{copy.hero.titleLine1}</span>
+        <span class="hero-h1-line2 mt-2 block">{copy.hero.titleLine2}</span>
       </h1>
 
       <p class="reveal in mx-auto mt-6 max-w-[680px] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
@@ -56,7 +45,7 @@ const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
           data-label-win={copy.hero.primaryCtaWin}
           data-label-linux={copy.hero.primaryCtaLinux}
           data-label-mobile={copy.hero.primaryCtaMobile}
-          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-action px-7 py-3.5 text-sm font-semibold text-on-action shadow-lg transition-all hover:bg-action-hover sm:w-auto sm:text-base"
+          class="btn-primary w-full px-7 py-3.5 text-sm sm:w-auto sm:text-base"
         >
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
@@ -66,7 +55,7 @@ const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
 
         <a
           href={appHref}
-          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/80 px-6 py-3.5 text-sm font-semibold text-text transition-colors hover:bg-surface-soft sm:w-auto sm:text-base"
+          class="btn-secondary w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base"
         >
           <span>{copy.hero.secondaryCta}</span>
         </a>
@@ -81,11 +70,8 @@ const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
         {copy.hero.mobileCopied}
       </p>
 
-      <div class="reveal in mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-text-muted sm:text-sm">
-        <span>
-          {copy.hero.metaPrefix} <strong class="font-semibold text-text-secondary" data-release-tag>{releaseTag}</strong>
-        </span>
-        <span aria-hidden="true">·</span>
+      <div class="reveal in mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-text-muted sm:text-sm">
+        <span class="mono-chip" data-release-tag>{releaseTag}</span>
         <span>{copy.hero.metaFree}</span>
         <span aria-hidden="true">·</span>
         <span>{copy.hero.metaPlatforms}</span>
@@ -96,7 +82,7 @@ const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
           </a>
         </span>
         <span aria-hidden="true">·</span>
-        <a href="#download" class="text-text-secondary underline decoration-border-strong underline-offset-4 hover:text-text">
+        <a href="#download" class="text-text-secondary underline decoration-white/25 underline-offset-4 hover:text-white">
           {copy.hero.metaOtherLink}
         </a>
       </div>
@@ -108,43 +94,64 @@ const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
       </div>
     </div>
 
-    <div class="reveal in mt-12 sm:mt-16">
-      <MacWindow title={copy.hero.windowTitle}>
-        <div class="hero-shot-dark">
+    <!-- 3D Scroll Unfold Stage + Floating Grounding Demo Card -->
+    <div class="hero-stage relative mx-auto mt-12 max-w-[1080px] sm:mt-16 lg:pb-12">
+      <div class="hero-unfold">
+        <MacWindow title={copy.hero.windowTitle}>
           <Picture
             src={studioDark}
             formats={['avif', 'webp']}
             widths={[760, 1200, 1440]}
-            sizes="(max-width: 768px) 100vw, 1136px"
+            sizes="(max-width: 768px) 100vw, 1080px"
             alt={copy.hero.windowTitle}
             loading="eager"
             fetchpriority="high"
             class="block h-auto w-full"
           />
-        </div>
-        <div class="hero-shot-light hidden">
-          <Picture
-            src={lightImage}
-            formats={['avif', 'webp']}
-            widths={[760, 1200, 1440]}
-            sizes="(max-width: 768px) 100vw, 1136px"
-            alt={copy.hero.windowTitle}
-            loading="eager"
-            class="block h-auto w-full"
-          />
-        </div>
-      </MacWindow>
+        </MacWindow>
+      </div>
+
+      <GroundingDemo copy={copy} />
     </div>
   </div>
 </section>
 
 <style>
-  @media (prefers-color-scheme: light) {
-    .hero-shot-dark {
-      display: none;
+  .hero-stage {
+    perspective: 1600px;
+    --p: 0;
+  }
+
+  .hero-unfold {
+    transform-origin: center top;
+    transform:
+      rotateX(calc((1 - var(--p)) * 16deg))
+      scale(calc(0.92 + var(--p) * 0.08))
+      translateY(calc((1 - var(--p)) * 24px));
+    will-change: transform;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes hero-unfold-anim {
+      from {
+        transform: rotateX(16deg) scale(0.92) translateY(24px);
+      }
+      to {
+        transform: rotateX(0deg) scale(1) translateY(0px);
+      }
     }
-    .hero-shot-light {
-      display: block;
+
+    .hero-unfold {
+      animation: hero-unfold-anim linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 320px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-unfold {
+      animation: none !important;
+      transform: none !important;
     }
   }
 </style>

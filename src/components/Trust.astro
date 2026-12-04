@@ -11,7 +11,7 @@ const { copy } = Astro.props;
 
 <Section id="trust" ariaLabel={copy.trust.heading}>
   <div class="mx-auto max-w-[760px] text-center">
-    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
       {copy.trust.eyebrow}
     </p>
     <h2 class="section-h2 reveal mt-3 text-balance text-text">
@@ -22,28 +22,35 @@ const { copy } = Astro.props;
     </p>
   </div>
 
-  <!-- Evidence-Grounding Pipeline Diagram -->
-  <div class="reveal mt-12 rounded-3xl border border-border bg-surface p-6 shadow-[0_16px_40px_-16px_var(--ui-shadow)] sm:p-10">
-    <div class="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.25fr_auto_0.9fr_auto_1.25fr_auto_1fr]">
+  <!-- Evidence-Grounding Pipeline Diagram with Glowing Particle -->
+  <div class="reveal glass liquid-edge relative mt-12 p-6 sm:p-10">
+    <!-- Desktop SVG Path + Animated Light Dot (hidden on mobile) -->
+    <div class="pointer-events-none absolute inset-x-10 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden="true">
+      <svg viewBox="0 0 1000 20" class="h-5 w-full overflow-visible" fill="none">
+        <path
+          d="M 40 10 L 960 10"
+          stroke="rgba(255, 255, 255, 0.15)"
+          stroke-width="1.5"
+          stroke-dasharray="4 4"
+        />
+      </svg>
+      <span class="trust-flow-dot"></span>
+    </div>
+
+    <div class="relative z-10 grid items-center gap-4 lg:grid-cols-5">
       <!-- Step 1 -->
-      <div class="rounded-2xl border border-border bg-surface-raised p-4 text-center">
-        <div class="text-xs font-semibold text-text-muted">01</div>
+      <div class="rounded-2xl border border-white/[0.14] bg-[#0b0f15]/90 p-4 text-center">
+        <div class="font-mono text-xs font-semibold text-text-muted">01</div>
         <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step1}</div>
       </div>
 
-      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-
       <!-- Step 2: FactBase split -->
-      <div class="rounded-2xl border border-accent/35 bg-accent-soft/45 p-4">
-        <div class="text-center text-xs font-bold tracking-wide text-accent">
+      <div class="rounded-2xl border border-accent/35 bg-[#0b0f15]/95 p-4">
+        <div class="text-center font-mono text-xs font-bold tracking-wide text-accent">
           {copy.trust.diagram.step2Title}
         </div>
-        <div class="mt-2.5 space-y-2 text-xs font-medium">
-          <div class="rounded-lg border border-success/30 bg-success-soft px-2.5 py-1.5 text-success">
+        <div class="mt-2.5 space-y-2 font-mono text-[11px] font-medium">
+          <div class="rounded-lg border border-success/35 bg-success-soft px-2.5 py-1.5 text-success">
             {copy.trust.diagram.step2Verified}
           </div>
           <div class="rounded-lg border border-warning-border bg-warning-soft px-2.5 py-1.5 text-warning">
@@ -52,41 +59,23 @@ const { copy } = Astro.props;
         </div>
       </div>
 
-      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-
       <!-- Step 3 -->
-      <div class="rounded-2xl border border-border bg-surface-raised p-4 text-center">
-        <div class="text-xs font-semibold text-text-muted">03</div>
+      <div class="rounded-2xl border border-white/[0.14] bg-[#0b0f15]/90 p-4 text-center">
+        <div class="font-mono text-xs font-semibold text-text-muted">03</div>
         <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step3}</div>
       </div>
 
-      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-
       <!-- Step 4: Grounding Guard -->
-      <div class="rounded-2xl border border-danger-border bg-danger-soft/55 p-4 text-center">
-        <div class="text-xs font-bold text-danger">{copy.trust.diagram.step4Title}</div>
+      <div class="rounded-2xl border border-danger-border bg-[#0b0f15]/95 p-4 text-center">
+        <div class="font-mono text-xs font-bold text-danger">{copy.trust.diagram.step4Title}</div>
         <div class="mt-1.5 text-xs leading-relaxed text-text-secondary">
           {copy.trust.diagram.step4Desc}
         </div>
       </div>
 
-      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-
       <!-- Step 5 -->
-      <div class="rounded-2xl border border-action/40 bg-accent-soft/60 p-4 text-center">
-        <div class="text-xs font-semibold text-accent">05</div>
+      <div class="rounded-2xl border border-success/40 bg-[#0b0f15]/95 p-4 text-center">
+        <div class="font-mono text-xs font-semibold text-success">05</div>
         <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step5}</div>
       </div>
     </div>
@@ -95,7 +84,7 @@ const { copy } = Astro.props;
   <div class="mt-8 grid gap-6 md:grid-cols-3">
     {copy.trust.pillars.map((pillar, i) => (
       <article
-        class="reveal rounded-2xl border border-border bg-surface p-7"
+        class="reveal glass liquid-edge spotlight p-7"
         style={`--delay: ${i * 60}ms`}
       >
         <h3 class="text-lg font-semibold text-text">{pillar.title}</h3>
@@ -104,3 +93,41 @@ const { copy } = Astro.props;
     ))}
   </div>
 </Section>
+
+<style>
+  @keyframes flow-particle {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  .trust-flow-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #7dd3fc;
+    box-shadow: 0 0 14px 4px rgba(125, 211, 252, 0.75), -14px 0 12px rgba(94, 234, 212, 0.45);
+    offset-path: path("M 40 10 L 960 10");
+    animation: flow-particle 5s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trust-flow-dot {
+      display: none;
+    }
+  }
+</style>
