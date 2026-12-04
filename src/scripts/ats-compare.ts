@@ -13,6 +13,15 @@ export function initAtsCompare() {
     let rafId = 0;
     let dragging = false;
     let hinted = false;
+    let userInteracted = false;
+    let nudgeTimer1: number | undefined;
+    let nudgeTimer2: number | undefined;
+
+    const cancelNudge = () => {
+      userInteracted = true;
+      window.clearTimeout(nudgeTimer1);
+      window.clearTimeout(nudgeTimer2);
+    };
 
     const render = (val: number) => {
       const clamped = Math.min(96, Math.max(4, val));
@@ -51,6 +60,7 @@ export function initAtsCompare() {
     };
 
     handle.addEventListener('pointerdown', (e) => {
+      cancelNudge();
       dragging = true;
       handle.setPointerCapture(e.pointerId);
       handle.focus();
@@ -74,21 +84,26 @@ export function initAtsCompare() {
 
     root.addEventListener('pointerdown', (e) => {
       if (e.target === handle || handle.contains(e.target as Node)) return;
+      cancelNudge();
       updateFromClientX(e.clientX);
     });
 
     handle.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
+        cancelNudge();
         animateTo(target + 5);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
+        cancelNudge();
         animateTo(target - 5);
       } else if (e.key === 'Home') {
         e.preventDefault();
+        cancelNudge();
         animateTo(4);
       } else if (e.key === 'End') {
         e.preventDefault();
+        cancelNudge();
         animateTo(96);
       }
     });
@@ -98,15 +113,15 @@ export function initAtsCompare() {
     if (!prefersReduced) {
       const obs = new IntersectionObserver(
         (entries) => {
-          if (!hinted && entries.some((e) => e.isIntersecting)) {
+          if (!hinted && !userInteracted && entries.some((e) => e.isIntersecting)) {
             hinted = true;
             obs.disconnect();
-            setTimeout(() => {
-              if (!dragging && target === 50) animateTo(35);
-              setTimeout(() => {
-                if (!dragging && Math.abs(target - 35) < 1) animateTo(50);
-              }, 550);
-            }, 250);
+            nudgeTimer1 = window.setTimeout(() => {
+              if (!dragging && !userInteracted && target === 50) animateTo(38);
+              nudgeTimer2 = window.setTimeout(() => {
+                if (!dragging && !userInteracted && Math.abs(target - 38) < 1) animateTo(50);
+              }, 480);
+            }, 220);
           }
         },
         { threshold: 0.35 }

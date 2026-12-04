@@ -70,6 +70,8 @@ export function initCommandPalette() {
       if (dest) {
         scrollToEl(dest);
       }
+    } else if (action === 'feature' && target) {
+      window.dispatchEvent(new CustomEvent('betterme:open-feature', { detail: { id: target } }));
     } else if (action === 'download-native') {
       const primary = document.querySelector<HTMLAnchorElement>('[data-hero-primary-cta]');
       if (primary) {
@@ -142,6 +144,10 @@ export function initCommandPalette() {
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-keycap][data-opens-palette="true"]').forEach((cap) => {
-    cap.addEventListener('click', openPalette);
+    cap.addEventListener('click', () => {
+      const featureDlg = document.getElementById('feature-detail-dialog') as HTMLDialogElement | null;
+      if (featureDlg?.open) featureDlg.close();
+      openPalette();
+    });
   });
 }

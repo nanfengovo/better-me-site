@@ -15,10 +15,10 @@ export function initSmoothScroll() {
 
 export const getLenis = () => lenis;
 
-export function scrollToEl(el: Element) {
+export function scrollToEl(el: Element, immediate = false) {
   if (lenis) {
-    lenis.scrollTo(el as HTMLElement, { offset: -88, force: true });
+    lenis.scrollTo(el as HTMLElement, { offset: -88, force: true, immediate });
   } else {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' });
   }
 }

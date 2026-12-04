@@ -488,6 +488,19 @@ body::after {
   background: #f5f5f7;
 }
 
+.band-bone {
+  background: #e9e7e4;
+  --text: #161e2e;
+  --text-2: #525866;
+  --text-3: #5b616e;
+  --ui-text: #161e2e;
+  --ui-text-secondary: #525866;
+  --ui-text-muted: #5b616e;
+  --ui-border: rgba(22, 30, 46, 0.12);
+  --ui-border-strong: rgba(22, 30, 46, 0.24);
+  --ui-hairline: rgba(22, 30, 46, 0.1);
+}
+
 .band-white {
   background: #ffffff;
 }
@@ -536,6 +549,26 @@ body::after {
     radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1.2px) 0 0 / 22px 22px;
 }
 
+/* Editorial Serif Accent for Orbital Gallery (warm magazine contrast) */
+.font-editorial {
+  font-family: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+}
+
+/* Andrew.cards inspired 4-dot corner pin motif */
+.pin-corners {
+  position: relative;
+}
+
+.pin-corners .pin-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 /* Modal Apple Scale-In Entry (never scale(0); command-palette stays instant for keyboard speed) */
 dialog[open]:not(#command-palette-dialog) {
   opacity: 1;
@@ -555,10 +588,10 @@ dialog[open]:not(#command-palette-dialog) {
 /* Reveal Animation */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition:
-    opacity 480ms var(--ease-apple-expo) var(--delay, 0ms),
-    transform 480ms var(--ease-apple-expo) var(--delay, 0ms);
+    opacity 380ms var(--ease-apple-expo) var(--delay, 0ms),
+    transform 380ms var(--ease-apple-expo) var(--delay, 0ms);
 }
 
 .reveal.in {

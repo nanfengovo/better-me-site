@@ -95,6 +95,12 @@ export function initGroundingDemo() {
 
   if (prefersReduced) {
     showFinalStatic();
+    window.addEventListener('betterme:feature-open', (e) => {
+      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+      if (id === 'guard') {
+        requestAnimationFrame(() => drawConnector(false));
+      }
+    });
     return;
   }
 
@@ -249,4 +255,24 @@ export function initGroundingDemo() {
     { threshold: 0.15 }
   );
   obs.observe(root);
+
+  window.addEventListener('betterme:feature-open', (e) => {
+    const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+    if (id === 'guard') {
+      window.clearTimeout(timerId);
+      resetState();
+      charIdx = 0;
+      phase = 'type1';
+      visible = true;
+      requestAnimationFrame(() => tick());
+    } else if (visible) {
+      visible = false;
+      window.clearTimeout(timerId);
+    }
+  });
+
+  window.addEventListener('betterme:feature-close', () => {
+    visible = false;
+    window.clearTimeout(timerId);
+  });
 }

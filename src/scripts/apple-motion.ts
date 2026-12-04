@@ -1,7 +1,9 @@
 export function initAppleMotion() {
   const header = document.getElementById('site-header');
   const lightBands = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-theme-band="light"], [data-theme-band="white"]')
+    document.querySelectorAll<HTMLElement>(
+      '[data-theme-band="light"], [data-theme-band="bone"], [data-theme-band="white"]'
+    )
   );
 
   // 1. Dynamic Apple frosted header light/dark inversion + scrolled state

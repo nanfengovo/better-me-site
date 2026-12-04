@@ -114,6 +114,13 @@ export function initCommuteDial() {
       { passive: true }
     );
 
+    window.addEventListener('betterme:feature-open', (e) => {
+      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+      if (id === 'atlas' && activeBtn) {
+        requestAnimationFrame(() => moveIndicator(activeBtn, true));
+      }
+    });
+
     const def = buttons.find((b) => b.dataset.commuteTier === '30') || buttons[0];
     if (def) {
       selectTier(

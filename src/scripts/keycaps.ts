@@ -3,6 +3,8 @@ export function initKeycaps() {
   if (caps.length === 0) return;
 
   const section = document.getElementById('desktop');
+  const featureModal = document.getElementById('feature-detail-dialog') as HTMLDialogElement | null;
+  const desktopPanel = document.querySelector<HTMLElement>('[data-feature-panel="desktop"]');
   const hud = document.querySelector<HTMLElement>('[data-key-hud]');
   const hudCombo = document.querySelector<HTMLElement>('[data-key-hud-combo]');
   const hudLabel = document.querySelector<HTMLElement>('[data-key-hud-label]');
@@ -31,11 +33,10 @@ export function initKeycaps() {
     hudCombo.textContent = combo;
     hudLabel.textContent = label;
     hud.hidden = false;
-    if (prefersReduced) {
-      hud.classList.add('is-open');
-    } else {
-      requestAnimationFrame(() => hud.classList.add('is-open'));
+    if (!prefersReduced) {
+      void hud.offsetWidth;
     }
+    hud.classList.add('is-open');
     hudTimer = window.setTimeout(() => {
       hud.classList.remove('is-open');
       hideTimer = window.setTimeout(() => {
@@ -62,12 +63,14 @@ export function initKeycaps() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (!inView) return;
+    const desktopModalOpen = Boolean(featureModal?.open && desktopPanel && !desktopPanel.hidden);
+    if (!inView && !desktopModalOpen) return;
     const active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || (active as HTMLElement).isContentEditable)) {
       return;
     }
-    if (document.querySelector('dialog[open]')) return;
+    const openDialog = document.querySelector('dialog[open]');
+    if (openDialog && openDialog !== featureModal) return;
 
     const mod = e.metaKey || e.ctrlKey;
     const key = e.key.toLowerCase();

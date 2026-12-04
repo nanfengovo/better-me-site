@@ -12,64 +12,73 @@ const { copy } = Astro.props;
 const ac = copy.atsCompare;
 ---
 
-<div
-  data-ats-compare
-  style="--pos: 50%;"
-  class="liquid-edge border-hairline bg-surface relative select-none overflow-hidden rounded-2xl border shadow-[0_40px_90px_-30px_rgba(0,0,0,0.28)]"
->
-  <!-- Bottom Layer: Visual A4 Layout -->
-  <Picture
-    src={atsVisual}
-    formats={['avif', 'webp']}
-    widths={[560, 866]}
-    sizes="(max-width: 1024px) 100vw, 760px"
-    alt={ac.visualLabel}
-    class="block h-auto w-full pointer-events-none"
-  />
+<div class="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0b0f15] shadow-[0_32px_80px_-28px_rgba(0,0,0,0.65)]">
+  <!-- Clean Top Legend Bar (never obscures the resume toolbar underneath) -->
+  <div class="flex items-center justify-between gap-3 border-b border-white/[0.1] bg-[#0b0f15] px-4 py-2.5 text-[11px] font-mono">
+    <span class="inline-flex items-center gap-1.5 font-medium text-white">
+      <span class="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden="true"></span>
+      {ac.visualLabel}
+    </span>
+    <span class="hidden text-text-muted sm:inline">{ac.hint}</span>
+    <span class="inline-flex items-center gap-1.5 font-medium text-[#7dd3fc]">
+      {ac.parserLabel}
+      <span class="h-1.5 w-1.5 rounded-full bg-[#7dd3fc]" aria-hidden="true"></span>
+    </span>
+  </div>
 
-  <!-- Top Layer: ATS Parser Clipped -->
   <div
-    class="pointer-events-none absolute inset-0"
-    style="clip-path: inset(0 0 0 var(--pos));"
+    data-ats-compare
+    style="--pos: 50%;"
+    class="relative select-none overflow-hidden bg-white"
   >
+    <!-- Bottom Layer: Visual A4 Layout -->
     <Picture
-      src={atsParser}
+      src={atsVisual}
       formats={['avif', 'webp']}
       widths={[560, 866]}
       sizes="(max-width: 1024px) 100vw, 760px"
-      alt={ac.parserLabel}
-      class="block h-full w-full object-cover object-top"
+      alt={ac.visualLabel}
+      loading="lazy"
+      class="block h-auto w-full pointer-events-none"
     />
+
+    <!-- Top Layer: ATS Parser Clipped -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="clip-path: inset(0 0 0 var(--pos));"
+    >
+      <Picture
+        src={atsParser}
+        formats={['avif', 'webp']}
+        widths={[560, 866]}
+        sizes="(max-width: 1024px) 100vw, 760px"
+        alt={ac.parserLabel}
+        loading="lazy"
+        class="block h-full w-full object-cover object-top"
+      />
+    </div>
+
+    <!-- Divider + Draggable Handle -->
+    <div
+      class="pointer-events-none absolute inset-y-0 z-20 w-px bg-[#0b0f15]/70 shadow-[0_0_16px_rgba(125,211,252,0.85)]"
+      style="left: var(--pos);"
+    ></div>
+
+    <button
+      type="button"
+      data-ats-handle
+      role="slider"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+      aria-label={ac.sliderAriaLabel}
+      title={ac.hint}
+      style="left: var(--pos);"
+      class="glass-blur absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-white/40 text-white shadow-[0_8px_28px_rgba(0,0,0,0.65)] transition-transform duration-150 hover:scale-105 active:scale-95"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </div>
-
-  <!-- Corner Labels -->
-  <span class="pointer-events-none absolute top-3 left-3 z-10 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-[11px] font-medium text-white shadow">
-    {ac.visualLabel}
-  </span>
-  <span class="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-[#7dd3fc]/45 bg-black/80 px-3 py-1 font-mono text-[11px] font-medium text-[#7dd3fc] shadow">
-    {ac.parserLabel}
-  </span>
-
-  <!-- Divider + Draggable Handle -->
-  <div
-    class="pointer-events-none absolute inset-y-0 z-20 w-px bg-white/75 shadow-[0_0_16px_rgba(125,211,252,0.8)]"
-    style="left: var(--pos);"
-  ></div>
-
-  <button
-    type="button"
-    data-ats-handle
-    role="slider"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow="50"
-    aria-label={ac.sliderAriaLabel}
-    title={ac.hint}
-    style="left: var(--pos);"
-    class="glass-blur absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-white/40 text-white shadow-[0_8px_28px_rgba(0,0,0,0.65)] transition-transform duration-150 hover:scale-105 active:scale-95"
-  >
-    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </button>
 </div>

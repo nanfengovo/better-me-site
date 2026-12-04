@@ -79,6 +79,27 @@ export interface SiteCopy {
     subheading: string;
     anchors: { tag: string; text: string }[];
   };
+  orbital: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    dragHint: string;
+    clickHint: string;
+    openDetailBtn: string;
+    modalClose: string;
+    modalPrev: string;
+    modalNext: string;
+    items: {
+      id: 'guard' | 'inventory' | 'write' | 'atlas' | 'interview' | 'today' | 'desktop';
+      num: string;
+      shortLabel: string;
+      title: string;
+      caption: string;
+      detailLead: string;
+      bullets: string[];
+      tag: string;
+    }[];
+  };
   atlas: {
     eyebrow: string;
     heading: string;
@@ -176,7 +197,7 @@ export interface SiteCopy {
       group: string;
       label: string;
       keywords: string;
-      action: 'scroll' | 'download-native' | 'app' | 'lang';
+      action: 'scroll' | 'feature' | 'download-native' | 'app' | 'lang';
       target?: string;
     }[];
   };

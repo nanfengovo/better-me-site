@@ -9,9 +9,17 @@ interface Props {
   alt: string;
   class?: string;
   controlPosition?: 'bottom-right' | 'bottom-left';
+  mode?: 'scroll' | 'modal';
 }
 
-const { srcBase, poster, alt, class: className = '', controlPosition = 'bottom-right' } = Astro.props;
+const {
+  srcBase,
+  poster,
+  alt,
+  class: className = '',
+  controlPosition = 'bottom-right',
+  mode = 'scroll',
+} = Astro.props;
 const posClass = controlPosition === 'bottom-left' ? 'left-3 bottom-3' : 'right-3 bottom-3';
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -55,7 +63,8 @@ const posterUrl = poster
       height={height}
       data-poster={posterUrl}
       aria-label={alt}
-      data-autoplay-video
+      data-autoplay-video={mode === 'scroll' ? '' : undefined}
+      data-modal-video={mode === 'modal' ? '' : undefined}
     >
       {hasWebm && <source src={webmUrl} type="video/webm" />}
       {hasMp4 && <source src={mp4Url} type="video/mp4" />}
