@@ -14,6 +14,9 @@ export function initLaunchVideo() {
   const ensureSources = () => {
     if (loaded) return;
     loaded = true;
+    if (video.dataset.poster && !video.poster) {
+      video.poster = video.dataset.poster;
+    }
     const webm = video.dataset.webm;
     const mp4 = video.dataset.mp4;
     if (webm) {
