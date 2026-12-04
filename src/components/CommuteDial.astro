@@ -13,19 +13,20 @@ const cd = copy.commuteDial;
   data-commute-dial
   data-currency={cd.currency}
   data-hourly-unit={cd.hourlyUnit}
-  class="glass liquid-edge p-6"
+  class="glass-blur liquid-edge p-6"
 >
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h4 class="text-base font-semibold text-text">{cd.title}</h4>
+      <h3 class="text-base font-semibold text-text">{cd.title}</h3>
       <span class="mono-chip mt-2">{cd.badge}</span>
     </div>
 
     <div
       role="group"
       aria-label={cd.badge}
-      class="inline-flex rounded-full border border-white/[0.14] bg-black/30 p-1"
+      class="relative inline-flex rounded-full border border-white/[0.14] bg-black/30 p-1"
     >
+      <span data-cd-indicator class="cd-indicator" aria-hidden="true"></span>
       {cd.tiers.map((tier) => (
         <button
           type="button"
@@ -34,7 +35,7 @@ const cd = copy.commuteDial;
           data-hours={tier.roundTripHours}
           aria-pressed={tier.minutes === 30 ? 'true' : 'false'}
           class:list={[
-            'cd-pill rounded-full px-3 py-1 font-mono text-xs font-medium transition-all',
+            'cd-pill relative z-10 rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors',
             tier.minutes === 30 && 'is-active',
           ]}
         >
@@ -94,6 +95,17 @@ const cd = copy.commuteDial;
 </div>
 
 <style>
+  .cd-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 450ms var(--ease-spring), width 450ms var(--ease-spring);
+  }
   .cd-pill {
     color: var(--text-3);
   }
@@ -101,25 +113,37 @@ const cd = copy.commuteDial;
     color: var(--text);
   }
   .cd-pill.is-active {
-    background: rgba(255, 255, 255, 0.92);
     color: #05070a;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   }
   .cd-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.9);
+    opacity: 0.55;
     fill: rgba(125, 211, 252, 0.02);
     stroke: rgba(255, 255, 255, 0.14);
     stroke-width: 1.2;
     transition:
+      transform 500ms var(--ease-spring),
+      opacity 500ms var(--ease-spring),
       fill 420ms var(--ease-spring),
       stroke 420ms var(--ease-spring),
       stroke-width 420ms var(--ease-spring);
   }
   .cd-ring.is-active {
+    transform: scale(1);
+    opacity: 1;
     fill: rgba(125, 211, 252, 0.08);
     stroke: rgba(125, 211, 252, 0.52);
   }
   .cd-ring.is-selected {
     stroke: #7dd3fc;
     stroke-width: 2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cd-indicator,
+    .cd-ring {
+      transition: none !important;
+    }
   }
 </style>

@@ -1,3 +1,5 @@
+import { getLenis } from './smooth-scroll';
+
 export type PlatformTarget = 'mac-arm' | 'mac-x64' | 'win-x64' | 'linux-x64';
 export type GuideOs = 'mac' | 'win' | 'linux';
 
@@ -258,11 +260,15 @@ export function initDownloadExperience() {
       guideFileLabel.textContent = assetName || `BetterMe (${release.tag})`;
     }
     if (!dialog.open) {
+      getLenis()?.stop();
       dialog.showModal();
     }
   };
 
   if (dialog) {
+    dialog.addEventListener('close', () => {
+      getLenis()?.start();
+    });
     dialog.querySelectorAll<HTMLButtonElement>('[data-guide-tab]').forEach((tab) => {
       tab.addEventListener('click', () => {
         const os = (tab.dataset.guideTab || 'mac') as GuideOs;

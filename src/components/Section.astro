@@ -11,7 +11,7 @@ const { id, class: className = '', ariaLabel } = Astro.props;
 <section
   id={id}
   aria-label={ariaLabel}
-  class:list={['section-pad relative w-full text-text', className]}
+  class:list={['section-pad relative w-full overflow-x-clip text-text', className]}
 >
   <div class="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
     <slot />

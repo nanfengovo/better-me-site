@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+import inventoryImg from '../assets/media/inventory-factbase.png';
+import mockInterviewImg from '../assets/media/mock-interview.png';
+import todayHubImg from '../assets/media/today-hub.png';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const s = copy.steps;
+
+const imageById = {
+  'step-1': inventoryImg,
+  'step-4': mockInterviewImg,
+  'step-5': todayHubImg,
+} as const;
+---
+
+<Section id="steps" ariaLabel={s.heading} class="border-hairline border-t">
+  <div class="mx-auto max-w-[760px] text-center">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
+      {s.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-text">
+      {s.heading}
+    </h2>
+  </div>
+
+  <div class="mt-12 grid gap-6 md:grid-cols-3">
+    {s.cards.map((card, i) => (
+      <article
+        id={card.id}
+        class="reveal glass liquid-edge spotlight overflow-hidden p-0"
+        style={`--delay: ${i * 60}ms`}
+      >
+        <div class="border-hairline border-b bg-surface-raised">
+          <Picture
+            src={imageById[card.id]}
+            formats={['avif', 'webp']}
+            widths={[480, 800]}
+            sizes="(max-width: 768px) 100vw, 400px"
+            alt={card.imageAlt}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </div>
+        <div class="p-6">
+          <span class="mono-chip text-accent">{card.num}</span>
+          <h3 class="mt-3 text-lg font-semibold text-text">{card.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-text-secondary">{card.desc}</p>
+          <span class="mono-chip mt-4">{card.tag}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>

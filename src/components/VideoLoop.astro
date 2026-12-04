@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import sharp from 'sharp';
 
 interface Props {
   srcBase: string;
@@ -17,9 +18,19 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 const publicMediaDir = path.join(process.cwd(), 'public', 'media');
 const hasMp4 = fs.existsSync(path.join(publicMediaDir, `${srcBase}.mp4`));
 const hasWebm = fs.existsSync(path.join(publicMediaDir, `${srcBase}.webm`));
-const hasPoster = poster
-  ? fs.existsSync(path.join(process.cwd(), 'public', poster.replace(/^\//, '')))
-  : fs.existsSync(path.join(publicMediaDir, `${srcBase}-poster.jpg`));
+
+const posterDiskPath = poster
+  ? path.join(process.cwd(), 'public', poster.replace(/^\//, ''))
+  : path.join(publicMediaDir, `${srcBase}-poster.jpg`);
+const hasPoster = fs.existsSync(posterDiskPath);
+
+let width: number | undefined;
+let height: number | undefined;
+if (hasPoster) {
+  const meta = await sharp(posterDiskPath).metadata();
+  width = meta.width;
+  height = meta.height;
+}
 
 const mp4Url = `${base}media/${srcBase}.mp4`;
 const webmUrl = `${base}media/${srcBase}.webm`;
@@ -37,7 +48,9 @@ const posterUrl = poster
     loop
     playsinline
     preload="none"
-    poster={posterUrl}
+    width={width}
+    height={height}
+    data-poster={posterUrl}
     aria-label={alt}
     data-autoplay-video
   >

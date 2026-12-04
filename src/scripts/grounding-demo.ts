@@ -2,6 +2,8 @@ export function initGroundingDemo() {
   const root = document.querySelector<HTMLElement>('[data-grounding-demo]');
   if (!root) return;
 
+  const grid = root.querySelector<HTMLElement>('[data-gd-grid]');
+  const svg = root.querySelector<SVGSVGElement>('[data-gd-svg]');
   const line1El = root.querySelector<HTMLElement>('[data-gd-line1]');
   const fakeEl = root.querySelector<HTMLElement>('[data-gd-fake]');
   const blockedEl = root.querySelector<HTMLElement>('[data-gd-blocked]');
@@ -9,28 +11,87 @@ export function initGroundingDemo() {
   const realEl = root.querySelector<HTMLElement>('[data-gd-real]');
   const verifiedEl = root.querySelector<HTMLElement>('[data-gd-verified]');
   const evChip = root.querySelector<HTMLElement>('[data-gd-ev]');
+  const pendingChip = root.querySelector<HTMLElement>('[data-gd-pending]');
   const svgPath = root.querySelector<SVGPathElement>('[data-gd-connector]');
+  const replayBtn = root.querySelector<HTMLButtonElement>('[data-gd-replay]');
 
-  if (!line1El || !fakeEl || !blockedEl || !line2El || !realEl || !verifiedEl || !evChip || !svgPath) return;
+  if (
+    !grid ||
+    !svg ||
+    !line1El ||
+    !fakeEl ||
+    !blockedEl ||
+    !line2El ||
+    !realEl ||
+    !verifiedEl ||
+    !evChip ||
+    !pendingChip ||
+    !svgPath
+  ) {
+    return;
+  }
 
   const prefix1 = root.dataset.line1Prefix || '';
-  const fakeNum = root.dataset.line1Fake || '35%';
+  const fakeNum = root.dataset.line1Fake || '30%';
   const prefix2 = root.dataset.line2Prefix || '';
   const realNum = root.dataset.line2Real || '60%';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let isLinked = false;
+
+  const drawConnector = (animate: boolean) => {
+    const g = grid.getBoundingClientRect();
+    const a = realEl.getBoundingClientRect();
+    const b = evChip.getBoundingClientRect();
+    if (g.width <= 0 || g.height <= 0 || a.width <= 0 || b.width <= 0) return;
+
+    const x1 = a.left - g.left - 6;
+    const y1 = a.top - g.top + a.height / 2;
+    const x2 = b.right - g.left + 6;
+    const y2 = b.top - g.top + b.height / 2;
+    const mx = (x1 + x2) / 2;
+
+    svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
+    svgPath.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+
+    const len = svgPath.getTotalLength();
+    if (!animate) {
+      svgPath.style.transition = 'none';
+      svgPath.style.strokeDasharray = String(len);
+      svgPath.style.strokeDashoffset = '0';
+      return;
+    }
+
+    svgPath.style.transition = 'none';
+    svgPath.style.strokeDasharray = String(len);
+    svgPath.style.strokeDashoffset = String(len);
+    svgPath.getBoundingClientRect();
+    svgPath.style.transition = 'stroke-dashoffset 700ms var(--ease-spring)';
+    svgPath.style.strokeDashoffset = '0';
+  };
+
   const showFinalStatic = () => {
     line1El.textContent = prefix1;
     fakeEl.textContent = '[X]%';
-    fakeEl.className = 'gd-num-x';
+    fakeEl.className = 'gd-num is-x';
     blockedEl.classList.add('is-visible');
     line2El.textContent = prefix2;
     realEl.textContent = realNum;
-    realEl.className = 'gd-num-ok';
+    realEl.className = 'gd-num is-ok';
     verifiedEl.classList.add('is-visible');
     evChip.classList.add('is-linked');
-    svgPath.style.strokeDashoffset = '0';
+    isLinked = true;
+    if (replayBtn) replayBtn.hidden = true;
+    requestAnimationFrame(() => drawConnector(false));
   };
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (isLinked) drawConnector(false);
+    },
+    { passive: true }
+  );
 
   if (prefersReduced) {
     showFinalStatic();
@@ -39,25 +100,38 @@ export function initGroundingDemo() {
 
   let visible = false;
   let timerId: number | undefined;
-  let stepIndex = 0;
+  let charIdx = 0;
+  let phase:
+    | 'type1'
+    | 'typeFake'
+    | 'pauseBeforeScan'
+    | 'scan'
+    | 'strike'
+    | 'replaceX'
+    | 'type2'
+    | 'typeReal'
+    | 'linkEv'
+    | 'showReplay'
+    | 'autoRestart' = 'type1';
 
   const resetState = () => {
+    isLinked = false;
     line1El.textContent = '';
     fakeEl.textContent = '';
-    fakeEl.className = 'gd-num-raw';
+    fakeEl.className = 'gd-num';
     blockedEl.classList.remove('is-visible');
+    pendingChip.classList.remove('is-pulse');
     line2El.textContent = '';
     realEl.textContent = '';
-    realEl.className = 'gd-num-raw';
+    realEl.className = 'gd-num';
     verifiedEl.classList.remove('is-visible');
     evChip.classList.remove('is-linked');
-    svgPath.style.strokeDashoffset = '160';
+    svgPath.style.transition = 'none';
+    svgPath.removeAttribute('d');
+    svgPath.style.strokeDasharray = '';
+    svgPath.style.strokeDashoffset = '';
+    if (replayBtn) replayBtn.hidden = true;
   };
-
-  const full1 = prefix1;
-  const full2 = prefix2;
-  let charIdx = 0;
-  let phase: 'type1' | 'typeFake' | 'flashFake' | 'replaceX' | 'type2' | 'typeReal' | 'linkEv' | 'pause' = 'type1';
 
   const schedule = (fn: () => void, ms: number) => {
     window.clearTimeout(timerId);
@@ -68,76 +142,102 @@ export function initGroundingDemo() {
 
   const tick = () => {
     if (!visible) return;
+
     if (phase === 'type1') {
-      if (charIdx <= full1.length) {
-        line1El.textContent = full1.slice(0, charIdx++);
-        schedule(tick, 40);
+      if (charIdx <= prefix1.length) {
+        line1El.textContent = prefix1.slice(0, charIdx++);
+        schedule(tick, 30);
       } else {
         charIdx = 0;
         phase = 'typeFake';
-        schedule(tick, 40);
+        schedule(tick, 30);
       }
     } else if (phase === 'typeFake') {
       if (charIdx <= fakeNum.length) {
         fakeEl.textContent = fakeNum.slice(0, charIdx++);
-        schedule(tick, 55);
+        schedule(tick, 60);
       } else {
-        phase = 'flashFake';
-        fakeEl.className = 'gd-num-flagged';
-        schedule(tick, 650);
+        phase = 'pauseBeforeScan';
+        schedule(tick, 250);
       }
-    } else if (phase === 'flashFake') {
+    } else if (phase === 'pauseBeforeScan') {
+      phase = 'scan';
+      fakeEl.classList.add('is-scanning');
+      schedule(tick, 600);
+    } else if (phase === 'scan') {
+      phase = 'strike';
+      fakeEl.classList.remove('is-scanning');
+      fakeEl.classList.add('is-struck');
+      schedule(tick, 350);
+    } else if (phase === 'strike') {
       phase = 'replaceX';
       fakeEl.textContent = '[X]%';
-      fakeEl.className = 'gd-num-x';
+      fakeEl.className = 'gd-num is-x';
       blockedEl.classList.add('is-visible');
+      pendingChip.classList.add('is-pulse');
       charIdx = 0;
-      schedule(tick, 850);
+      schedule(tick, 700);
     } else if (phase === 'replaceX') {
       phase = 'type2';
-      schedule(tick, 220);
+      tick();
     } else if (phase === 'type2') {
-      if (charIdx <= full2.length) {
-        line2El.textContent = full2.slice(0, charIdx++);
-        schedule(tick, 40);
+      if (charIdx <= prefix2.length) {
+        line2El.textContent = prefix2.slice(0, charIdx++);
+        schedule(tick, 30);
       } else {
         charIdx = 0;
         phase = 'typeReal';
-        schedule(tick, 40);
+        schedule(tick, 30);
       }
     } else if (phase === 'typeReal') {
       if (charIdx <= realNum.length) {
         realEl.textContent = realNum.slice(0, charIdx++);
-        schedule(tick, 55);
+        schedule(tick, 60);
       } else {
         phase = 'linkEv';
-        realEl.className = 'gd-num-ok';
+        realEl.className = 'gd-num is-ok';
         verifiedEl.classList.add('is-visible');
         evChip.classList.add('is-linked');
-        svgPath.style.strokeDashoffset = '0';
-        schedule(tick, 1800);
+        isLinked = true;
+        drawConnector(true);
+        schedule(tick, 2200);
       }
     } else if (phase === 'linkEv') {
-      phase = 'pause';
+      phase = 'showReplay';
+      if (replayBtn) replayBtn.hidden = false;
       schedule(() => {
-        stepIndex++;
+        if (!visible) return;
         resetState();
         charIdx = 0;
         phase = 'type1';
         tick();
-      }, 1500);
+      }, 2500);
     }
   };
 
-  // Start from static preview briefly? No, begin typing cleanly when visible, and also ensure [X] is reached within ~3s
+  replayBtn?.addEventListener('click', () => {
+    window.clearTimeout(timerId);
+    resetState();
+    charIdx = 0;
+    phase = 'type1';
+    visible = true;
+    tick();
+  });
+
   resetState();
   const obs = new IntersectionObserver(
     (entries) => {
       const isIn = entries.some((e) => e.isIntersecting);
       if (isIn && !visible) {
         visible = true;
-        if (stepIndex === 0 && phase === 'type1' && charIdx === 0) {
-          tick();
+        if (phase === 'showReplay') {
+          schedule(() => {
+            if (!visible) return;
+            resetState();
+            charIdx = 0;
+            phase = 'type1';
+            tick();
+          }, 1200);
         } else {
           tick();
         }

@@ -8,6 +8,7 @@ export function initCommuteDial() {
 
   roots.forEach((root) => {
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-commute-tier]'));
+    const indicator = root.querySelector<HTMLElement>('[data-cd-indicator]');
     const rings = Array.from(root.querySelectorAll<SVGCircleElement>('[data-commute-ring]'));
     const rentEl = root.querySelector<HTMLElement>('[data-commute-rent]');
     const dispEl = root.querySelector<HTMLElement>('[data-commute-disposable]');
@@ -17,10 +18,28 @@ export function initCommuteDial() {
     let currentRent = 4900;
     let currentDisp = 20100;
     let currentHourly = 101.5;
+    let activeBtn: HTMLButtonElement | undefined;
     let rafId = 0;
 
     const currency = root.dataset.currency || '¥';
     const hourlyUnit = root.dataset.hourlyUnit || '/h';
+
+    const moveIndicator = (btn: HTMLButtonElement | undefined, instant = false) => {
+      if (!indicator || !btn) return;
+      if (instant || prefersReduced) {
+        indicator.style.transition = 'none';
+        indicator.style.width = `${btn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+        if (!prefersReduced) {
+          requestAnimationFrame(() => {
+            indicator.style.transition = '';
+          });
+        }
+        return;
+      }
+      indicator.style.width = `${btn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+    };
 
     const renderNumbers = (rent: number, disp: number, hourly: number) => {
       if (rentEl) rentEl.textContent = `${currency}${Math.round(rent).toLocaleString('en-US')}`;
@@ -36,7 +55,10 @@ export function initCommuteDial() {
         const active = Number(btn.dataset.commuteTier) === minutes;
         btn.setAttribute('aria-pressed', String(active));
         btn.classList.toggle('is-active', active);
+        if (active) activeBtn = btn;
       });
+
+      moveIndicator(activeBtn, instant);
 
       rings.forEach((ring) => {
         const ringMin = Number(ring.dataset.commuteRing);
@@ -59,7 +81,7 @@ export function initCommuteDial() {
       const startDisp = currentDisp;
       const startHourly = currentHourly;
       const startTime = performance.now();
-      const duration = 560;
+      const duration = 400;
 
       const step = (now: number) => {
         const t = Math.min(1, (now - startTime) / duration);
@@ -84,7 +106,14 @@ export function initCommuteDial() {
       });
     });
 
-    // Initialize default 30 min tier
+    window.addEventListener(
+      'resize',
+      () => {
+        if (activeBtn) moveIndicator(activeBtn, true);
+      },
+      { passive: true }
+    );
+
     const def = buttons.find((b) => b.dataset.commuteTier === '30') || buttons[0];
     if (def) {
       selectTier(

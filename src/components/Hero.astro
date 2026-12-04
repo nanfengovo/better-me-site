@@ -1,9 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import type { SiteCopy } from '../i18n/types';
-import Badge from './Badge.astro';
 import MacWindow from './MacWindow.astro';
-import GroundingDemo from './GroundingDemo.astro';
 import studioDark from '../assets/media/02-resume-studio-dark-hd.png';
 
 interface Props {
@@ -18,7 +16,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 const appHref = `${base}app/`;
 ---
 
-<section class="relative overflow-hidden pt-12 pb-20 text-text sm:pt-16 sm:pb-32">
+<section class="relative overflow-hidden pt-12 pb-16 text-text sm:pt-16 sm:pb-24">
   <div class="relative mx-auto max-w-[1200px] px-5 sm:px-8">
     <div class="mx-auto max-w-[900px] text-center">
       <p class="reveal in mb-5 inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-accent">
@@ -31,7 +29,7 @@ const appHref = `${base}app/`;
         <span class="hero-h1-line2 mt-2 block">{copy.hero.titleLine2}</span>
       </h1>
 
-      <p class="reveal in mx-auto mt-6 max-w-[680px] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
+      <p class="lead reveal in mx-auto mt-6 max-w-[640px] text-pretty">
         {copy.hero.subtitle}
       </p>
 
@@ -86,16 +84,10 @@ const appHref = `${base}app/`;
           {copy.hero.metaOtherLink}
         </a>
       </div>
-
-      <div class="reveal in mt-6 flex flex-wrap items-center justify-center gap-2">
-        {copy.hero.badges.map((badge, idx) => (
-          <Badge tone={idx === 0 ? 'success' : idx === 1 ? 'accent' : 'neutral'}>{badge}</Badge>
-        ))}
-      </div>
     </div>
 
-    <!-- 3D Scroll Unfold Stage + Floating Grounding Demo Card -->
-    <div class="hero-stage relative mx-auto mt-12 max-w-[1080px] sm:mt-16 lg:pb-12">
+    <!-- 3D Scroll Unfold Stage -->
+    <div class="stage hero-stage relative mx-auto mt-12 max-w-[1080px] sm:mt-16">
       <div class="hero-unfold">
         <MacWindow title={copy.hero.windowTitle}>
           <Picture
@@ -110,31 +102,29 @@ const appHref = `${base}app/`;
           />
         </MacWindow>
       </div>
-
-      <GroundingDemo copy={copy} />
     </div>
   </div>
 </section>
 
 <style>
   .hero-stage {
-    perspective: 1600px;
+    perspective: 1400px;
     --p: 0;
   }
 
   .hero-unfold {
     transform-origin: center top;
     transform:
-      rotateX(calc((1 - var(--p)) * 16deg))
-      scale(calc(0.92 + var(--p) * 0.08))
-      translateY(calc((1 - var(--p)) * 24px));
+      rotateX(calc((1 - var(--p)) * 8deg))
+      scale(calc(0.95 + var(--p) * 0.05))
+      translateY(calc((1 - var(--p)) * 16px));
     will-change: transform;
   }
 
   @supports (animation-timeline: scroll()) {
     @keyframes hero-unfold-anim {
       from {
-        transform: rotateX(16deg) scale(0.92) translateY(24px);
+        transform: rotateX(8deg) scale(0.95) translateY(16px);
       }
       to {
         transform: rotateX(0deg) scale(1) translateY(0px);
@@ -144,7 +134,7 @@ const appHref = `${base}app/`;
     .hero-unfold {
       animation: hero-unfold-anim linear both;
       animation-timeline: scroll(root);
-      animation-range: 0px 320px;
+      animation-range: 0px 300px;
     }
   }
 

@@ -1,0 +1,39 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+import AtsCompare from './AtsCompare.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const w = copy.write;
+---
+
+<Section id="journey" ariaLabel={w.heading}>
+  <div id="step-2" class="mx-auto max-w-[760px] text-center">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
+      {w.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-text">
+      {w.heading}
+    </h2>
+    <p class="lead reveal mt-4 text-pretty">
+      {w.subheading}
+    </p>
+  </div>
+
+  <div class="stage reveal mx-auto mt-14 max-w-[900px]">
+    <AtsCompare copy={copy} />
+  </div>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-3">
+    {w.anchors.map((a, i) => (
+      <div class="reveal text-center" style={`--delay: ${i * 60}ms`}>
+        <span class="mono-chip text-accent">{a.tag}</span>
+        <p class="mt-2 text-sm text-text-secondary">{a.text}</p>
+      </div>
+    ))}
+  </div>
+</Section>

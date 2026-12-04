@@ -24,6 +24,7 @@ const d = copy.desktop;
         type="button"
         data-keycap
         data-combo={cap.combo}
+        data-label={cap.label}
         data-detail={cap.detail}
         data-opens-palette={cap.opensPalette ? 'true' : undefined}
         class="keycap-3d group flex flex-col items-start rounded-2xl px-4 py-3 text-left"
@@ -37,13 +38,6 @@ const d = copy.desktop;
       </button>
     ))}
   </div>
-
-  <p
-    data-keycap-tooltip
-    hidden
-    role="status"
-    class="mt-4 inline-flex items-center rounded-xl border border-accent/30 bg-accent-soft px-3.5 py-2 font-mono text-xs text-accent"
-  ></p>
 </div>
 
 <style>
@@ -70,7 +64,8 @@ const d = copy.desktop;
       0 16px 28px rgba(125, 211, 252, 0.18);
   }
 
-  .keycap-3d:active {
+  .keycap-3d:active,
+  .keycap-3d.is-pressed {
     transform: translateY(5px);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),

@@ -1,0 +1,51 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+import MacWindow from './MacWindow.astro';
+import VideoLoop from './VideoLoop.astro';
+import CommuteDial from './CommuteDial.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const a = copy.atlas;
+---
+
+<Section id="step-3" ariaLabel={a.heading}>
+  <div class="mx-auto max-w-[760px] text-center">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
+      {a.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-text">
+      {a.heading}
+    </h2>
+    <p class="lead reveal mt-4 text-pretty">
+      {a.subheading}
+    </p>
+  </div>
+
+  <div class="stage relative mx-auto mt-14 max-w-[1080px] lg:mb-16">
+    <MacWindow title={a.windowTitle}>
+      <VideoLoop srcBase="atlas-commute-isochrone" alt={a.windowTitle} />
+    </MacWindow>
+
+    <div class="mt-6 lg:absolute lg:-right-8 lg:-bottom-16 lg:z-20 lg:mt-0 lg:w-[460px]">
+      <CommuteDial copy={copy} />
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-16">
+    {a.anchors.map((anchor, i) => (
+      <div class="reveal text-center" style={`--delay: ${i * 60}ms`}>
+        <span class="mono-chip text-accent">{anchor.tag}</span>
+        <p class="mt-2 text-sm text-text-secondary">{anchor.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <p class="mt-8 text-center text-xs text-text-muted">
+    {a.disclaimer}
+  </p>
+</Section>

@@ -1,0 +1,29 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+import GroundingDemo from './GroundingDemo.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<Section id="guard" ariaLabel={copy.guard.heading}>
+  <div class="mx-auto max-w-[760px] text-center">
+    <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
+      {copy.guard.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-text">
+      {copy.guard.heading}
+    </h2>
+    <p class="lead reveal mt-4 text-pretty">
+      {copy.guard.subheading}
+    </p>
+  </div>
+
+  <div class="stage mt-14">
+    <GroundingDemo copy={copy} />
+  </div>
+</Section>

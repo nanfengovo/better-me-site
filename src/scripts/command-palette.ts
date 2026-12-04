@@ -1,3 +1,5 @@
+import { getLenis, scrollToEl } from './smooth-scroll';
+
 export function initCommandPalette() {
   const dialog = document.getElementById('command-palette-dialog') as HTMLDialogElement | null;
   if (!dialog) return;
@@ -41,14 +43,20 @@ export function initCommandPalette() {
     if (!dialog.open) {
       input.value = '';
       filterItems('');
+      getLenis()?.stop();
       dialog.showModal();
       requestAnimationFrame(() => input.focus());
     }
   };
 
   const closePalette = () => {
+    getLenis()?.start();
     if (dialog.open) dialog.close();
   };
+
+  dialog.addEventListener('close', () => {
+    getLenis()?.start();
+  });
 
   const executeItem = (el: HTMLButtonElement | undefined) => {
     if (!el) return;
@@ -59,14 +67,15 @@ export function initCommandPalette() {
     if (action === 'scroll' && target) {
       const dest = document.querySelector(target);
       if (dest) {
-        dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToEl(dest);
       }
     } else if (action === 'download-native') {
       const primary = document.querySelector<HTMLAnchorElement>('[data-hero-primary-cta]');
       if (primary) {
         primary.click();
       } else {
-        document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
+        const dl = document.getElementById('download');
+        if (dl) scrollToEl(dl);
       }
     } else if (action === 'app') {
       const appUrl = dialog.dataset.appHref;
@@ -130,24 +139,7 @@ export function initCommandPalette() {
     });
   });
 
-  // Keycap buttons (outside dialog)
-  const tooltip = document.querySelector<HTMLElement>('[data-keycap-tooltip]');
-  let tooltipTimer: number | undefined;
-
-  document.querySelectorAll<HTMLButtonElement>('[data-keycap]').forEach((cap) => {
-    cap.addEventListener('click', () => {
-      if (cap.dataset.opensPalette === 'true') {
-        openPalette();
-        return;
-      }
-      if (tooltip) {
-        tooltip.textContent = `${cap.dataset.combo || ''} · ${cap.dataset.detail || ''}`;
-        tooltip.hidden = false;
-        window.clearTimeout(tooltipTimer);
-        tooltipTimer = window.setTimeout(() => {
-          tooltip.hidden = true;
-        }, 1800);
-      }
-    });
+  document.querySelectorAll<HTMLButtonElement>('[data-keycap][data-opens-palette="true"]').forEach((cap) => {
+    cap.addEventListener('click', openPalette);
   });
 }

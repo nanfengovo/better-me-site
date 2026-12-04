@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
+import 'lenis/dist/lenis.css';
 import type { SiteCopy } from '../i18n/types';
 import { getBuildTimeRelease } from '../lib/release';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import PainPoints from '../components/PainPoints.astro';
-import Journey from '../components/Journey.astro';
+import GuardSection from '../components/GuardSection.astro';
+import WriteShowcase from '../components/WriteShowcase.astro';
+import StepsBento from '../components/StepsBento.astro';
+import AtlasShowcase from '../components/AtlasShowcase.astro';
 import Trust from '../components/Trust.astro';
 import Desktop from '../components/Desktop.astro';
 import Compare from '../components/Compare.astro';
@@ -64,42 +67,89 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
   <body class="text-text antialiased">
     <Header copy={copy} />
     <main>
-      <Hero copy={copy} releaseTag={release.tag} />
-      <PainPoints copy={copy} />
-      <Journey copy={copy} />
-      <Trust copy={copy} />
-      <Desktop copy={copy} />
-      <Compare copy={copy} />
-      <FAQ copy={copy} />
-      <DownloadCTA
-        copy={copy}
-        releaseTag={release.tag}
-        changelogUrl={release.htmlUrl}
-        releaseAssets={release.assets}
-      />
+      <div data-theme-band="dark">
+        <Hero copy={copy} releaseTag={release.tag} />
+        <GuardSection copy={copy} />
+      </div>
+
+      <div data-theme-band="light" class="theme-light band-light">
+        <WriteShowcase copy={copy} />
+        <StepsBento copy={copy} />
+      </div>
+
+      <div data-theme-band="dark">
+        <AtlasShowcase copy={copy} />
+        <Trust copy={copy} />
+        <Desktop copy={copy} />
+        <Compare copy={copy} />
+        <FAQ copy={copy} />
+      </div>
+
+      <div data-theme-band="white" class="theme-light band-white">
+        <DownloadCTA
+          copy={copy}
+          releaseTag={release.tag}
+          changelogUrl={release.htmlUrl}
+          releaseAssets={release.assets}
+        />
+      </div>
     </main>
+
     <InstallGuide copy={copy} />
     <CommandPalette copy={copy} />
+
+    <!-- macOS Keycap HUD (kept outside <main> so reveal transform does not break fixed positioning) -->
+    <div
+      data-key-hud
+      role="status"
+      aria-live="polite"
+      hidden
+      class="key-hud glass-blur fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-[18px] px-5 py-3 text-center"
+    >
+      <div data-key-hud-combo class="font-mono text-2xl font-bold text-white"></div>
+      <div data-key-hud-label class="mt-1 text-xs text-text-secondary"></div>
+    </div>
+
     <Footer copy={copy} changelogUrl={release.htmlUrl} />
 
+    <style>
+      .key-hud {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 200ms var(--ease-spring), transform 200ms var(--ease-spring);
+        pointer-events: none;
+      }
+      .key-hud.is-open {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .key-hud {
+          transition: none;
+        }
+      }
+    </style>
+
     <script>
+      import { initSmoothScroll } from '../scripts/smooth-scroll';
       import { initDownloadExperience } from '../scripts/download';
       import { initHeroUnfold } from '../scripts/hero-unfold';
       import { initGroundingDemo } from '../scripts/grounding-demo';
-      import { initJourneySticky } from '../scripts/journey-sticky';
       import { initAtsCompare } from '../scripts/ats-compare';
       import { initCommuteDial } from '../scripts/commute-dial';
       import { initCommandPalette } from '../scripts/command-palette';
+      import { initKeycaps } from '../scripts/keycaps';
 
+      initSmoothScroll();
       initDownloadExperience();
       initHeroUnfold();
       initGroundingDemo();
 
       const deferInit = () => {
-        initJourneySticky();
         initAtsCompare();
         initCommuteDial();
         initCommandPalette();
+        initKeycaps();
       };
       if ('requestIdleCallback' in window) {
         (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(deferInit);
@@ -136,22 +186,41 @@ const ogImageUrl = `${siteOrigin}${base}og.png`;
       }
 
       const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-video]');
-      if (videos.length > 0 && 'IntersectionObserver' in window && !prefersReduced) {
-        const videoObserver = new IntersectionObserver(
-          (entries) => {
+      if (videos.length > 0 && 'IntersectionObserver' in window) {
+        // Lazy-set poster even under reduced-motion
+        const posterObserver = new IntersectionObserver(
+          (entries, obs) => {
             entries.forEach((entry) => {
-              const video = entry.target as HTMLVideoElement;
               if (entry.isIntersecting) {
-                if (video.preload === 'none') video.preload = 'metadata';
-                video.play().catch(() => {});
-              } else {
-                video.pause();
+                const video = entry.target as HTMLVideoElement;
+                if (video.dataset.poster && !video.poster) {
+                  video.poster = video.dataset.poster;
+                }
+                obs.unobserve(video);
               }
             });
           },
-          { threshold: 0.2 }
+          { rootMargin: '600px 0px', threshold: 0 }
         );
-        videos.forEach((v) => videoObserver.observe(v));
+        videos.forEach((v) => posterObserver.observe(v));
+
+        if (!prefersReduced) {
+          const videoObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const video = entry.target as HTMLVideoElement;
+                if (entry.isIntersecting) {
+                  if (video.preload === 'none') video.preload = 'metadata';
+                  video.play().catch(() => {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { rootMargin: '600px 0px', threshold: 0.2 }
+          );
+          videos.forEach((v) => videoObserver.observe(v));
+        }
       }
 
       // Spotlight border effect (single delegated rAF listener)

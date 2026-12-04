@@ -32,15 +32,15 @@ function formatSize(bytes?: number): string {
 }
 ---
 
-<Section id="download" ariaLabel={copy.download.heading} class="border-t border-white/[0.08]">
+<Section id="download" ariaLabel={copy.download.heading} class="border-hairline border-t">
   <div class="mx-auto max-w-[760px] text-center">
     <p class="reveal font-mono text-xs font-semibold tracking-widest uppercase text-accent">
       {copy.download.eyebrow}
     </p>
-    <h2 class="section-h2 reveal mt-3 text-balance text-text">
+    <h2 class="section-h2 reveal mt-3 text-text">
       {copy.download.heading}
     </h2>
-    <p class="reveal mt-4 text-pretty text-base text-text-secondary sm:text-lg">
+    <p class="lead reveal mt-4 text-pretty">
       {copy.download.subheading}
     </p>
   </div>
@@ -63,7 +63,7 @@ function formatSize(bytes?: number): string {
               <span
                 data-recommended-badge
                 hidden
-                class="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#05070a]"
+                class="rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-[11px] font-semibold text-white"
               >
                 {copy.download.recommendedTag}
               </span>
@@ -73,7 +73,7 @@ function formatSize(bytes?: number): string {
             <p class="mt-3 text-xs leading-relaxed text-text-secondary">{card.note}</p>
           </div>
 
-          <div class="mt-6 border-t border-white/[0.1] pt-4">
+          <div class="border-hairline mt-6 border-t pt-4">
             <div class="mb-3 flex items-center justify-between font-mono text-xs text-text-muted">
               <span data-size-for={card.id}>{sizeText}</span>
               <a
@@ -81,7 +81,7 @@ function formatSize(bytes?: number): string {
                 data-sha-for={card.id}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="underline decoration-white/25 underline-offset-4 hover:text-white"
+                class="decoration-current/30 underline underline-offset-4 hover:text-text"
               >
                 {copy.download.shaLabel}
               </a>
@@ -103,7 +103,7 @@ function formatSize(bytes?: number): string {
   <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-text-muted">
     <span class="flex items-center gap-2">
       <span>{copy.download.versionLabel}</span>
-      <strong class="mono-chip text-white" data-release-tag>{releaseTag}</strong>
+      <strong class="mono-chip text-text" data-release-tag>{releaseTag}</strong>
     </span>
     <span aria-hidden="true">·</span>
     <a

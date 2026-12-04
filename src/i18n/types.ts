@@ -35,7 +35,6 @@ export interface SiteCopy {
     metaOtherLink: string;
     metaIntelLink: string;
     mobileCopied: string;
-    badges: string[];
     windowTitle: string;
   };
   groundingDemo: {
@@ -51,32 +50,37 @@ export interface SiteCopy {
     line2RealNum: string;
     line2VerifiedMsg: string;
     footnote: string;
+    replay: string;
   };
-  pain: {
-    eyebrow: string;
-    heading: string;
-    items: {
-      title: string;
-      desc: string;
-    }[];
-  };
-  journey: {
+  guard: {
     eyebrow: string;
     heading: string;
     subheading: string;
-    acts: {
+  };
+  write: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    anchors: { tag: string; text: string }[];
+  };
+  atlas: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    windowTitle: string;
+    disclaimer: string;
+    anchors: { tag: string; text: string }[];
+  };
+  steps: {
+    eyebrow: string;
+    heading: string;
+    cards: {
+      id: 'step-1' | 'step-4' | 'step-5';
       num: string;
-      shortTitle: string;
-      step: string;
       title: string;
-      subtitle: string;
-      bullets: string[];
-      windowTitle: string;
-      disclaimer?: string;
-      phoneUseTag?: string;
-      phoneUseTitle?: string;
-      phoneUseDesc?: string;
-      extraAlts?: string[];
+      desc: string;
+      tag: string;
+      imageAlt: string;
     }[];
   };
   atsCompare: {
@@ -119,6 +123,7 @@ export interface SiteCopy {
     pillars: {
       title: string;
       desc: string;
+      tags: string;
     }[];
   };
   desktop: {
