@@ -1,0 +1,50 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<Section id="compare" ariaLabel={copy.compare.heading}>
+  <div class="mx-auto max-w-[760px] text-center">
+    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+      {copy.compare.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-balance text-text">
+      {copy.compare.heading}
+    </h2>
+  </div>
+
+  <div class="reveal mt-12 overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_14px_40px_-16px_var(--ui-shadow)]">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-border bg-surface-raised">
+            <th class="w-[18%] px-6 py-4 font-semibold text-text-muted">{copy.compare.colDimension}</th>
+            <th class="w-[38%] px-6 py-4 font-semibold text-text-secondary">{copy.compare.colOther}</th>
+            <th class="w-[44%] bg-accent-soft/50 px-6 py-4 font-bold text-accent">{copy.compare.colBetterMe}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          {copy.compare.rows.map((row) => (
+            <tr>
+              <td class="px-6 py-4 font-semibold text-text">{row.dimension}</td>
+              <td class="px-6 py-4 text-text-secondary">
+                <span class="mr-2 font-bold text-danger" aria-hidden="true">✗</span>
+                {row.other}
+              </td>
+              <td class="bg-accent-soft/30 px-6 py-4 font-medium text-text">
+                <span class="mr-2 font-bold text-success" aria-hidden="true">✓</span>
+                {row.betterMe}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Section>

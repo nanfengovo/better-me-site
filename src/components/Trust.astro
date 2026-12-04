@@ -1,0 +1,106 @@
+---
+import type { SiteCopy } from '../i18n/types';
+import Section from './Section.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<Section id="trust" ariaLabel={copy.trust.heading}>
+  <div class="mx-auto max-w-[760px] text-center">
+    <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+      {copy.trust.eyebrow}
+    </p>
+    <h2 class="section-h2 reveal mt-3 text-balance text-text">
+      {copy.trust.heading}
+    </h2>
+    <p class="reveal mt-4 text-pretty text-base text-text-secondary sm:text-lg">
+      {copy.trust.subheading}
+    </p>
+  </div>
+
+  <!-- Evidence-Grounding Pipeline Diagram -->
+  <div class="reveal mt-12 rounded-3xl border border-border bg-surface p-6 shadow-[0_16px_40px_-16px_var(--ui-shadow)] sm:p-10">
+    <div class="grid items-center gap-4 lg:grid-cols-[1fr_auto_1.25fr_auto_0.9fr_auto_1.25fr_auto_1fr]">
+      <!-- Step 1 -->
+      <div class="rounded-2xl border border-border bg-surface-raised p-4 text-center">
+        <div class="text-xs font-semibold text-text-muted">01</div>
+        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step1}</div>
+      </div>
+
+      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Step 2: FactBase split -->
+      <div class="rounded-2xl border border-accent/35 bg-accent-soft/45 p-4">
+        <div class="text-center text-xs font-bold tracking-wide text-accent">
+          {copy.trust.diagram.step2Title}
+        </div>
+        <div class="mt-2.5 space-y-2 text-xs font-medium">
+          <div class="rounded-lg border border-success/30 bg-success-soft px-2.5 py-1.5 text-success">
+            {copy.trust.diagram.step2Verified}
+          </div>
+          <div class="rounded-lg border border-warning-border bg-warning-soft px-2.5 py-1.5 text-warning">
+            {copy.trust.diagram.step2Pending}
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="rounded-2xl border border-border bg-surface-raised p-4 text-center">
+        <div class="text-xs font-semibold text-text-muted">03</div>
+        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step3}</div>
+      </div>
+
+      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Step 4: Grounding Guard -->
+      <div class="rounded-2xl border border-danger-border bg-danger-soft/55 p-4 text-center">
+        <div class="text-xs font-bold text-danger">{copy.trust.diagram.step4Title}</div>
+        <div class="mt-1.5 text-xs leading-relaxed text-text-secondary">
+          {copy.trust.diagram.step4Desc}
+        </div>
+      </div>
+
+      <div class="hidden justify-center text-border-strong lg:flex" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m-5-5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="rounded-2xl border border-action/40 bg-accent-soft/60 p-4 text-center">
+        <div class="text-xs font-semibold text-accent">05</div>
+        <div class="mt-1 text-sm font-semibold text-text">{copy.trust.diagram.step5}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    {copy.trust.pillars.map((pillar, i) => (
+      <article
+        class="reveal rounded-2xl border border-border bg-surface p-7"
+        style={`--delay: ${i * 60}ms`}
+      >
+        <h3 class="text-lg font-semibold text-text">{pillar.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-text-secondary">{pillar.desc}</p>
+      </article>
+    ))}
+  </div>
+</Section>

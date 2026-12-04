@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import Badge from './Badge.astro';
+import MacWindow from './MacWindow.astro';
+import studioDark from '../assets/media/02-resume-studio-dark-hd.png';
+import studioLightZh from '../assets/media/01-resume-studio-light-hd.png';
+import studioLightEn from '../assets/media/04-resume-studio-en-hd.png';
+
+interface Props {
+  copy: SiteCopy;
+  releaseTag: string;
+}
+
+const { copy, releaseTag } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const appHref = `${base}app/`;
+const lightImage = copy.lang === 'en' ? studioLightEn : studioLightZh;
+---
+
+<section
+  data-theme="dark"
+  class="relative overflow-hidden bg-canvas pt-14 pb-20 text-text sm:pt-20 sm:pb-28"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-[460px] max-w-[960px] rounded-full opacity-25 blur-3xl"
+    style="background: radial-gradient(circle, #1864d9 0%, #53cdef 45%, transparent 72%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="mx-auto max-w-[880px] text-center">
+      <p class="reveal in mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium text-accent">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{copy.hero.eyebrow}</span>
+      </p>
+
+      <h1 class="hero-h1 reveal in text-balance text-text">
+        <span class="block">{copy.hero.titleLine1}</span>
+        <span class="mt-2 block text-accent">{copy.hero.titleLine2}</span>
+      </h1>
+
+      <p class="reveal in mx-auto mt-6 max-w-[680px] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
+        {copy.hero.subtitle}
+      </p>
+
+      <div class="reveal in mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <a
+          href="#download"
+          data-hero-primary-cta
+          data-download-target="mac-arm"
+          data-label-mac-arm={copy.hero.primaryCtaMacArm}
+          data-label-mac-intel={copy.hero.primaryCtaMacIntel}
+          data-label-win={copy.hero.primaryCtaWin}
+          data-label-linux={copy.hero.primaryCtaLinux}
+          data-label-mobile={copy.hero.primaryCtaMobile}
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-action px-7 py-3.5 text-sm font-semibold text-on-action shadow-lg transition-all hover:bg-action-hover sm:w-auto sm:text-base"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span data-hero-primary-label>{copy.hero.primaryCtaMacArm}</span>
+        </a>
+
+        <a
+          href={appHref}
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/80 px-6 py-3.5 text-sm font-semibold text-text transition-colors hover:bg-surface-soft sm:w-auto sm:text-base"
+        >
+          <span>{copy.hero.secondaryCta}</span>
+        </a>
+      </div>
+
+      <p
+        id="mobile-copy-toast"
+        hidden
+        role="status"
+        class="mt-3 text-xs font-medium text-success"
+      >
+        {copy.hero.mobileCopied}
+      </p>
+
+      <div class="reveal in mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-text-muted sm:text-sm">
+        <span>
+          {copy.hero.metaPrefix} <strong class="font-semibold text-text-secondary" data-release-tag>{releaseTag}</strong>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{copy.hero.metaFree}</span>
+        <span aria-hidden="true">·</span>
+        <span>{copy.hero.metaPlatforms}</span>
+        <span data-hero-intel-wrap class="inline-flex items-center gap-2">
+          <span aria-hidden="true">·</span>
+          <a href="#download" data-download-target="mac-x64" class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+            {copy.hero.metaIntelLink}
+          </a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a href="#download" class="text-text-secondary underline decoration-border-strong underline-offset-4 hover:text-text">
+          {copy.hero.metaOtherLink}
+        </a>
+      </div>
+
+      <div class="reveal in mt-6 flex flex-wrap items-center justify-center gap-2">
+        {copy.hero.badges.map((badge, idx) => (
+          <Badge tone={idx === 0 ? 'success' : idx === 1 ? 'accent' : 'neutral'}>{badge}</Badge>
+        ))}
+      </div>
+    </div>
+
+    <div class="reveal in mt-12 sm:mt-16">
+      <MacWindow title={copy.hero.windowTitle}>
+        <div class="hero-shot-dark">
+          <Picture
+            src={studioDark}
+            formats={['avif', 'webp']}
+            widths={[760, 1200, 1440]}
+            sizes="(max-width: 768px) 100vw, 1136px"
+            alt={copy.hero.windowTitle}
+            loading="eager"
+            fetchpriority="high"
+            class="block h-auto w-full"
+          />
+        </div>
+        <div class="hero-shot-light hidden">
+          <Picture
+            src={lightImage}
+            formats={['avif', 'webp']}
+            widths={[760, 1200, 1440]}
+            sizes="(max-width: 768px) 100vw, 1136px"
+            alt={copy.hero.windowTitle}
+            loading="eager"
+            class="block h-auto w-full"
+          />
+        </div>
+      </MacWindow>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-color-scheme: light) {
+    .hero-shot-dark {
+      display: none;
+    }
+    .hero-shot-light {
+      display: block;
+    }
+  }
+</style>

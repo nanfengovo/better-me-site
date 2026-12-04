@@ -1,0 +1,25 @@
+---
+interface Props {
+  title?: string;
+  class?: string;
+}
+
+const { title = 'BetterMe', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-[0_24px_64px_-12px_var(--ui-panel-shadow)]',
+    className,
+  ]}
+>
+  <div class="flex items-center gap-2 border-b border-border bg-surface-soft/80 px-4 py-2.5">
+    <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]" aria-hidden="true"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]" aria-hidden="true"></span>
+    <span class="ml-2 truncate text-xs font-medium text-text-muted">{title}</span>
+  </div>
+  <div class="relative bg-canvas">
+    <slot />
+  </div>
+</div>

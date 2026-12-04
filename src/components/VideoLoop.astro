@@ -1,0 +1,49 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  srcBase: string;
+  poster?: string;
+  alt: string;
+  class?: string;
+}
+
+const { srcBase, poster, alt, class: className = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const publicMediaDir = path.join(process.cwd(), 'public', 'media');
+const hasMp4 = fs.existsSync(path.join(publicMediaDir, `${srcBase}.mp4`));
+const hasWebm = fs.existsSync(path.join(publicMediaDir, `${srcBase}.webm`));
+const hasPoster = poster
+  ? fs.existsSync(path.join(process.cwd(), 'public', poster.replace(/^\//, '')))
+  : fs.existsSync(path.join(publicMediaDir, `${srcBase}-poster.jpg`));
+
+const mp4Url = `${base}media/${srcBase}.mp4`;
+const webmUrl = `${base}media/${srcBase}.webm`;
+const posterUrl = poster
+  ? `${base}${poster.replace(/^\//, '')}`
+  : hasPoster
+    ? `${base}media/${srcBase}-poster.jpg`
+    : undefined;
+---
+
+{hasMp4 || hasWebm ? (
+  <video
+    class:list={['block h-auto w-full bg-surface', className]}
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={posterUrl}
+    aria-label={alt}
+    data-autoplay-video
+  >
+    {hasWebm && <source src={webmUrl} type="video/webm" />}
+    {hasMp4 && <source src={mp4Url} type="video/mp4" />}
+  </video>
+) : (
+  <slot name="fallback" />
+)}

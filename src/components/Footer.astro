@@ -1,0 +1,48 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+  changelogUrl: string;
+}
+
+const { copy, changelogUrl } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const switchHref = `${base}${copy.footer.switchLangHref}`;
+const appHref = `${base}app/`;
+---
+
+<footer class="border-t border-border bg-surface-raised py-10 text-sm text-text-muted">
+  <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
+    <div class="flex items-center gap-2.5">
+      <img src={`${base}betterme-icon.png`} alt="BetterMe" width="22" height="22" class="h-5 w-5 rounded" />
+      <span>{copy.footer.copyright}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-5">
+      <a
+        href="https://github.com/nanfengovo/better-me-site"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-text"
+      >
+        {copy.footer.github}
+      </a>
+      <a
+        href={changelogUrl}
+        data-changelog-link
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-text"
+      >
+        {copy.footer.changelog}
+      </a>
+      <a href={appHref} class="hover:text-text">{copy.footer.tryOnline}</a>
+      <a href={switchHref} class="font-medium text-accent hover:underline">
+        {copy.footer.switchLang}
+      </a>
+    </div>
+  </div>
+</footer>

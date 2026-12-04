@@ -1,0 +1,262 @@
+---
+import { Picture } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import MacWindow from './MacWindow.astro';
+import VideoLoop from './VideoLoop.astro';
+import Badge from './Badge.astro';
+import inventoryImg from '../assets/media/inventory-factbase.png';
+import resumeDesignImg from '../assets/media/04-resume-design.png';
+import atlasRadarImg from '../assets/media/06-atlas-3d-nearby-radar.png';
+import atlasCommuteImg from '../assets/media/atlas-commute-isochrone.png';
+import careerStudioImg from '../assets/media/08-career-studio.png';
+import todayHubImg from '../assets/media/today-hub.png';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const acts = copy.journey.acts;
+const platformBadges = ['BOSS直聘', '51JOB', '猎聘', 'LinkedIn', '智联招聘'];
+---
+
+<section id="journey" class="w-full" aria-label={copy.journey.heading}>
+  <div class="section-pad bg-canvas text-text">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div class="mx-auto max-w-[760px] text-center">
+        <p class="reveal text-xs font-semibold tracking-widest uppercase text-accent">
+          {copy.journey.eyebrow}
+        </p>
+        <h2 class="section-h2 reveal mt-3 text-balance text-text">
+          {copy.journey.heading}
+        </h2>
+        <p class="reveal mt-4 text-pretty text-base text-text-secondary sm:text-lg">
+          {copy.journey.subheading}
+        </p>
+      </div>
+
+      <!-- Act 1: Inventory & FactBase -->
+      <div class="mt-16 grid items-center gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal lg:col-span-5">
+          <Badge tone="accent">{acts[0].step}</Badge>
+          <h3 class="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {acts[0].title}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-accent">{acts[0].subtitle}</p>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            {acts[0].bullets.map((b) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="reveal lg:col-span-7" style="--delay: 80ms">
+          <MacWindow title={acts[0].windowTitle}>
+            <VideoLoop srcBase="inventory-factbase" alt={acts[0].windowTitle}>
+              <Picture
+                slot="fallback"
+                src={inventoryImg}
+                formats={['avif', 'webp']}
+                widths={[640, 1024]}
+                sizes="(max-width: 1024px) 100vw, 680px"
+                alt={acts[0].windowTitle}
+                class="block h-auto w-full"
+              />
+            </VideoLoop>
+          </MacWindow>
+        </div>
+      </div>
+
+      <!-- Act 2: Write Resumes -->
+      <div class="mt-24 grid items-center gap-10 lg:mt-32 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal order-2 lg:order-1 lg:col-span-7" style="--delay: 80ms">
+          <MacWindow title={acts[1].windowTitle}>
+            <VideoLoop srcBase="resume-copilot" alt={acts[1].windowTitle} />
+          </MacWindow>
+          <div class="mt-4 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+            <Picture
+              src={resumeDesignImg}
+              formats={['avif', 'webp']}
+              widths={[640, 960]}
+              sizes="(max-width: 1024px) 100vw, 680px"
+              alt={acts[1].subtitle}
+              class="block h-auto w-full"
+            />
+          </div>
+        </div>
+        <div class="reveal order-1 lg:order-2 lg:col-span-5">
+          <Badge tone="accent">{acts[1].step}</Badge>
+          <h3 class="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {acts[1].title}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-accent">{acts[1].subtitle}</p>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            {acts[1].bullets.map((b) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Act 3: Explore Jobs (Forced Dark Obsidian Section) -->
+  <div data-theme="dark" class="section-pad bg-canvas text-text">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal lg:col-span-5">
+          <Badge tone="accent">{acts[2].step}</Badge>
+          <h3 class="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {acts[2].title}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-accent">{acts[2].subtitle}</p>
+          <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-text-secondary sm:text-base">
+            {acts[2].bullets.map((b) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="reveal space-y-5 lg:col-span-7" style="--delay: 80ms">
+          <MacWindow title={acts[2].windowTitle}>
+            <VideoLoop srcBase="atlas-3d-radar" alt={acts[2].windowTitle} />
+          </MacWindow>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="overflow-hidden rounded-xl border border-border bg-surface">
+              <Picture
+                src={atlasCommuteImg}
+                formats={['avif', 'webp']}
+                widths={[480, 800]}
+                sizes="(max-width: 640px) 100vw, 340px"
+                alt="3D Job Atlas Commute Isochrones"
+                class="block h-auto w-full"
+              />
+            </div>
+            <div class="overflow-hidden rounded-xl border border-border bg-surface">
+              <Picture
+                src={atlasRadarImg}
+                formats={['avif', 'webp']}
+                widths={[480, 800]}
+                sizes="(max-width: 640px) 100vw, 340px"
+                alt="3D Job Atlas Nearby Radar"
+                class="block h-auto w-full"
+              />
+            </div>
+          </div>
+
+          <!-- Phone-use / Device Mirror showcase card (uses phone-use.mp4 when present, otherwise designed placeholder) -->
+          <div class="overflow-hidden rounded-2xl border border-border bg-surface">
+            <VideoLoop srcBase="phone-use" alt={acts[2].phoneUseTitle || 'Device Mirror'}>
+              <div slot="fallback" class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <Badge tone="success">{acts[2].phoneUseTag}</Badge>
+                  <div class="flex flex-wrap gap-1.5">
+                    {platformBadges.map((p) => (
+                      <span class="rounded-md border border-border bg-surface-soft px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h4 class="mt-4 text-base font-semibold text-text">
+                  {acts[2].phoneUseTitle}
+                </h4>
+                <p class="mt-1.5 text-xs leading-relaxed text-text-secondary sm:text-sm">
+                  {acts[2].phoneUseDesc}
+                </p>
+              </div>
+            </VideoLoop>
+          </div>
+        </div>
+      </div>
+
+      {acts[2].disclaimer && (
+        <p class="reveal mt-10 border-t border-border pt-5 text-center text-xs text-text-muted">
+          {acts[2].disclaimer}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <!-- Acts 4 & 5 -->
+  <div class="section-pad bg-canvas text-text">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <!-- Act 4: Mock Interview -->
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal order-2 lg:order-1 lg:col-span-7" style="--delay: 80ms">
+          <MacWindow title={acts[3].windowTitle}>
+            <VideoLoop srcBase="mock-interview" alt={acts[3].windowTitle} />
+          </MacWindow>
+          <div class="mt-4 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+            <Picture
+              src={careerStudioImg}
+              formats={['avif', 'webp']}
+              widths={[640, 960]}
+              sizes="(max-width: 1024px) 100vw, 680px"
+              alt={acts[3].subtitle}
+              class="block h-auto w-full"
+            />
+          </div>
+        </div>
+        <div class="reveal order-1 lg:order-2 lg:col-span-5">
+          <Badge tone="accent">{acts[3].step}</Badge>
+          <h3 class="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {acts[3].title}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-accent">{acts[3].subtitle}</p>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            {acts[3].bullets.map((b) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Act 5: Today Hub & Autopilot -->
+      <div class="mt-24 grid items-center gap-10 lg:mt-32 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal lg:col-span-5">
+          <Badge tone="accent">{acts[4].step}</Badge>
+          <h3 class="mt-4 text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {acts[4].title}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-accent">{acts[4].subtitle}</p>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+            {acts[4].bullets.map((b) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="reveal space-y-4 lg:col-span-7" style="--delay: 80ms">
+          <MacWindow title={acts[4].windowTitle}>
+            <Picture
+              src={todayHubImg}
+              formats={['avif', 'webp']}
+              widths={[640, 1024, 1440]}
+              sizes="(max-width: 1024px) 100vw, 680px"
+              alt={acts[4].windowTitle}
+              class="block h-auto w-full"
+            />
+          </MacWindow>
+          <div class="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+            <VideoLoop srcBase="agent-autopilot" alt="20-Node Autopilot Studio" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

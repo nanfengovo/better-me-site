@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import type { SiteCopy } from '../i18n/types';
+import { getBuildTimeRelease } from '../lib/release';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PainPoints from '../components/PainPoints.astro';
+import Journey from '../components/Journey.astro';
+import Trust from '../components/Trust.astro';
+import Desktop from '../components/Desktop.astro';
+import Compare from '../components/Compare.astro';
+import FAQ from '../components/FAQ.astro';
+import DownloadCTA from '../components/DownloadCTA.astro';
+import InstallGuide from '../components/InstallGuide.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const release = await getBuildTimeRelease();
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const siteOrigin = 'https://nanfengovo.github.io';
+const zhUrl = `${siteOrigin}${base}`;
+const enUrl = `${siteOrigin}${base}en/`;
+const canonicalUrl = copy.lang === 'zh' ? zhUrl : enUrl;
+const ogImageUrl = `${siteOrigin}${base}og.png`;
+---
+
+<!doctype html>
+<html lang={copy.lang === 'zh' ? 'zh-CN' : 'en'} data-release={JSON.stringify(release)}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{copy.seo.title}</title>
+    <meta name="description" content={copy.seo.description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="icon" type="image/png" href={`${base}betterme-icon.png`} />
+    <link rel="apple-touch-icon" href={`${base}betterme-icon.png`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={copy.seo.ogTitle} />
+    <meta property="og:description" content={copy.seo.ogDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.seo.ogTitle} />
+    <meta name="twitter:description" content={copy.seo.ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body class="bg-canvas text-text antialiased">
+    <Header copy={copy} />
+    <main>
+      <Hero copy={copy} releaseTag={release.tag} />
+      <PainPoints copy={copy} />
+      <Journey copy={copy} />
+      <Trust copy={copy} />
+      <Desktop copy={copy} />
+      <Compare copy={copy} />
+      <FAQ copy={copy} />
+      <DownloadCTA copy={copy} releaseTag={release.tag} changelogUrl={release.htmlUrl} />
+    </main>
+    <InstallGuide copy={copy} />
+    <Footer copy={copy} changelogUrl={release.htmlUrl} />
+
+    <script>
+      import { initDownloadExperience } from '../scripts/download';
+
+      initDownloadExperience();
+
+      const header = document.getElementById('site-header');
+      const syncHeader = () => {
+        if (!header) return;
+        header.classList.toggle('scrolled', window.scrollY > 18);
+      };
+      syncHeader();
+      window.addEventListener('scroll', syncHeader, { passive: true });
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('.reveal:not(.in)');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('in'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -60px 0px', threshold: 0.08 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-video]');
+      if (videos.length > 0 && 'IntersectionObserver' in window && !prefersReduced) {
+        const videoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) {
+                if (video.preload === 'none') video.preload = 'metadata';
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        videos.forEach((v) => videoObserver.observe(v));
+      }
+    </script>
+  </body>
+</html>
