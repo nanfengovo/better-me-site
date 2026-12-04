@@ -13,18 +13,23 @@ export function initAppleMotion() {
       raf = 0;
       header.classList.toggle('scrolled', window.scrollY > 18);
       if (lightBands.length > 0) {
+        const heroBone = document.documentElement.dataset.heroBone === 'true';
         const probeY = 44;
-        const onLight = lightBands.some((band) => {
-          const rect = band.getBoundingClientRect();
-          return rect.top <= probeY && rect.bottom >= probeY;
-        });
+        const onLight =
+          heroBone ||
+          lightBands.some((band) => {
+            const rect = band.getBoundingClientRect();
+            return rect.top <= probeY && rect.bottom >= probeY;
+          });
         header.classList.toggle('on-light', onLight);
 
         const midY = window.innerHeight * 0.5;
-        const midOnLight = lightBands.some((band) => {
-          const rect = band.getBoundingClientRect();
-          return rect.top <= midY && rect.bottom >= midY;
-        });
+        const midOnLight =
+          heroBone ||
+          lightBands.some((band) => {
+            const rect = band.getBoundingClientRect();
+            return rect.top <= midY && rect.bottom >= midY;
+          });
         document.documentElement.dataset.chrome = midOnLight ? 'light' : 'dark';
       }
     };

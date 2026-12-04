@@ -2,6 +2,7 @@ import {
   CanvasTexture,
   CylinderGeometry,
   DoubleSide,
+  Fog,
   Group,
   MathUtils,
   Mesh,
@@ -142,6 +143,8 @@ export function mountOrbitalRing(
   renderer.toneMapping = NoToneMapping;
 
   const scene = new Scene();
+  // Atmospheric warm-bone depth fog so rear-arc curved tiles melt into #e9e7e4 (Andrew.cards #redeem)
+  scene.fog = new Fog('#e9e7e4', 9.0, 15.2);
   const camera = new PerspectiveCamera(34, 16 / 9, 0.1, 100);
   camera.position.set(0, 0.18, 10.6);
   camera.lookAt(0, 0.08, 0);
@@ -416,6 +419,18 @@ export function mountOrbitalRing(
   window.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointerleave', onPointerLeave);
 
+  // Subtle scroll-velocity coupling so vertical scroll gently nudges the 3D orbital momentum
+  let lastScrollY = window.scrollY;
+  const onScrollMomentum = () => {
+    const curY = window.scrollY;
+    const dy = curY - lastScrollY;
+    lastScrollY = curY;
+    if (!inViewport || isDragging || hoveredCard || prefersReduced || Math.abs(dy) > 260) return;
+    const impulse = MathUtils.clamp(dy * 0.0014, -0.28, 0.28);
+    velocity = MathUtils.clamp(velocity + impulse, -1.6, 1.6);
+  };
+  window.addEventListener('scroll', onScrollMomentum, { passive: true });
+
   let rafId = 0;
   let lastFrameTime = performance.now();
   let inViewport = true;
@@ -469,9 +484,12 @@ export function mountOrbitalRing(
 
     for (const card of cards) {
       const isTarget = activeHover === card;
+      const frontFactor = Math.cos(card.angle + ringAngle); // +1 front center, -1 rear back
+      // Rear cards gently veil into warm plaster haze while front center locks razor-sharp
+      const depthAlpha = MathUtils.clamp(0.42 + (frontFactor + 1) * 0.34, 0.42, 1.0);
       const targetScale = isTarget ? 1.09 : 1.0;
       const targetRadius = isTarget ? RING_RADIUS + 0.14 : RING_RADIUS;
-      const targetOpacity = activeHover ? (isTarget ? 1.0 : 0.38) : 1.0;
+      const targetOpacity = activeHover ? (isTarget ? 1.0 : 0.32 * depthAlpha) : depthAlpha;
 
       card.currentScale += (targetScale - card.currentScale) * dampFactor;
       card.currentRadius += (targetRadius - card.currentRadius) * dampFactor;
@@ -565,6 +583,7 @@ export function mountOrbitalRing(
     canvas.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointerleave', onPointerLeave);
+    window.removeEventListener('scroll', onScrollMomentum);
     sharedGeo.dispose();
     placeholderTex.dispose();
     loadedTextures.forEach((t) => t.dispose());

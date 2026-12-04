@@ -1,6 +1,5 @@
 ---
 import type { SiteCopy } from '../i18n/types';
-import Section from './Section.astro';
 
 interface Props {
   copy: SiteCopy;
@@ -8,51 +7,131 @@ interface Props {
 
 const { copy } = Astro.props;
 const dev = copy.developers;
+const isZh = copy.lang === 'zh';
+const depthBadges = isZh
+  ? [
+      { num: 'L1', label: '单次销毁算力沙箱', sub: '无文件 · 无网络访问', depth: '1.15' },
+      { num: 'L2', label: '断网微应用宿主', sub: '逐条记录手动授权', depth: '0.85' },
+      { num: 'L3', label: '细粒度本地协议', sub: '重启即自动撤销令牌', depth: '1.0' },
+      { num: 'L4', label: '系统级进程隔离', sub: '全平台 SHA256 可验', depth: '1.25' },
+    ]
+  : [
+      { num: 'L1', label: 'Ephemeral Compute', sub: 'Zero FS · Zero Net', depth: '1.15' },
+      { num: 'L2', label: 'Airgapped Micro-Apps', sub: 'Per-record consent', depth: '0.85' },
+      { num: 'L3', label: 'Scoped Local Protocol', sub: 'Auto-revoked tokens', depth: '1.0' },
+      { num: 'L4', label: 'OS-Level Isolation', sub: 'SHA256 verified builds', depth: '1.25' },
+    ];
 ---
 
-<Section id="developers" ariaLabel={dev.summary} class="border-t border-white/[0.08] bg-[#020a1d]">
-  <details
-    data-developers-details
-    class="card-4dot group mx-auto max-w-[1040px] overflow-hidden"
-  >
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 select-none sm:px-8 sm:py-6">
-      <div>
-        <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-accent">
-          {dev.eyebrow}
-        </p>
-        <p class="mt-1.5 text-base font-semibold text-text sm:text-lg">
-          {dev.summary}
-        </p>
-      </div>
-      <div class="flex shrink-0 items-center gap-3">
-        <span class="hidden font-mono text-xs text-text-muted sm:inline">
-          {dev.summaryHint}
-        </span>
-        <span
-          class="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.06] text-text-secondary transition-transform duration-200 group-open:rotate-45"
-          aria-hidden="true"
-        >
-          +
-        </span>
-      </div>
-    </summary>
+<!-- Andrew.cards #tournaments / #ecosystem Inspired Depth-Layered Clip-Path Morph Stage -->
+<section
+  id="developers"
+  aria-label={dev.summary}
+  class="relative bg-[#020a1d] py-16 text-[#f8f3ef] sm:py-24"
+>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-8">
+    <div
+      data-sandbox-morph
+      class="sandbox-morph-stage relative overflow-hidden border border-white/[0.12] px-5 py-12 sm:px-10 sm:py-16"
+    >
+      <!-- Deep Coastal Canopy -> Midnight Obsidian Architectural Glow -->
+      <div class="sandbox-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-    <div class="border-t border-white/[0.1] px-6 py-6 sm:px-8 sm:py-8">
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {dev.items.map((item) => (
-          <div class="apple-tile rounded-xl border border-white/[0.1] bg-[#061124]/80 p-5">
-            <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#c9c3b7]">{item.chip}</span>
-            <h3 class="mt-2.5 text-sm font-semibold text-[#f8f3ef]">{item.title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-[#a8b0be]">{item.desc}</p>
+      <!-- 4 Depth-Sandwiched Pointer-Parallax 4-Dot Floating Glass Layer Cards -->
+      <div class="mx-auto mb-8 grid max-w-[1040px] gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {depthBadges.map((b) => (
+          <div
+            data-depth-card={b.depth}
+            class="sandbox-depth-chip card-4dot px-4 py-3.5 transition-transform duration-200"
+          >
+            <div class="flex items-center justify-between text-[10px] font-mono tracking-widest uppercase text-[#c9c3b7]">
+              <span>{b.num}</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[#5eead4]/80" aria-hidden="true"></span>
+            </div>
+            <p class="mt-2 font-mono text-xs font-semibold text-[#f8f3ef]">{b.label}</p>
+            <p class="mt-0.5 text-[11px] text-[#a8b0be]">{b.sub}</p>
           </div>
         ))}
       </div>
-      <div
-        data-ecosystem-note
-        class="mt-5 rounded-2xl border border-accent/25 bg-accent-soft/60 px-5 py-4 text-xs leading-relaxed text-text-secondary sm:text-sm"
+
+      <!-- Collapsible Technical Dossier (keeps programmer jargon cleanly gated for everyday job seekers) -->
+      <details
+        data-developers-details
+        class="card-4dot group mx-auto max-w-[1040px] overflow-hidden"
       >
-        {dev.ecosystemNote}
-      </div>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 select-none sm:px-8 sm:py-6">
+          <div>
+            <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-accent">
+              {dev.eyebrow}
+            </p>
+            <p class="mt-1.5 text-base font-semibold text-text sm:text-lg">
+              {dev.summary}
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-3">
+            <span class="hidden font-mono text-xs text-text-muted sm:inline">
+              {dev.summaryHint}
+            </span>
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.16] bg-white/[0.06] text-text-secondary transition-transform duration-200 group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </div>
+        </summary>
+
+        <div class="border-t border-white/[0.1] px-6 py-6 sm:px-8 sm:py-8">
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {dev.items.map((item) => (
+              <div class="apple-tile rounded-xl border border-white/[0.1] bg-[#061124]/80 p-5">
+                <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#c9c3b7]">{item.chip}</span>
+                <h3 class="mt-2.5 text-sm font-semibold text-[#f8f3ef]">{item.title}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#a8b0be]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div
+            data-ecosystem-note
+            class="mt-5 rounded-2xl border border-accent/25 bg-accent-soft/60 px-5 py-4 text-xs leading-relaxed text-text-secondary sm:text-sm"
+          >
+            {dev.ecosystemNote}
+          </div>
+        </div>
+      </details>
     </div>
-  </details>
-</Section>
+  </div>
+</section>
+
+<style>
+  .sandbox-morph-stage {
+    --morph-ix: 0%;
+    --morph-iy: 0%;
+    --morph-r: 12px;
+    border-radius: 14px;
+    clip-path: inset(var(--morph-iy) var(--morph-ix) var(--morph-iy) var(--morph-ix) round var(--morph-r));
+    will-change: clip-path;
+  }
+
+  .sandbox-bg {
+    background:
+      radial-gradient(58% 60% at 18% 12%, rgba(118, 132, 92, 0.22), transparent 62%),
+      radial-gradient(52% 54% at 84% 84%, rgba(91, 143, 191, 0.18), transparent 60%),
+      linear-gradient(150deg, #0b160d 0%, #050f1d 52%, #020a1d 100%);
+  }
+
+  .sandbox-depth-chip {
+    background: rgba(118, 132, 92, 0.12);
+    border-color: rgba(255, 255, 255, 0.16);
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sandbox-morph-stage {
+      clip-path: none !important;
+    }
+    .sandbox-depth-chip {
+      transform: none !important;
+    }
+  }
+</style>

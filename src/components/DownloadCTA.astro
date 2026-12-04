@@ -39,9 +39,9 @@ function formatSize(bytes?: number): string {
 >
   <div class="download-horizon pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Monumental Edge-to-Edge Bleeding Top Wordmark -->
-  <div class="pointer-events-none overflow-hidden select-none" aria-hidden="true">
-    <p class="font-editorial -ml-[0.04em] whitespace-nowrap text-[clamp(4.8rem,17.5vw,15rem)] leading-[0.82] font-normal tracking-[-0.06em] text-[#f8f3ef]/[0.11]">
+  <!-- Monumental Top-Clipped Edge-to-Edge Bleeding Wordmark (Andrew.cards #footer) -->
+  <div class="pointer-events-none -mt-6 overflow-hidden select-none sm:-mt-10" aria-hidden="true">
+    <p class="font-editorial -ml-[0.04em] whitespace-nowrap text-[clamp(5.4rem,19.2vw,16.5rem)] leading-[0.8] font-normal tracking-[-0.07em] text-[#f8f3ef]/[0.16]">
       BetterMe
     </p>
   </div>
@@ -68,7 +68,8 @@ function formatSize(bytes?: number): string {
         return (
           <article
             data-download-card={card.id}
-            class="reveal card-4dot apple-tile flex flex-col justify-between p-6"
+            data-tilt-card
+            class="reveal card-4dot tilt-card flex flex-col justify-between p-6"
             style={`--delay: ${i * 55}ms`}
           >
             <div>
@@ -145,12 +146,12 @@ function formatSize(bytes?: number): string {
 
 <style>
   .download-finale {
-    background: linear-gradient(180deg, #0b161b 0%, #050d18 58%, #020812 100%);
+    background: linear-gradient(180deg, #162119 0%, #09131c 46%, #020812 100%);
   }
 
   .download-horizon {
     background:
-      radial-gradient(64% 48% at 50% 0%, rgba(145, 147, 117, 0.28), transparent 66%),
-      radial-gradient(48% 40% at 84% 85%, rgba(91, 143, 191, 0.16), transparent 68%);
+      radial-gradient(74% 52% at 50% -4%, rgba(145, 147, 117, 0.36), rgba(118, 132, 92, 0.14) 44%, transparent 72%),
+      radial-gradient(50% 42% at 84% 85%, rgba(91, 143, 191, 0.18), transparent 68%);
   }
 </style>

@@ -405,26 +405,59 @@ body::after {
     transition-duration: 100ms;
   }
 
-  /* 4-dot Frosted Architectural Card (inside @layer components so Tailwind bg-* utilities override cleanly) */
+  /* 4-dot Frosted Architectural Card with Andrew.cards Optical Asymmetric Corner Pins */
   .card-4dot {
     position: relative;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    border-radius: 10px;
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
   }
 
   .card-4dot::after {
     content: "";
     position: absolute;
-    inset: 10px;
+    inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(circle 1.5px at 2px 2px, rgba(248, 243, 239, 0.65) 99%, transparent 100%),
-      radial-gradient(circle 1.5px at calc(100% - 2px) 2px, rgba(248, 243, 239, 0.65) 99%, transparent 100%),
-      radial-gradient(circle 1.5px at 2px calc(100% - 2px), rgba(248, 243, 239, 0.65) 99%, transparent 100%),
-      radial-gradient(circle 1.5px at calc(100% - 2px) calc(100% - 2px), rgba(248, 243, 239, 0.65) 99%, transparent 100%);
+      radial-gradient(circle 1.5px at 9.5px 9.5px, rgba(248, 243, 239, 0.72) 99%, transparent 100%),
+      radial-gradient(circle 1.5px at calc(100% - 10.5px) 9.5px, rgba(248, 243, 239, 0.72) 99%, transparent 100%),
+      radial-gradient(circle 1.5px at 9.5px calc(100% - 8.5px), rgba(248, 243, 239, 0.72) 99%, transparent 100%),
+      radial-gradient(circle 1.5px at calc(100% - 10.5px) calc(100% - 8.5px), rgba(248, 243, 239, 0.72) 99%, transparent 100%);
+  }
+
+  /* Tactile 3D Pointer-Tilt Specular Card */
+  .tilt-card {
+    --card-rx: 0deg;
+    --card-ry: 0deg;
+    --card-gx: 50%;
+    --card-gy: 25%;
+    transform: perspective(1100px) rotateX(var(--card-rx)) rotateY(var(--card-ry));
+    transition: transform 240ms var(--ease-apple-decel), border-color 240ms ease, box-shadow 260ms ease;
+    will-change: transform;
+  }
+
+  .tilt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--card-gx) var(--card-gy),
+      rgba(255, 255, 255, 0.14),
+      transparent 58%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
   }
 
   .card-4dot--solid {
@@ -814,10 +847,16 @@ body::after {
   height: var(--star-sz, 3px);
   border-radius: 9999px;
   background: rgba(188, 218, 244, 0.85);
-  box-shadow: 0 0 calc(var(--star-sz, 3px) * 3) rgba(139, 184, 222, 0.75);
+  box-shadow: 0 0 calc(var(--star-sz, 3px) * 3.5) rgba(139, 184, 222, 0.78);
   filter: blur(0.8px);
   pointer-events: none;
   animation: star-twinkle var(--star-dur, 7s) ease-in-out var(--star-del, 0s) infinite;
+  transition: background-color 360ms ease, box-shadow 360ms ease;
+}
+
+[data-atmosphere='amber'] .caustic-star {
+  background: rgba(255, 236, 200, 0.88);
+  box-shadow: 0 0 calc(var(--star-sz, 3px) * 3.5) rgba(235, 190, 128, 0.8);
 }
 
 /* Modal Apple Scale-In Entry (never scale(0); command-palette stays instant for keyboard speed) */
@@ -896,8 +935,10 @@ dialog[open]:not(#command-palette-dialog) {
   }
   .andrew-btn::before,
   .andrew-btn .btn-roll-track,
-  .andrew-btn .btn-dot {
+  .andrew-btn .btn-dot,
+  .tilt-card {
     transition: none !important;
+    transform: none !important;
   }
 }
 

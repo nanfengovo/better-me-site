@@ -24,223 +24,348 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
 <section
   data-hero-stage
   data-hero-theme="night"
-  class="hero-cinema relative isolate overflow-hidden pt-24 pb-16 text-[#f8f3ef] sm:pt-28 sm:pb-24"
+  data-hero-lang={copy.lang}
+  class="hero-cinema relative isolate text-[#f8f3ef]"
 >
-  <!-- Dual Atmospheric Backdrops (Obsidian Midnight <-> Golden-Hour Studio Dawn) -->
-  <div class="hero-bg-night pointer-events-none absolute inset-0 -z-20" aria-hidden="true"></div>
-  <div class="hero-bg-dawn pointer-events-none absolute inset-0 -z-20" aria-hidden="true"></div>
+  <!-- Desktop 3-Beat Sticky Scroll Track (Andrew.cards AndrewCardsSection continuous morph) -->
+  <div data-hero-track class="hero-track relative lg:h-[265svh]">
+    <div class="hero-sticky relative overflow-hidden lg:sticky lg:top-0 lg:h-[100svh]">
+      <!-- 1. Dual Atmospheric Horizon Backdrops (Obsidian Midnight <-> Golden-Hour Studio Dawn) -->
+      <div class="hero-bg-night pointer-events-none absolute inset-0 -z-30" aria-hidden="true"></div>
+      <div class="hero-bg-dawn pointer-events-none absolute inset-0 -z-30" aria-hidden="true"></div>
 
-  <!-- Top-Left Radial Light Cone + Pure GPU-Composited Diagonal Volumetric God-Rays -->
-  <div class="hero-rays-wrap pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <div class="hero-rays-glow absolute inset-0"></div>
-    <div class="hero-ray hero-ray-1"></div>
-    <div class="hero-ray hero-ray-2"></div>
-    <div class="hero-ray hero-ray-3"></div>
-    <div class="hero-ray hero-ray-4"></div>
-    <div class="hero-ray hero-ray-5"></div>
-  </div>
-
-  <div class="relative mx-auto max-w-[1200px] px-5 sm:px-8">
-    <div class="hero-copy mx-auto max-w-[900px] text-center">
-      <p class="mb-5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#f8f3ef]/75 sm:text-xs">
-        {copy.hero.eyebrow}
-      </p>
-
-      <h1 class="hero-h1 font-editorial text-balance">
-        <span class="hero-title-l1 block">{copy.hero.titleLine1}</span>
-        <span class="hero-title-l2 mt-2 block">{copy.hero.titleLine2}</span>
-      </h1>
-
-      <p class="lead mx-auto mt-6 max-w-[620px] text-pretty text-[#f8f3ef]/80">
-        {copy.hero.subtitle}
-      </p>
-
-      <!-- Streamlined 4-Dot Corner-Pin CTAs + Editorial Link -->
-      <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap">
-        <a
-          href="#download"
-          data-hero-primary-cta
-          data-download-target="mac-arm"
-          data-download-source="hero"
-          data-label-mac-arm={copy.hero.primaryCtaMacArm}
-          data-label-mac-intel={copy.hero.primaryCtaMacIntel}
-          data-label-win={copy.hero.primaryCtaWin}
-          data-label-linux={copy.hero.primaryCtaLinux}
-          data-label-mobile={copy.hero.primaryCtaMobile}
-          class="andrew-btn andrew-btn--white min-h-[46px] w-full px-7 text-sm sm:w-auto sm:text-[15px]"
-        >
-          <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
-          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span data-hero-primary-label>{copy.hero.primaryCtaMacArm}</span>
-        </a>
-
-        <button
-          type="button"
-          data-open-launch-video="hero"
-          class="andrew-btn andrew-btn--outline-light min-h-[46px] w-full px-6 text-sm sm:w-auto sm:text-[15px]"
-        >
-          <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
-          <svg class="h-3.5 w-3.5 shrink-0 text-[#f8f3ef]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5.14v14l11-7-11-7z" />
-          </svg>
-          <span class="btn-roll-mask">
-            <span class="btn-roll-track">
-              <span>{copy.hero.watchDemoCta}</span>
-              <span class="btn-roll-clone" aria-hidden="true">{copy.hero.watchDemoCta}</span>
-            </span>
-          </span>
-        </button>
-
-        <a
-          href={appHref}
-          data-try-online-source="hero"
-          class="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#f8f3ef]/85 underline decoration-[#f8f3ef]/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-        >
-          <span>{copy.hero.secondaryCta}</span>
-          <span aria-hidden="true">›</span>
-        </a>
+      <!-- 2. Organic GPU-Composited Volumetric Diagonal God-Rays + Radial Corner Cone (0 WebGL startup cost) -->
+      <div class="hero-rays-layer pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <div class="hero-rays-glow absolute inset-0"></div>
+        <div class="hero-vol-shaft hero-vol-1"></div>
+        <div class="hero-vol-shaft hero-vol-2"></div>
+        <div class="hero-vol-shaft hero-vol-3"></div>
+        <div class="hero-vol-shaft hero-vol-4"></div>
+        <div class="hero-vol-shaft hero-vol-5"></div>
+        <div class="hero-vol-shaft hero-vol-6"></div>
+        <div class="hero-vol-shaft hero-vol-7"></div>
       </div>
 
-      <p
-        id="mobile-copy-toast"
-        hidden
-        role="status"
-        class="mt-3 text-xs font-medium text-success"
-      >
-        {copy.hero.mobileCopied}
-      </p>
+      <!-- 3. Scroll-Driven Atmospheric Depth-of-Field Dissolve into Warm Bone (#e9e7e4) -->
+      <div class="hero-bone-veil pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-      <!-- Mobile-only retention strip: email reminder + quick copy -->
+      <!-- 4. BEAT 1: Hero Atmospheric Headline, CTAs & Metadata -->
+      <div class="hero-beat-1 relative z-20 mx-auto max-w-[1200px] px-5 pt-22 pb-6 sm:px-8 lg:absolute lg:inset-x-0 lg:top-0 lg:pt-[76px] lg:pb-0">
+        <div class="hero-copy mx-auto max-w-[880px] text-center">
+          <p class="mb-3.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#f8f3ef]/75 sm:text-xs">
+            {copy.hero.eyebrow}
+          </p>
+
+          <h1 class="hero-h1 hero-title-lit font-editorial text-balance">
+            <span class="hero-title-l1 block">{copy.hero.titleLine1}</span>
+            <span class="hero-title-l2 mt-1.5 block">{copy.hero.titleLine2}</span>
+          </h1>
+
+          <p class="lead mx-auto mt-4 max-w-[600px] text-pretty !text-[#f8f3ef]/92">
+            {copy.hero.subtitle}
+          </p>
+
+          <!-- Streamlined 4-Dot Corner-Pin CTAs -->
+          <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#download"
+              data-hero-primary-cta
+              data-download-target="mac-arm"
+              data-download-source="hero"
+              data-label-mac-arm={copy.hero.primaryCtaMacArm}
+              data-label-mac-intel={copy.hero.primaryCtaMacIntel}
+              data-label-win={copy.hero.primaryCtaWin}
+              data-label-linux={copy.hero.primaryCtaLinux}
+              data-label-mobile={copy.hero.primaryCtaMobile}
+              class="andrew-btn andrew-btn--white min-h-[44px] w-full px-6 text-sm sm:w-auto sm:text-[15px]"
+            >
+              <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-hero-primary-label>{copy.hero.primaryCtaMacArm}</span>
+            </a>
+
+            <button
+              type="button"
+              data-open-launch-video="hero"
+              class="andrew-btn andrew-btn--outline-light min-h-[44px] w-full px-5 text-sm sm:w-auto sm:text-[15px]"
+            >
+              <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
+              <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#f8f3ef]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              <span class="btn-roll-mask">
+                <span class="btn-roll-track">
+                  <span>{copy.hero.watchDemoCta}</span>
+                  <span class="btn-roll-clone" aria-hidden="true">{copy.hero.watchDemoCta}</span>
+                </span>
+              </span>
+            </button>
+
+            <a
+              href={appHref}
+              data-try-online-source="hero"
+              class="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#f8f3ef]/85 underline decoration-[#f8f3ef]/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              <span>{copy.hero.secondaryCta}</span>
+              <span aria-hidden="true">›</span>
+            </a>
+          </div>
+
+          <p id="mobile-copy-toast" hidden role="status" class="mt-3 text-xs font-medium text-success">
+            {copy.hero.mobileCopied}
+          </p>
+
+          <!-- Mobile-only retention strip -->
+          <div data-mobile-retention class="card-4dot mt-5 p-4 text-left sm:hidden">
+            <p class="text-xs leading-relaxed text-[#f8f3ef]/80">{copy.hero.mobileHint}</p>
+            <div class="mt-3 grid grid-cols-2 gap-2.5">
+              <a
+                href={defaultMailto}
+                data-mobile-remind-email
+                data-email-subject={copy.hero.mobileEmailSubject}
+                data-email-body-prefix={copy.hero.mobileEmailBodyPrefix}
+                class="andrew-btn andrew-btn--outline-light min-h-[36px] px-3 text-center text-xs"
+              >
+                {copy.hero.mobileEmailCta}
+              </a>
+              <button
+                type="button"
+                data-mobile-copy-btn
+                data-label-default={copy.hero.mobileCopyCta}
+                data-label-copied={copy.hero.mobileCopiedBtn}
+                class="andrew-btn andrew-btn--outline-light min-h-[36px] px-3 text-center text-xs"
+              >
+                {copy.hero.mobileCopyCta}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#f8f3ef]/68 sm:text-[13px]">
+            <span class="font-mono text-[#f8f3ef]/90" data-release-tag>{releaseTag}</span>
+            <span aria-hidden="true">·</span>
+            <span>{copy.hero.metaFree}</span>
+            <span aria-hidden="true">·</span>
+            <span>{copy.hero.metaPlatforms}</span>
+            <span data-hero-intel-wrap class="inline-flex items-center gap-2">
+              <span aria-hidden="true">·</span>
+              <a href="#download" data-download-target="mac-x64" data-download-source="hero-intel" class="text-[#f8f3ef]/90 underline decoration-[#f8f3ef]/35 underline-offset-4 hover:text-white">
+                {copy.hero.metaIntelLink}
+              </a>
+            </span>
+            <span aria-hidden="true">·</span>
+            <a href="#download" class="text-[#f8f3ef]/80 underline decoration-[#f8f3ef]/25 underline-offset-4 hover:text-white">
+              {copy.hero.metaOtherLink}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. BEAT 2: Warm-Bone Editorial Vault Statement (Reveals mid-scroll as dark atmosphere dissolves to #e9e7e4) -->
       <div
-        data-mobile-retention
-        class="card-4dot mt-5 p-4 text-left sm:hidden"
+        class="hero-beat-2 pointer-events-none hidden lg:absolute lg:inset-0 lg:z-20 lg:flex lg:flex-col lg:items-center lg:justify-between lg:px-8 lg:pt-24 lg:pb-24"
+        aria-hidden="false"
       >
-        <p class="text-xs leading-relaxed text-[#f8f3ef]/80">
-          {copy.hero.mobileHint}
+        <div class="max-w-[780px] text-center">
+          <p class="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-[#525866]">
+            LOCAL CAREER VAULT
+          </p>
+          <p class="hero-statement font-editorial mt-3 text-[clamp(2.2rem,4.6vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-[#161e2e]">
+            {copy.hero.scrollStatement}
+          </p>
+        </div>
+
+        <p class="max-w-[680px] text-balance text-center text-sm leading-relaxed text-[#464e61] xl:text-base">
+          {copy.hero.scrollSubstatement}
         </p>
-        <div class="mt-3 grid grid-cols-2 gap-2.5">
-          <a
-            href={defaultMailto}
-            data-mobile-remind-email
-            data-email-subject={copy.hero.mobileEmailSubject}
-            data-email-body-prefix={copy.hero.mobileEmailBodyPrefix}
-            class="andrew-btn andrew-btn--outline-light min-h-[36px] px-3 text-center text-xs"
+      </div>
+
+      <!-- 6. PERSISTENT CENTERPIECE: Physical 3D PBR Beveled Metallic BetterMe Card -->
+      <div class="hero-card-anchor relative z-30 mx-auto my-8 flex flex-col items-center justify-center px-5 lg:pointer-events-none lg:absolute lg:inset-0 lg:my-0">
+        <div class="hero-card-rig relative">
+          <!-- Soft Studio Floor Shadow synced to elevation -->
+          <div class="hero-card-shadow pointer-events-none absolute -bottom-7 left-1/2 h-9 w-[82%] -translate-x-1/2 rounded-full" aria-hidden="true"></div>
+
+          <!-- Interactive 3D Card Stage (Instant Frame-0 Tactile CSS PBR Card -> Seamless WebGL2 3D Bevel Upgrade) -->
+          <div
+            data-pbr-card-box
+            class="pbr-card-box relative aspect-[1.586/1] w-[min(360px,86vw)] lg:pointer-events-auto lg:w-[min(410px,36vw,calc(31svh*1.586))]"
           >
-            {copy.hero.mobileEmailCta}
-          </a>
+            <!-- Instant Frame-0 Tactile Brushed-Metal Card (0 CLS, instant LCP, seamless handoff to WebGL2 3D PBR) -->
+            <div class="pbr-card-fallback absolute inset-0 overflow-hidden rounded-[18px]">
+              <div class="pbr-fallback-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+              <div class="pbr-fallback-sheen pointer-events-none absolute inset-0" aria-hidden="true"></div>
+              <div class="relative flex h-full flex-col justify-between p-4 sm:p-5">
+                <div class="flex items-center justify-between border-b border-current/15 pb-2 text-[9px] tracking-[0.2em] uppercase opacity-75">
+                  <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 4L20 19H4L12 4Z" stroke-linejoin="round" />
+                    <circle cx="12" cy="14" r="1.8" fill="currentColor" />
+                  </svg>
+                  <span class="font-medium">LOCAL CAREER VAULT</span>
+                  <span class="font-mono opacity-75">v1.4.2</span>
+                </div>
+
+                <div class="flex items-center justify-between px-1.5">
+                  <div class="pbr-emv-chip relative h-8 w-11 overflow-hidden rounded-[6px] border border-[#785e2a]/50 sm:h-9 sm:w-12" aria-hidden="true">
+                    <svg class="h-full w-full opacity-55" viewBox="0 0 48 36" fill="none" stroke="#423012" stroke-width="1">
+                      <line x1="16" y1="0" x2="16" y2="36" />
+                      <line x1="32" y1="0" x2="32" y2="36" />
+                      <line x1="0" y1="12" x2="16" y2="12" />
+                      <line x1="0" y1="24" x2="16" y2="24" />
+                      <line x1="32" y1="12" x2="48" y2="12" />
+                      <line x1="32" y1="24" x2="48" y2="24" />
+                      <rect x="16" y="9" width="16" height="18" rx="3" />
+                    </svg>
+                  </div>
+                  <div class="mx-4 h-px flex-1 bg-current/12" aria-hidden="true"></div>
+                  <div class="flex flex-col items-center">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M12 3L21 19H3L12 3Z" stroke-linejoin="round" />
+                      <circle cx="12" cy="13.5" r="2.2" fill="currentColor" />
+                    </svg>
+                    <span class="mt-0.5 text-[8px] font-bold tracking-[0.18em]">BETTERME</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 items-end gap-2 border-t border-current/15 pt-2 font-mono text-[8.5px] leading-snug">
+                  <div>
+                    <span class="block font-semibold">100% ON-DEVICE</span>
+                    <span class="block opacity-65">ZERO DRIFT · [X]</span>
+                  </div>
+                  <div class="border-l border-current/12 pl-2">
+                    <span class="block font-semibold">119 LAYOUTS</span>
+                    <span class="block opacity-65">3D ATLAS · LOCAL</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[7.5px] opacity-65">BETTERME</span>
+                    <span class="block text-sm leading-none font-bold tracking-tight">OS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- True WebGL2 3D Chamfered-Bevel Anisotropic Brushed-Metal Canvas -->
+            <canvas
+              data-pbr-card-canvas
+              aria-label={copy.hero.cardTierObsidian}
+              class="pbr-card-canvas absolute -inset-[12%] h-[124%] w-[124%] cursor-grab active:cursor-grabbing"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- Andrew.cards Signature Bottom 4-Dot "SWITCH CARD" Toggle (Flips Card 360° & Transitions Atmosphere) -->
+        <div class="hero-switch-wrap mt-7 flex justify-center lg:pointer-events-auto lg:absolute lg:bottom-6 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2">
           <button
             type="button"
-            data-mobile-copy-btn
-            data-label-default={copy.hero.mobileCopyCta}
-            data-label-copied={copy.hero.mobileCopiedBtn}
-            class="andrew-btn andrew-btn--outline-light min-h-[36px] px-3 text-center text-xs"
+            data-hero-theme-toggle
+            data-label-night={copy.hero.switchThemeNight}
+            data-label-dawn={copy.hero.switchThemeDawn}
+            aria-pressed="false"
+            class="hero-switch-btn andrew-btn andrew-btn--dark min-h-[38px] px-5 text-xs tracking-wider uppercase shadow-[0_14px_34px_-12px_rgba(2,10,29,0.75)]"
           >
-            {copy.hero.mobileCopyCta}
+            <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
+            <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
+            <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
+            <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
+            <span class="btn-roll-mask">
+              <span class="btn-roll-track">
+                <span data-hero-theme-label>{copy.hero.switchThemeNight}</span>
+                <span data-hero-theme-clone class="btn-roll-clone" aria-hidden="true">{copy.hero.switchThemeNight}</span>
+              </span>
+            </span>
+            <svg class="h-3.5 w-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </button>
         </div>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-[#f8f3ef]/65 sm:text-sm">
-        <span class="font-mono text-[#f8f3ef]/90" data-release-tag>{releaseTag}</span>
-        <span aria-hidden="true">·</span>
-        <span>{copy.hero.metaFree}</span>
-        <span aria-hidden="true">·</span>
-        <span>{copy.hero.metaPlatforms}</span>
-        <span data-hero-intel-wrap class="inline-flex items-center gap-2">
-          <span aria-hidden="true">·</span>
-          <a href="#download" data-download-target="mac-x64" data-download-source="hero-intel" class="text-[#f8f3ef]/90 underline decoration-[#f8f3ef]/35 underline-offset-4 hover:text-white">
-            {copy.hero.metaIntelLink}
-          </a>
-        </span>
-        <span aria-hidden="true">·</span>
-        <a href="#download" class="text-[#f8f3ef]/80 underline decoration-[#f8f3ef]/25 underline-offset-4 hover:text-white">
-          {copy.hero.metaOtherLink}
-        </a>
-      </div>
-    </div>
+      <!-- 7. BEAT 3: Card Docks Smoothly into the Iconic 3D Perspective BetterMe Mac Studio Window -->
+      <div class="hero-beat-3 relative z-20 mx-auto max-w-[1080px] px-5 pt-4 pb-16 sm:px-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:items-center lg:justify-center lg:pt-16 lg:pb-8">
+        <div class="mb-5 hidden text-center lg:block">
+          <p class="font-editorial text-2xl font-semibold tracking-tight text-[#161e2e] xl:text-[30px]">
+            {copy.hero.dockTitle}
+          </p>
+          <p class="mt-1.5 text-sm text-[#464e61]">
+            {copy.hero.dockSubtitle}
+          </p>
+        </div>
 
-    <!-- Preserved 3D Perspective Tilted Mac Desktop Stage (Unfolds on Scroll) -->
-    <div class="stage hero-stage relative mx-auto mt-12 max-w-[1060px] sm:mt-16">
-      <div class="hero-unfold">
-        <MacWindow title={copy.hero.windowTitle}>
-          <div class="relative overflow-hidden bg-[#0b0f15]">
-            <Picture
-              src={studioDark}
-              formats={['avif', 'webp']}
-              widths={[760, 1200, 1440]}
-              sizes="(max-width: 768px) 100vw, 1060px"
-              alt={copy.hero.windowTitle}
-              loading="eager"
-              fetchpriority="high"
-              class="hero-img-dark block h-auto w-full transition-opacity duration-500"
-            />
-            <div data-hero-light-img class="hero-img-light pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500">
-              <Picture
-                src={studioLight}
-                formats={['avif', 'webp']}
-                widths={[760, 1200, 1440]}
-                sizes="(max-width: 768px) 100vw, 1060px"
-                alt={copy.hero.windowTitle}
-                loading="lazy"
-                class="block h-full w-full object-cover object-top"
-              />
-            </div>
+        <div class="stage hero-stage w-full max-w-[980px]">
+          <div class="hero-unfold">
+            <MacWindow title={copy.hero.windowTitle}>
+              <div class="relative overflow-hidden bg-[#0b0f15]">
+                <Picture
+                  src={studioDark}
+                  formats={['avif', 'webp']}
+                  widths={[760, 1200, 1440]}
+                  sizes="(max-width: 768px) 100vw, 980px"
+                  alt={copy.hero.windowTitle}
+                  loading="eager"
+                  fetchpriority="high"
+                  class="hero-img-dark block h-auto w-full transition-opacity duration-500"
+                />
+                <div data-hero-light-img class="hero-img-light pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500">
+                  <Picture
+                    src={studioLight}
+                    formats={['avif', 'webp']}
+                    widths={[760, 1200, 1440]}
+                    sizes="(max-width: 768px) 100vw, 980px"
+                    alt={copy.hero.windowTitle}
+                    loading="lazy"
+                    class="block h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            </MacWindow>
           </div>
-        </MacWindow>
-      </div>
-
-      <!-- Andrew.cards-inspired "SWITCH CARD" 4-dot light/dark studio atmosphere switcher -->
-      <div class="mt-7 flex justify-center">
-        <button
-          type="button"
-          data-hero-theme-toggle
-          data-label-night={copy.hero.switchThemeNight}
-          data-label-dawn={copy.hero.switchThemeDawn}
-          aria-pressed="false"
-          class="andrew-btn andrew-btn--dark min-h-[38px] px-5 text-xs tracking-wider uppercase shadow-[0_14px_34px_-12px_rgba(2,10,29,0.75)]"
-        >
-          <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-          <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
-          <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span class="btn-roll-mask">
-            <span class="btn-roll-track">
-              <span data-hero-theme-label>{copy.hero.switchThemeNight}</span>
-              <span data-hero-theme-clone class="btn-roll-clone" aria-hidden="true">{copy.hero.switchThemeNight}</span>
-            </span>
-          </span>
-        </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  [data-hero-stage] {
+    --hero-p: 0;
+    --b1-fade: 1;
+    --b1-y: 0px;
+    --bone-o: 0;
+    --b2-o: 0;
+    --b2-blur: 8px;
+    --b3-o: 0;
+    --card-y: 19svh;
+    --card-s: 1;
+    --card-o: 1;
+    --switch-o: 1;
+    --dock-tilt: 11deg;
+    --dock-scale: 0.91;
+  }
+
+  /* 1. Dual Atmospheric Horizon Backdrops */
   .hero-bg-night {
     background:
-      radial-gradient(66vmax circle at 12% 4%, rgba(91, 143, 191, 0.24), transparent 56%),
-      linear-gradient(155deg, #020a1d 0%, #051126 52%, #020a1d 100%);
+      radial-gradient(66vmax circle at 6% 0%, rgba(98, 152, 212, 0.34), rgba(32, 68, 118, 0.14) 44%, transparent 72%),
+      radial-gradient(120% 42% at 50% 100%, rgba(16, 36, 68, 0.65), transparent 68%),
+      linear-gradient(155deg, #020a1d 0%, #071630 48%, #020817 100%);
     opacity: 1;
-    transition: opacity 480ms ease;
+    transition: opacity 520ms ease;
   }
 
   .hero-bg-dawn {
     background:
-      radial-gradient(66vmax circle at 8% 0%, rgba(255, 240, 212, 0.52), rgba(214, 174, 134, 0.2) 44%, transparent 74%),
-      linear-gradient(148deg, #4b433c 0%, #7d6752 46%, #312c28 100%);
+      radial-gradient(68vmax circle at 4% 0%, rgba(255, 241, 214, 0.68), rgba(212, 174, 132, 0.28) 44%, transparent 76%),
+      radial-gradient(115% 38% at 50% 100%, rgba(36, 24, 15, 0.82), rgba(74, 52, 34, 0.42) 52%, transparent 78%),
+      linear-gradient(148deg, #746353 0%, #9b836b 36%, #564536 74%, #241b13 100%);
     opacity: 0;
-    transition: opacity 480ms ease;
+    transition: opacity 520ms ease;
   }
 
   [data-hero-stage][data-hero-theme='dawn'] .hero-bg-dawn {
@@ -251,154 +376,300 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
     opacity: 1;
   }
 
-  .hero-rays-wrap {
+  /* 2. Organic Multi-Shaft GPU Volumetric God-Rays + Radial Corner Cone */
+  .hero-rays-layer {
     mix-blend-mode: screen;
-    opacity: 0.78;
-    transform: translateZ(0);
-    --ray-c1: rgba(182, 222, 255, 0.24);
-    --ray-c2: rgba(114, 172, 232, 0.09);
+    opacity: calc(0.86 * (1 - var(--bone-o, 0)));
+    --ray-a: rgba(182, 224, 255, 0.30);
+    --ray-b: rgba(102, 162, 226, 0.11);
   }
 
-  [data-hero-stage][data-hero-theme='dawn'] .hero-rays-wrap {
-    --ray-c1: rgba(255, 240, 206, 0.34);
-    --ray-c2: rgba(255, 224, 174, 0.12);
+  [data-hero-stage][data-hero-theme='dawn'] .hero-rays-layer {
+    --ray-a: rgba(255, 242, 212, 0.42);
+    --ray-b: rgba(242, 206, 156, 0.15);
   }
 
   .hero-rays-glow {
     background: radial-gradient(
-      66vmax at 0px 0px,
-      rgba(176, 218, 255, 0.34) 0%,
-      rgba(110, 168, 224, 0.14) 36%,
-      rgba(91, 143, 191, 0.04) 74%,
+      68vmax at 0px 0px,
+      rgba(176, 218, 255, 0.42) 0%,
+      rgba(104, 164, 224, 0.17) 36%,
+      rgba(72, 128, 192, 0.04) 74%,
       transparent 100%
     );
-    transition: opacity 480ms ease, background 480ms ease;
+    transition: background 520ms ease;
   }
 
   [data-hero-stage][data-hero-theme='dawn'] .hero-rays-glow {
     background: radial-gradient(
-      66vmax at 0px 0px,
-      rgba(255, 238, 202, 0.56) 0%,
-      rgba(255, 238, 202, 0.24) 34%,
-      rgba(255, 238, 202, 0.07) 76%,
+      68vmax at 0px 0px,
+      rgba(255, 242, 212, 0.68) 0%,
+      rgba(255, 226, 176, 0.28) 36%,
+      rgba(218, 178, 132, 0.08) 74%,
       transparent 100%
     );
   }
 
-  @keyframes ray-sway {
+  @keyframes vol-shaft-sway {
     0%, 100% {
-      transform: rotate(var(--r-start)) scaleY(1);
-      opacity: var(--r-o, 0.85);
+      transform: rotate(var(--ra)) scaleY(1);
+      opacity: var(--ro, 0.85);
     }
     50% {
-      transform: rotate(var(--r-end)) scaleY(1.06);
-      opacity: calc(var(--r-o, 0.85) * 0.68);
+      transform: rotate(var(--rb)) scaleY(1.05);
+      opacity: calc(var(--ro, 0.85) * 0.62);
     }
   }
 
-  .hero-ray {
+  .hero-vol-shaft {
     position: absolute;
-    top: -18%;
-    left: -10%;
-    width: var(--r-w, 18vw);
+    top: -16%;
+    left: -8%;
+    width: var(--rw, 12vw);
     height: 155vmax;
     transform-origin: top center;
     background: linear-gradient(
       180deg,
-      var(--ray-c1) 0%,
-      var(--ray-c2) 48%,
+      var(--ray-a) 0%,
+      var(--ray-b) 46%,
       transparent 82%
     );
     filter: blur(22px);
-    animation: ray-sway var(--r-dur, 14s) ease-in-out var(--r-del, 0s) infinite;
+    animation: vol-shaft-sway var(--rdur, 14s) ease-in-out var(--rdel, 0s) infinite;
     will-change: transform, opacity;
   }
 
-  .hero-ray-1 { --r-w: 14vw; --r-start: -56deg; --r-end: -52deg; --r-dur: 15s; --r-del: 0s; --r-o: 0.92; }
-  .hero-ray-2 { --r-w: 19vw; --r-start: -45deg; --r-end: -49deg; --r-dur: 18s; --r-del: -3s; --r-o: 0.78; }
-  .hero-ray-3 { --r-w: 13vw; --r-start: -35deg; --r-end: -31deg; --r-dur: 13s; --r-del: -6s; --r-o: 0.86; }
-  .hero-ray-4 { --r-w: 22vw; --r-start: -24deg; --r-end: -28deg; --r-dur: 20s; --r-del: -9s; --r-o: 0.72; }
-  .hero-ray-5 { --r-w: 15vw; --r-start: -14deg; --r-end: -10deg; --r-dur: 16s; --r-del: -4s; --r-o: 0.62; }
+  .hero-vol-1 { --rw: 9vw;  --ra: -62deg; --rb: -58deg; --rdur: 13s; --rdel: 0s;   --ro: 0.90; }
+  .hero-vol-2 { --rw: 14vw; --ra: -53deg; --rb: -57deg; --rdur: 17s; --rdel: -2.5s;--ro: 0.78; }
+  .hero-vol-3 { --rw: 8vw;  --ra: -45deg; --rb: -41deg; --rdur: 12s; --rdel: -5s;  --ro: 0.92; }
+  .hero-vol-4 { --rw: 16vw; --ra: -37deg; --rb: -40deg; --rdur: 19s; --rdel: -7.5s;--ro: 0.70; }
+  .hero-vol-5 { --rw: 10vw; --ra: -28deg; --rb: -24deg; --rdur: 15s; --rdel: -4s;  --ro: 0.82; }
+  .hero-vol-6 { --rw: 15vw; --ra: -19deg; --rb: -23deg; --rdur: 21s; --rdel: -9s;  --ro: 0.64; }
+  .hero-vol-7 { --rw: 11vw; --ra: -11deg; --rb: -8deg;  --rdur: 16s; --rdel: -3s;  --ro: 0.56; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-ray {
-      animation: none !important;
-      transform: rotate(var(--r-start)) !important;
+  /* 3. Scroll-Blended Warm Bone Atmosphere Veil (#e9e7e4) */
+  .hero-bone-veil {
+    background:
+      radial-gradient(65% 45% at 50% 54%, rgba(22, 30, 46, 0.06), transparent 72%),
+      #e9e7e4;
+    opacity: var(--bone-o, 0);
+    will-change: opacity;
+  }
+
+  /* 4. Masked Volumetric Light Sweep Inside Hero Headline Letterforms */
+  @keyframes title-light-sweep {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
     }
   }
 
   .hero-title-l1 {
-    color: #f8f3ef;
+    background: linear-gradient(
+      115deg,
+      rgba(248, 243, 239, 0.88) 12%,
+      #ffffff 38%,
+      rgba(220, 238, 255, 0.96) 52%,
+      rgba(248, 243, 239, 0.84) 84%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: title-light-sweep 11s ease-in-out infinite;
   }
 
   .hero-title-l2 {
-    background: linear-gradient(180deg, #ffffff 18%, #c9dff5 95%);
+    background: linear-gradient(
+      115deg,
+      #d8ebff 10%,
+      #ffffff 42%,
+      #a8d5ff 64%,
+      #f8f3ef 92%
+    );
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: title-light-sweep 11s ease-in-out -1.5s infinite;
+  }
+
+  [data-hero-stage][data-hero-theme='dawn'] .hero-title-l1 {
+    background: linear-gradient(
+      115deg,
+      rgba(255, 248, 236, 0.9) 10%,
+      #ffffff 42%,
+      #ffefc8 56%,
+      rgba(248, 238, 224, 0.88) 88%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   [data-hero-stage][data-hero-theme='dawn'] .hero-title-l2 {
-    background: linear-gradient(180deg, #ffffff 22%, #f4dfc0 96%);
+    background: linear-gradient(
+      115deg,
+      #ffedd0 10%,
+      #ffffff 44%,
+      #f4d4a6 66%,
+      #fff8ee 92%
+    );
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+  }
+
+  /* 5. Tactile Instant Frame-0 Brushed Metal Card Placeholder + Seamless WebGL2 Handoff */
+  .pbr-card-fallback {
+    background: linear-gradient(135deg, #1b2436 0%, #0e1625 48%, #090e1a 100%);
+    color: #f3eee7;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+      0 26px 56px -18px rgba(0, 0, 0, 0.65);
+    transition: opacity 280ms ease, background 420ms ease, color 420ms ease;
+  }
+
+  [data-hero-stage][data-hero-theme='dawn'] .pbr-card-fallback {
+    background: linear-gradient(135deg, #eae5dc 0%, #dfd9cf 48%, #d4cdc2 100%);
+    color: #1e2430;
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(22, 30, 46, 0.16),
+      0 26px 56px -18px rgba(22, 16, 10, 0.42);
+  }
+
+  .pbr-fallback-grain {
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  .pbr-fallback-sheen {
+    background: linear-gradient(
+      128deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.22) 44%,
+      rgba(255, 255, 255, 0.06) 53%,
+      transparent 76%
+    );
+  }
+
+  .pbr-emv-chip {
+    background: linear-gradient(135deg, #e8d7ad 0%, #c7ab73 50%, #e0ca96 76%, #aa8d56 100%);
+  }
+
+  .pbr-card-canvas {
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  .pbr-card-canvas[data-pbr-ready='true'] {
+    opacity: 1;
+  }
+
+  [data-pbr-card-box]:has(.pbr-card-canvas[data-pbr-ready='true']) .pbr-card-fallback {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-card-shadow {
+    background: radial-gradient(closest-side, rgba(2, 10, 29, 0.52), rgba(2, 10, 29, 0.18) 54%, transparent 100%);
+    filter: blur(12px);
+    opacity: 0.72;
+  }
+
+  /* Desktop 3-Beat Sticky Motion Variables */
+  @media (min-width: 1024px) {
+    .hero-beat-1 {
+      opacity: var(--b1-fade, 1);
+      transform: translate3d(0, var(--b1-y, 0px), 0);
+      will-change: transform, opacity;
+    }
+
+    .hero-beat-2 {
+      opacity: var(--b2-o, 0);
+      will-change: opacity;
+    }
+
+    .hero-beat-2 .hero-statement {
+      filter: blur(var(--b2-blur, 8px));
+      will-change: filter;
+    }
+
+    .hero-card-rig {
+      transform: translate3d(0, var(--card-y, 19svh), 0) scale(var(--card-s, 1));
+      opacity: var(--card-o, 1);
+      will-change: transform, opacity;
+    }
+
+    .hero-switch-wrap {
+      opacity: var(--switch-o, 1);
+      will-change: opacity;
+    }
+
+    .hero-beat-3 {
+      opacity: var(--b3-o, 0);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    [data-hero-stage][data-hero-beat='3'] .hero-beat-3 {
+      pointer-events: auto;
+    }
+
+    [data-hero-stage][data-hero-beat='2'] .hero-beat-1,
+    [data-hero-stage][data-hero-beat='3'] .hero-beat-1 {
+      pointer-events: none;
+    }
+
+    [data-hero-stage][data-hero-beat='3'] [data-pbr-card-box],
+    [data-hero-stage][data-hero-beat='3'] .hero-switch-wrap {
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .hero-beat-1 {
+      padding-top: 62px;
+    }
+    [data-pbr-card-box] {
+      width: min(350px, 32vw, calc(28svh * 1.586));
+    }
   }
 
   .hero-stage {
     perspective: 1400px;
-    --p: 0;
   }
 
   .hero-unfold {
     transform-origin: center top;
-    transform:
-      rotateX(calc((1 - var(--p)) * 10deg))
-      scale(calc(0.93 + var(--p) * 0.07))
-      translateY(calc((1 - var(--p)) * 20px));
+    transform: rotateX(var(--dock-tilt, 11deg)) scale(var(--dock-scale, 0.91));
     will-change: transform;
   }
 
-  @supports (animation-timeline: scroll()) {
-    @keyframes hero-unfold-anim {
-      from {
-        transform: rotateX(10deg) scale(0.93) translateY(20px);
-      }
-      to {
-        transform: rotateX(0deg) scale(1) translateY(0px);
-      }
-    }
-
-    @keyframes hero-copy-recede {
-      from {
-        opacity: 1;
-        transform: translateY(0px) scale(1);
-      }
-      to {
-        opacity: 0.35;
-        transform: translateY(-20px) scale(0.985);
-      }
-    }
-
+  @media (max-width: 1023px) {
     .hero-unfold {
-      animation: hero-unfold-anim linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 340px;
-    }
-
-    .hero-copy {
-      animation: hero-copy-recede linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 340px;
-      will-change: transform, opacity;
+      transform: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-unfold,
-    .hero-copy {
+    .hero-title-l1,
+    .hero-title-l2,
+    .hero-vol-shaft {
       animation: none !important;
-      opacity: 1 !important;
+    }
+    .hero-unfold {
       transform: none !important;
     }
   }

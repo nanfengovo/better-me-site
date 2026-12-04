@@ -20,7 +20,7 @@ const diagramSteps = [
 ];
 ---
 
-<!-- 50/50 Sticky Curtain-Wipe Scroll Stage (Andrew.cards #concierge choreography) -->
+<!-- 50/50 Sticky Expanding-Card Entrance + Counter-Scaled GPU Shutter Wipe (Andrew.cards #concierge) -->
 <section
   id="trust"
   aria-label={copy.trust.heading}
@@ -28,11 +28,11 @@ const diagramSteps = [
   data-active-beat="0"
   class="trust-concierge relative bg-[#e9e7e4] text-[#161e2e]"
 >
-  <!-- Desktop Sticky Scroll Track (240svh -> 3 silky curtain-wipe beats) -->
-  <div data-trust-track class="hidden lg:block lg:h-[245svh]">
+  <!-- Desktop Sticky Scroll Track (295svh -> entrance expansion + 3 counter-scaled curtain beats) -->
+  <div data-trust-track class="hidden lg:block lg:h-[295svh]">
     <div class="sticky top-0 grid h-[100svh] grid-cols-12 overflow-hidden border-b border-[#161e2e]/10">
       <!-- Left 50%: Warm Bone Editorial Column -->
-      <div class="col-span-6 flex flex-col justify-between px-10 pt-24 pb-12 xl:px-16">
+      <div class="trust-left-col col-span-6 flex flex-col justify-between px-10 pt-24 pb-12 xl:px-16">
         <div>
           <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
             {copy.trust.eyebrow}
@@ -58,7 +58,7 @@ const diagramSteps = [
           </div>
         </div>
 
-        <!-- Synchronized Beat Copy + 3 Andrew.cards Expanding Progress Bars -->
+        <!-- Synchronized Beat Copy + 3 Andrew.cards Expanding Progress Bars (flex-basis -> 88px) -->
         <div class="max-w-[520px]">
           <div class="relative min-h-[168px]">
             {copy.trust.pillars.map((pillar, idx) => (
@@ -101,11 +101,11 @@ const diagramSteps = [
                   idx === 0 ? 'is-active' : '',
                 ]}
               >
-                <span class="trust-progress-track block h-[3px] w-full overflow-hidden rounded-full bg-[#161e2e]/15">
+                <span class="trust-progress-track block h-[3px] w-full overflow-hidden rounded-full bg-[#161e2e]/14">
                   <span
                     data-trust-bar-fill={idx}
                     class="trust-progress-fill block h-full w-full origin-left rounded-full bg-[#161e2e]"
-                    style={idx === 0 ? 'transform: scaleX(0.35);' : 'transform: scaleX(0);'}
+                    style={idx === 0 ? 'transform: scaleX(0.2);' : 'transform: scaleX(0);'}
                   ></span>
                 </span>
               </button>
@@ -114,48 +114,55 @@ const diagramSteps = [
         </div>
       </div>
 
-      <!-- Right 50%: Non-Distorting GPU Clip-Path Curtain-Wipe Visual Stage -->
-      <div class="relative col-span-6 h-full overflow-hidden bg-[#161e2e]">
-        {copy.trust.pillars.map((pillar, idx) => (
-          <div
-            data-trust-slide={idx}
-            class="trust-wipe-slide absolute inset-0 overflow-hidden"
-            style={`z-index: ${idx + 1}; --wipe-p: ${idx === 0 ? 1 : 0}; --img-zoom: ${idx === 0 ? 1.03 : 1.1};`}
-          >
-            <div class="relative flex h-full w-full items-center justify-center bg-[#0d1422] p-8 xl:p-12">
-              <!-- Subtle warm studio backdrop behind framed desktop window -->
-              <div
-                class="pointer-events-none absolute inset-0 opacity-70"
-                style={
-                  idx === 0
-                    ? 'background: radial-gradient(circle at 30% 25%, rgba(91,143,191,0.28), transparent 60%), linear-gradient(150deg, #0b1322 0%, #162236 100%);'
-                    : idx === 1
-                      ? 'background: radial-gradient(circle at 70% 20%, rgba(201,195,183,0.24), transparent 58%), linear-gradient(150deg, #1b1a18 0%, #2b2722 100%);'
-                      : 'background: radial-gradient(circle at 25% 75%, rgba(94,234,212,0.2), transparent 58%), linear-gradient(150deg, #08191e 0%, #112232 100%);'
-                }
-                aria-hidden="true"
-              ></div>
+      <!-- Right 50%: Expanding-Card Entrance -> Full-Bleed Counter-Scaled GPU Shutter Wipe -->
+      <div class="relative col-span-6 h-full overflow-visible">
+        <div data-trust-frame class="trust-expand-frame relative h-full w-full overflow-hidden bg-[#0e1726]">
+          {copy.trust.pillars.map((pillar, idx) => (
+            <div
+              data-trust-slide={idx}
+              class="trust-wipe-slide absolute inset-0 origin-bottom overflow-hidden"
+              style={`z-index: ${idx + 1}; --wipe-s: ${idx === 0 ? 1 : 0.0001}; --wipe-inv: ${idx === 0 ? 1 : 1}; --wipe-y: 0%; --img-zoom: ${idx === 0 ? 1.04 : 1.14};`}
+            >
+              <div class="trust-wipe-inner relative flex h-full w-full items-center justify-center bg-[#0d1422] p-7 xl:p-10">
+                <!-- Rich Atmospheric Studio Lighting Backdrop -->
+                <div
+                  class="pointer-events-none absolute inset-0"
+                  style={
+                    idx === 0
+                      ? 'background: radial-gradient(68% 58% at 24% 18%, rgba(91,143,191,0.34), transparent 62%), linear-gradient(150deg, #060e1d 0%, #13233b 100%);'
+                      : idx === 1
+                        ? 'background: radial-gradient(72% 58% at 76% 18%, rgba(212,186,154,0.32), transparent 60%), linear-gradient(150deg, #1b1713 0%, #342b23 100%);'
+                        : 'background: radial-gradient(66% 58% at 22% 78%, rgba(94,234,212,0.24), transparent 60%), linear-gradient(150deg, #07171c 0%, #102535 100%);'
+                  }
+                  aria-hidden="true"
+                ></div>
 
-              <div class="relative z-10 w-full overflow-hidden rounded-2xl border border-white/[0.16] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)]">
-                <Picture
-                  src={slideImages[idx]}
-                  formats={['avif', 'webp']}
-                  widths={[640, 1024]}
-                  sizes="50vw"
-                  alt={pillar.title}
-                  loading="lazy"
-                  class="trust-wipe-img block h-auto w-full"
-                />
-              </div>
+                <!-- Elevated Framed BetterMe Real Desktop Interface -->
+                <div class="relative z-10 w-full overflow-hidden rounded-2xl border border-white/[0.18] shadow-[0_36px_96px_-22px_rgba(0,0,0,0.8)]">
+                  <Picture
+                    src={slideImages[idx]}
+                    formats={['avif', 'webp']}
+                    widths={[640, 1024]}
+                    sizes="50vw"
+                    alt={pillar.title}
+                    loading="lazy"
+                    class="trust-wipe-img block h-auto w-full"
+                  />
+                </div>
 
-              <!-- Quiet Bottom Caption Tag inside Visual Stage -->
-              <div class="absolute right-8 bottom-7 left-8 z-20 flex items-center justify-between text-[11px] font-mono text-[#f8f3ef]/75">
-                <span>0{idx + 1} / 03 · {pillar.badge}</span>
-                <span>{pillar.tags}</span>
+                <!-- Floating Andrew.cards 4-Dot Translucent Glass HUD Card inside Stage -->
+                <div class="card-4dot absolute right-7 bottom-7 left-7 z-20 flex items-center justify-between gap-4 px-5 py-3.5 text-[#f8f3ef]">
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#e6dfd3]">0{idx + 1} / 03</span>
+                    <span class="h-3.5 w-px bg-white/20" aria-hidden="true"></span>
+                    <span class="text-xs font-medium">{pillar.badge}</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-[#f8f3ef]/75">{pillar.tags}</span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -198,6 +205,20 @@ const diagramSteps = [
 </section>
 
 <style>
+  [data-trust-stage] {
+    --enter-scale: 0.86;
+    --enter-radius: 16px;
+    --enter-tx: -4%;
+    --enter-ty: 4%;
+  }
+
+  .trust-expand-frame {
+    transform: translate3d(var(--enter-tx), var(--enter-ty), 0) scale(var(--enter-scale));
+    border-radius: var(--enter-radius);
+    box-shadow: 0 32px 84px -26px rgba(22, 30, 46, 0.38);
+    will-change: transform, border-radius;
+  }
+
   .trust-beat-copy {
     position: absolute;
     inset: 0;
@@ -221,37 +242,46 @@ const diagramSteps = [
 
   .trust-progress-btn {
     flex: 1 0 0px;
-    transition: flex-basis 340ms var(--ease-spring), flex-grow 340ms var(--ease-spring);
+    transition: flex-basis 320ms ease, flex-grow 320ms ease;
   }
 
   .trust-progress-btn.is-active {
-    flex: 0 0 92px;
+    flex: 0 0 88px;
   }
 
   .trust-progress-fill {
     will-change: transform;
   }
 
-  /* Non-distorting GPU clip-path curtain wipe */
+  /* Andrew.cards #concierge Counter-Scaled GPU Shutter Wipe (zero image distortion + -8% vertical parallax) */
   .trust-wipe-slide {
-    clip-path: inset(calc((1 - var(--wipe-p, 1)) * 100%) 0 0 0);
-    will-change: clip-path;
+    transform: scaleY(var(--wipe-s, 1));
+    will-change: transform, opacity;
+  }
+
+  .trust-wipe-inner {
+    transform-origin: bottom center;
+    transform: scaleY(var(--wipe-inv, 1)) translate3d(0, var(--wipe-y, 0%), 0);
+    will-change: transform;
   }
 
   .trust-wipe-img {
     transform: scale(var(--img-zoom, 1));
-    transition: transform 240ms linear;
+    transition: transform 180ms linear;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .trust-expand-frame {
+      transform: none !important;
+      border-radius: 0 !important;
+    }
     .trust-beat-copy {
       filter: none !important;
       transform: none !important;
       transition: opacity 150ms ease;
     }
-    .trust-wipe-slide {
-      clip-path: none !important;
-    }
+    .trust-wipe-slide,
+    .trust-wipe-inner,
     .trust-wipe-img {
       transform: none !important;
     }

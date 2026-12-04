@@ -31,6 +31,12 @@ export interface SiteCopy {
     subtitle: string;
     switchThemeNight: string;
     switchThemeDawn: string;
+    cardTierObsidian: string;
+    cardTierIvory: string;
+    scrollStatement: string;
+    scrollSubstatement: string;
+    dockTitle: string;
+    dockSubtitle: string;
     primaryCtaMacArm: string;
     primaryCtaMacIntel: string;
     primaryCtaWin: string;
@@ -210,6 +216,11 @@ export interface SiteCopy {
     eyebrow: string;
     heading: string;
     subheading: string;
+    atmosphereHint: string;
+    tierOceanLabel: string;
+    tierOceanMeta: string;
+    tierAmberLabel: string;
+    tierAmberMeta: string;
     highlights: {
       badge: string;
       lead: string;
