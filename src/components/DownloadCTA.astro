@@ -31,35 +31,36 @@ function formatSize(bytes?: number): string {
 }
 ---
 
-<!-- Monumental Bleeding Wordmark + Atmospheric Twilight Download Finale (Andrew.cards #footer craft) -->
+<!-- Quiet Matte Obsidian Download Finale overlapping Warm Alabaster Paper as a Thick Sheet -->
 <section
   id="download"
   aria-label={copy.download.heading}
-  class="download-finale relative isolate overflow-hidden pt-8 pb-20 text-[#f8f3ef] sm:pt-10 sm:pb-28"
+  data-theme-band="dark"
+  class="sheet-cover relative z-30 overflow-hidden bg-[#0b0c0e] pt-10 pb-20 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.3)] sm:pt-14 sm:pb-28"
 >
-  <div class="download-horizon pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="download-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Monumental Top-Clipped Edge-to-Edge Bleeding Wordmark (Andrew.cards #footer) -->
+  <!-- Quiet Monumental Editorial Wordmark -->
   <div class="pointer-events-none -mt-6 overflow-hidden select-none sm:-mt-10" aria-hidden="true">
-    <p class="font-editorial -ml-[0.04em] whitespace-nowrap text-[clamp(5.4rem,19.2vw,16.5rem)] leading-[0.8] font-normal tracking-[-0.07em] text-[#f8f3ef]/[0.16]">
+    <p class="font-editorial -ml-[0.03em] whitespace-nowrap text-[clamp(5rem,18vw,15.5rem)] leading-[0.82] font-normal tracking-[-0.06em] text-[#f3f1ec]/[0.07]">
       BetterMe
     </p>
   </div>
 
-  <div class="relative z-10 mx-auto -mt-4 max-w-[1200px] px-5 sm:-mt-8 sm:px-8">
-    <div class="mx-auto max-w-[760px] text-center">
-      <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-[#c9c3b7]">
+  <div class="relative z-10 mx-auto -mt-4 max-w-[1160px] px-5 sm:-mt-8 sm:px-8">
+    <div class="mx-auto max-w-[720px] text-center">
+      <p class="text-xs font-medium tracking-[0.06em] text-[#c2a278]">
         {copy.download.eyebrow}
       </p>
-      <h2 data-word-blur class="section-h2 font-editorial mt-3.5 text-[#f8f3ef]">
+      <h2 class="section-h2 font-editorial mt-3.5 text-[#f3f1ec]">
         {copy.download.heading}
       </h2>
-      <p class="lead mx-auto mt-4 max-w-[540px] text-pretty text-[#a8b0be]">
+      <p class="lead mx-auto mt-4 max-w-[540px] text-pretty text-[#a5a198]">
         {copy.download.subheading}
       </p>
     </div>
 
-    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {copy.download.cards.map((card, i) => {
         const asset = releaseAssets.find((a) => ASSET_REGEX[card.id].test(a.name));
         const shaAsset = releaseAssets.find((a) => SHA_REGEX[card.id].test(a.name));
@@ -68,35 +69,34 @@ function formatSize(bytes?: number): string {
         return (
           <article
             data-download-card={card.id}
-            data-tilt-card
-            class="reveal card-4dot tilt-card flex flex-col justify-between p-6"
+            class="dl-card reveal flex flex-col justify-between rounded-2xl border border-[#f3f1ec]/11 bg-[#121316] p-6 transition-colors duration-200 hover:border-[#c2a278]/40"
             style={`--delay: ${i * 55}ms`}
           >
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-medium text-[#c9c3b7]">{card.format}</span>
+                <span class="font-mono text-[11px] text-[#9a958c]">{card.format}</span>
                 <span
                   data-recommended-badge
                   hidden
-                  class="rounded-full bg-[#f8f3ef] px-2.5 py-0.5 text-[11px] font-semibold text-[#161e2e]"
+                  class="rounded-full bg-[#c2a278]/18 px-2.5 py-0.5 text-[11px] font-medium text-[#e5cfa9]"
                 >
                   {copy.download.recommendedTag}
                 </span>
               </div>
-              <h3 class="font-editorial mt-3.5 text-xl font-semibold text-[#f8f3ef]">{card.title}</h3>
-              <p class="mt-1 font-mono text-xs font-medium text-[#7dd3fc]">{card.arch}</p>
-              <p class="mt-3 text-xs leading-relaxed text-[#a8b0be]">{card.note}</p>
+              <h3 class="font-editorial mt-4 text-xl font-medium text-[#f3f1ec]">{card.title}</h3>
+              <p class="mt-1 font-mono text-xs text-[#c2a278]">{card.arch}</p>
+              <p class="mt-3 text-xs leading-relaxed text-[#a5a198]">{card.note}</p>
             </div>
 
-            <div class="mt-6 border-t border-white/[0.1] pt-4">
-              <div class="mb-3.5 flex items-center justify-between font-mono text-xs text-[#a8b0be]">
+            <div class="mt-6 border-t border-[#f3f1ec]/10 pt-4">
+              <div class="mb-3.5 flex items-center justify-between font-mono text-xs text-[#9a958c]">
                 <span data-size-for={card.id}>{sizeText}</span>
                 <a
                   href={shaAsset?.url || changelogUrl}
                   data-sha-for={card.id}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                  class="text-[#a5a198] underline decoration-[#f3f1ec]/25 underline-offset-4 transition-colors hover:text-[#f3f1ec]"
                 >
                   {copy.download.shaLabel}
                 </a>
@@ -106,12 +106,8 @@ function formatSize(bytes?: number): string {
                 data-download-target={card.id}
                 data-download-source="card"
                 data-asset-name={asset?.name || ''}
-                class="andrew-btn andrew-btn--white min-h-[42px] w-full text-sm"
+                class="ed-btn ed-btn--light min-h-[40px] w-full text-sm"
               >
-                <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-                <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-                <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-                <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
                 <span class="btn-roll-mask">
                   <span class="btn-roll-track">
                     <span>{copy.download.downloadBtn}</span>
@@ -125,10 +121,10 @@ function formatSize(bytes?: number): string {
       })}
     </div>
 
-    <div class="mt-9 flex flex-wrap items-center justify-center gap-4 text-sm text-[#a8b0be]">
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm text-[#9a958c]">
       <span class="flex items-center gap-2">
         <span>{copy.download.versionLabel}</span>
-        <strong class="font-mono text-[#f8f3ef]" data-release-tag>{releaseTag}</strong>
+        <strong class="font-mono text-[#f3f1ec]" data-release-tag>{releaseTag}</strong>
       </span>
       <span aria-hidden="true">·</span>
       <a
@@ -136,7 +132,7 @@ function formatSize(bytes?: number): string {
         data-changelog-link
         target="_blank"
         rel="noopener noreferrer"
-        class="font-medium text-[#f8f3ef] underline decoration-[#c9c3b7]/45 underline-offset-4 transition-colors hover:decoration-white"
+        class="font-medium text-[#c2a278] underline decoration-[#c2a278]/40 underline-offset-4 transition-colors hover:text-[#f3f1ec]"
       >
         {copy.download.changelogLabel} →
       </a>
@@ -145,13 +141,12 @@ function formatSize(bytes?: number): string {
 </section>
 
 <style>
-  .download-finale {
-    background: linear-gradient(180deg, #162119 0%, #09131c 46%, #020812 100%);
+  .download-glow {
+    background: radial-gradient(64% 46% at 50% 0%, rgba(194, 162, 120, 0.14), transparent 66%);
   }
 
-  .download-horizon {
-    background:
-      radial-gradient(74% 52% at 50% -4%, rgba(145, 147, 117, 0.36), rgba(118, 132, 92, 0.14) 44%, transparent 72%),
-      radial-gradient(50% 42% at 84% 85%, rgba(91, 143, 191, 0.18), transparent 68%);
+  .dl-card.is-recommended {
+    border-color: rgba(194, 162, 120, 0.55);
+    background: #16171b;
   }
 </style>

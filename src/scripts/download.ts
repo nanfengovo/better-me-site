@@ -230,8 +230,7 @@ export function initDownloadExperience() {
     if (!detected.isMobile) {
       document.querySelectorAll<HTMLElement>('[data-download-card]').forEach((card) => {
         const isMatch = card.dataset.downloadCard === detected.target;
-        card.classList.toggle('ring-2', isMatch);
-        card.classList.toggle('ring-action', isMatch);
+        card.classList.toggle('is-recommended', isMatch);
         const badge = card.querySelector<HTMLElement>('[data-recommended-badge]');
         if (badge) badge.hidden = !isMatch;
       });

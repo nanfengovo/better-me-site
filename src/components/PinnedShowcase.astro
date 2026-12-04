@@ -1,0 +1,329 @@
+---
+import { Picture } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import GroundingDemo from './GroundingDemo.astro';
+import AtsCompare from './AtsCompare.astro';
+import CommuteDial from './CommuteDial.astro';
+import Keycaps from './Keycaps.astro';
+import atlasPanoramaImg from '../assets/media/05-atlas-panorama.png';
+import mockInterviewImg from '../assets/media/mock-interview.png';
+import shortcutsImg from '../assets/media/03-shortcuts-settings-hd.png';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const items = copy.showcase.items;
+---
+
+<!-- Pinned 01-05 Vertical Scroll-Scrubbing Stage on Warm Alabaster Paper (#F3F1EC, replaces 3D Carousel & Hidden Modal) -->
+<section
+  id="journey"
+  aria-label={copy.showcase.sectionTitle}
+  data-pinned-showcase
+  data-active-step="0"
+  class="sheet-cover band-paper relative z-10 shadow-[0_-24px_60px_rgba(0,0,0,0.35)]"
+>
+  <!-- Preserved deep-link anchors -->
+  <span id="guard" class="sr-only" aria-hidden="true"></span>
+  <span id="step-1" class="sr-only" aria-hidden="true"></span>
+  <span id="step-2" class="sr-only" aria-hidden="true"></span>
+  <span id="step-3" class="sr-only" aria-hidden="true"></span>
+  <span id="step-4" class="sr-only" aria-hidden="true"></span>
+  <span id="step-5" class="sr-only" aria-hidden="true"></span>
+  <span id="desktop" class="sr-only" aria-hidden="true"></span>
+
+  <!-- Desktop GSAP Pinned Stage (>= lg) -->
+  <div id="pinnedFeatures" data-pinned-desktop class="hidden lg:block">
+    <div class="pinned-inner mx-auto grid h-[100svh] max-w-[1320px] grid-cols-12 items-center gap-12 px-8 pt-10">
+      <!-- Left 5 cols: Tabular Step Progress + Masked Sliding Editorial Copy -->
+      <div class="col-span-5 flex flex-col justify-center">
+        <div class="mb-9 flex items-center gap-5 font-mono text-xs" role="tablist" aria-label={copy.showcase.sectionTitle}>
+          {items.map((item, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-label={`${item.num} ${item.shortLabel}`}
+              data-step-btn={i}
+              data-step-id={item.id}
+              class:list={[
+                'step-dot relative cursor-pointer pb-2 text-left transition-opacity duration-300',
+                i === 0 ? 'is-active' : '',
+              ]}
+            >
+              <span class="block text-sm font-medium">{item.num}</span>
+              <span class="step-underline absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#8c6a43]"></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="copy-stack relative min-h-[270px]">
+          {items.map((item, i) => (
+            <div
+              data-copy-step={i}
+              class:list={['copy-item', i === 0 ? 'is-active' : '']}
+            >
+              <p class="text-xs font-medium tracking-[0.06em] text-[#755632]">
+                {item.shortLabel}
+              </p>
+              <h2 class="showcase-h2 font-editorial mt-3 text-[#141413]">
+                {item.title}
+              </h2>
+              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.72] text-[#57544d] xl:text-base">
+                {item.desc}
+              </p>
+              {item.footnote && (
+                <p class="mt-4 text-xs text-[#6b675f]">
+                  {item.footnote}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <p data-scroll-cue class="mt-8 flex items-center gap-2 text-xs text-[#6b675f] transition-opacity duration-300">
+          <span class="inline-block h-px w-6 bg-[#141413]/25" aria-hidden="true"></span>
+          <span>{copy.lang === 'zh' ? '继续向下滚动，逐屏展开实机体验' : 'Scroll down to move through each live view'}</span>
+        </p>
+      </div>
+
+      <!-- Right 7 cols: Curtain-Wipe Live Interactive Main Canvas -->
+      <div class="col-span-7">
+        <div class="visual-stack dark-island relative h-[min(600px,74svh)] w-full overflow-hidden rounded-[22px] bg-[#121316] shadow-[0_36px_96px_-30px_rgba(20,20,19,0.28)]">
+          <!-- 01: Live Grounding Guard Demo right on main canvas -->
+          <div
+            data-visual-step="0"
+            class="visual-card is-active absolute inset-0 flex items-center justify-center bg-[#121316] p-6 xl:p-8"
+            style="z-index: 1;"
+          >
+            <div data-visual-media class="w-full">
+              <GroundingDemo copy={copy} />
+            </div>
+          </div>
+
+          <!-- 02: Live Draggable Visual vs ATS Parser Split Slider -->
+          <div
+            data-visual-step="1"
+            class="visual-card absolute inset-0 flex items-center justify-center bg-[#17181b] p-5 xl:p-7"
+            style="z-index: 2; clip-path: inset(100% 0% 0% 0%);"
+          >
+            <div data-visual-media class="w-full">
+              <AtsCompare copy={copy} />
+            </div>
+          </div>
+
+          <!-- 03: 3D Job Atlas Panorama + Live Effective Hourly Wage Dial -->
+          <div
+            data-visual-step="2"
+            class="visual-card absolute inset-0 flex flex-col justify-between gap-4 bg-[#121316] p-5 xl:p-6"
+            style="z-index: 3; clip-path: inset(100% 0% 0% 0%);"
+          >
+            <div data-visual-media class="flex h-full flex-col justify-between gap-4">
+              <div class="relative flex-1 overflow-hidden rounded-2xl border border-[#f3f1ec]/12 bg-[#0b0c0e]">
+                <Picture
+                  src={atlasPanoramaImg}
+                  formats={['avif', 'webp']}
+                  widths={[640, 1024]}
+                  sizes="58vw"
+                  alt={items[2].title}
+                  loading="eager"
+                  class="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div class="shrink-0">
+                <CommuteDial copy={copy} />
+              </div>
+            </div>
+          </div>
+
+          <!-- 04: Real Bilingual Mock Interview & Today Hub -->
+          <div
+            data-visual-step="3"
+            class="visual-card absolute inset-0 flex items-center justify-center bg-[#151619] p-6 xl:p-8"
+            style="z-index: 4; clip-path: inset(100% 0% 0% 0%);"
+          >
+            <div data-visual-media class="w-full overflow-hidden rounded-2xl border border-[#f3f1ec]/14 shadow-2xl">
+              <Picture
+                src={mockInterviewImg}
+                formats={['avif', 'webp']}
+                widths={[640, 1024]}
+                sizes="58vw"
+                alt={items[3].title}
+                loading="eager"
+                class="block h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- 05: Native Desktop Shell + Live Interactive 3D Keycaps -->
+          <div
+            data-visual-step="4"
+            class="visual-card absolute inset-0 flex flex-col justify-between gap-4 bg-[#121316] p-5 xl:p-6"
+            style="z-index: 5; clip-path: inset(100% 0% 0% 0%);"
+          >
+            <div data-visual-media class="flex h-full flex-col justify-between gap-4">
+              <div class="relative flex-1 overflow-hidden rounded-2xl border border-[#f3f1ec]/12 bg-[#0b0c0e]">
+                <Picture
+                  src={shortcutsImg}
+                  formats={['avif', 'webp']}
+                  widths={[640, 1024]}
+                  sizes="58vw"
+                  alt={items[4].title}
+                  loading="eager"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div class="shrink-0">
+                <Keycaps copy={copy} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Serene Stacked Editorial Showcase (< lg) -->
+  <div class="mx-auto max-w-[820px] px-5 py-16 sm:px-8 lg:hidden">
+    <div class="divide-y divide-[#141413]/12">
+      {items.map((item, idx) => (
+        <article class="py-12 first:pt-2 last:pb-2">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-xs font-medium text-[#755632]">{item.num}</span>
+            <span class="text-xs font-medium text-[#57544d]">{item.shortLabel}</span>
+          </div>
+          <h2 class="section-h2 font-editorial mt-2.5 text-[#141413]">{item.title}</h2>
+          <p class="mt-3.5 text-sm leading-relaxed text-[#57544d] sm:text-base">{item.desc}</p>
+
+          <div class="dark-island mt-6">
+            {idx === 0 && <GroundingDemo copy={copy} />}
+            {idx === 1 && <AtsCompare copy={copy} />}
+            {idx === 2 && (
+              <div class="space-y-4">
+                <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
+                  <Picture
+                    src={atlasPanoramaImg}
+                    formats={['avif', 'webp']}
+                    widths={[480, 760]}
+                    sizes="100vw"
+                    alt={item.title}
+                    loading="lazy"
+                    class="block h-auto w-full"
+                  />
+                </div>
+                <CommuteDial copy={copy} />
+              </div>
+            )}
+            {idx === 3 && (
+              <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
+                <Picture
+                  src={mockInterviewImg}
+                  formats={['avif', 'webp']}
+                  widths={[480, 760]}
+                  sizes="100vw"
+                  alt={item.title}
+                  loading="lazy"
+                  class="block h-auto w-full"
+                />
+              </div>
+            )}
+            {idx === 4 && (
+              <div class="space-y-4">
+                <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
+                  <Picture
+                    src={shortcutsImg}
+                    formats={['avif', 'webp']}
+                    widths={[480, 760]}
+                    sizes="100vw"
+                    alt={item.title}
+                    loading="lazy"
+                    class="block h-auto w-full"
+                  />
+                </div>
+                <Keycaps copy={copy} />
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .step-dot {
+    color: rgba(20, 20, 19, 0.32);
+  }
+
+  .step-dot:hover {
+    color: rgba(20, 20, 19, 0.72);
+  }
+
+  .step-dot.is-active {
+    color: #141413;
+  }
+
+  .step-underline {
+    transform: scaleX(0);
+    transition: transform 400ms var(--ease-expo);
+  }
+
+  .step-dot.is-active .step-underline {
+    transform: scaleX(1);
+  }
+
+  .showcase-h2 {
+    font-size: clamp(1.75rem, 2.75vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .copy-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition:
+      opacity 480ms var(--ease-expo),
+      transform 520ms var(--ease-expo);
+  }
+
+  .copy-item.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .visual-card {
+    pointer-events: none;
+    will-change: clip-path;
+  }
+
+  .visual-card.is-active {
+    pointer-events: auto;
+  }
+
+  [data-visual-media] {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy-item {
+      transform: none !important;
+      transition: opacity 150ms ease;
+    }
+    .visual-card {
+      clip-path: none !important;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+    .visual-card.is-active {
+      opacity: 1;
+    }
+  }
+</style>

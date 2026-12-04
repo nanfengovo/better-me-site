@@ -8,35 +8,32 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<!-- Warm Bone Editorial Hairline Split FAQ (Andrew.cards #faq craft) -->
-<section id="faq" aria-label={copy.faq.heading} class="border-t border-[#c9c3b7] bg-[#e9e7e4] py-16 text-[#161e2e] sm:py-24">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+<!-- Minimal Borderless Hairline FAQ on Warm Alabaster Paper (#F3F1EC) -->
+<section id="faq" aria-label={copy.faq.heading} class="border-t border-[#141413]/10 py-18 text-[#141413] sm:py-24">
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
     <div class="grid items-start gap-10 lg:grid-cols-12">
       <div class="lg:sticky lg:top-24 lg:col-span-4">
-        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
+        <p class="text-xs font-medium tracking-[0.06em] text-[#755632]">
           {copy.faq.eyebrow}
         </p>
-        <h2 data-word-blur class="section-h2 font-editorial mt-3 text-[#161e2e]">
+        <h2 class="section-h2 font-editorial mt-3 text-[#141413]">
           {copy.faq.heading}
         </h2>
       </div>
 
-      <div class="border-t border-[#c9c3b7] lg:col-span-8">
-        {copy.faq.items.map((item, idx) => (
-          <details class="faq-item group border-b border-[#c9c3b7]">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-[#161e2e] select-none transition-colors hover:text-[#0b101b] sm:py-6 sm:text-[17px]">
-              <span class="flex items-baseline gap-3.5">
-                <span class="font-mono text-[11px] font-semibold text-[#525866]">0{idx + 1}</span>
-                <span>{item.q}</span>
-              </span>
+      <div class="border-t border-[#141413]/12 lg:col-span-8">
+        {copy.faq.items.map((item) => (
+          <details class="faq-item group border-b border-[#141413]/12">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-medium text-[#141413] select-none transition-colors hover:text-[#755632] sm:py-6 sm:text-[17px]">
+              <span>{item.q}</span>
               <span
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#161e2e]/20 text-[#161e2e] transition-transform duration-300 group-open:rotate-45"
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#141413]/18 text-sm text-[#57544d] transition-transform duration-300 group-open:rotate-45 group-open:text-[#141413]"
                 aria-hidden="true"
               >
                 +
               </span>
             </summary>
-            <div class="faq-body pb-6 pl-7 text-sm leading-relaxed text-[#464e61] sm:text-[15px]">
+            <div class="faq-body pb-6 pr-8 text-sm leading-[1.78] text-[#57544d] sm:text-[15px]">
               {item.a}
             </div>
           </details>
@@ -52,7 +49,7 @@ const { copy } = Astro.props;
   }
 
   .faq-item[open] .faq-body {
-    animation: faq-fade 240ms var(--ease-apple-expo);
+    animation: faq-fade 240ms var(--ease-expo);
   }
 
   @keyframes faq-fade {

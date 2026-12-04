@@ -1,6 +1,11 @@
 export function initGroundingDemo() {
-  const root = document.querySelector<HTMLElement>('[data-grounding-demo]');
-  if (!root) return;
+  const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-grounding-demo]'));
+  if (roots.length === 0) return;
+
+  roots.forEach((root) => mountSingleGroundingDemo(root));
+}
+
+function mountSingleGroundingDemo(root: HTMLElement) {
 
   const grid = root.querySelector<HTMLElement>('[data-gd-grid]');
   const svg = root.querySelector<SVGSVGElement>('[data-gd-svg]');

@@ -13,6 +13,7 @@ export interface SiteCopy {
     compare: string;
     trust: string;
     journey: string;
+    developers: string;
     author: string;
     faq: string;
     download: string;
@@ -23,6 +24,21 @@ export interface SiteCopy {
     menuOpen: string;
     menuClose: string;
     drawerCaption: string;
+  };
+  manifesto: {
+    clauses: string[];
+    stats: { value: string; label: string }[];
+  };
+  showcase: {
+    sectionTitle: string;
+    items: {
+      id: 'guard' | 'write' | 'atlas' | 'interview' | 'desktop';
+      num: string;
+      shortLabel: string;
+      title: string;
+      desc: string;
+      footnote?: string;
+    }[];
   };
   hero: {
     eyebrow: string;

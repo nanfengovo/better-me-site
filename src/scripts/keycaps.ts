@@ -2,9 +2,7 @@ export function initKeycaps() {
   const caps = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-keycap]'));
   if (caps.length === 0) return;
 
-  const section = document.getElementById('desktop');
-  const featureModal = document.getElementById('feature-detail-dialog') as HTMLDialogElement | null;
-  const desktopPanel = document.querySelector<HTMLElement>('[data-feature-panel="desktop"]');
+  const showcase = document.querySelector<HTMLElement>('[data-pinned-showcase]');
   const hud = document.querySelector<HTMLElement>('[data-key-hud]');
   const hudCombo = document.querySelector<HTMLElement>('[data-key-hud-combo]');
   const hudLabel = document.querySelector<HTMLElement>('[data-key-hud-label]');
@@ -14,14 +12,14 @@ export function initKeycaps() {
   let hudTimer: number | undefined;
   let hideTimer: number | undefined;
 
-  if (section && 'IntersectionObserver' in window) {
+  if (showcase && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
       (entries) => {
         inView = entries.some((e) => e.isIntersecting);
       },
       { threshold: 0.1 }
     );
-    obs.observe(section);
+    obs.observe(showcase);
   } else {
     inView = true;
   }
@@ -63,14 +61,13 @@ export function initKeycaps() {
   });
 
   document.addEventListener('keydown', (e) => {
-    const desktopModalOpen = Boolean(featureModal?.open && desktopPanel && !desktopPanel.hidden);
-    if (!inView && !desktopModalOpen) return;
+    if (!inView) return;
     const active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || (active as HTMLElement).isContentEditable)) {
       return;
     }
     const openDialog = document.querySelector('dialog[open]');
-    if (openDialog && openDialog !== featureModal) return;
+    if (openDialog) return;
 
     const mod = e.metaKey || e.ctrlKey;
     const key = e.key.toLowerCase();

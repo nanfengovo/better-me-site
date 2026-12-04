@@ -1,0 +1,76 @@
+---
+import type { SiteCopy } from '../i18n/types';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const m = copy.manifesto;
+---
+
+<!-- Dual-Layer Scroll-Lit Editorial Manifesto (replaces redundant comparison tables & repeated trust grids) -->
+<section
+  id="compare"
+  aria-label={copy.nav.compare}
+  data-manifesto
+  class="relative bg-[#0b0c0e] pt-16 pb-28 text-[#f3f1ec] sm:pt-24 sm:pb-40"
+>
+  <!-- Preserved deep-link anchor for #trust -->
+  <span id="trust" class="sr-only" aria-hidden="true"></span>
+
+  <div class="mx-auto max-w-[1040px] px-5 sm:px-8">
+    <div class="border-t border-[#f3f1ec]/10 pt-16 sm:pt-24">
+      <div class="manifesto-prose font-editorial space-y-2 text-[clamp(1.5rem,3.3vw,2.65rem)] leading-[1.46] font-normal tracking-[-0.02em]">
+        {m.clauses.map((clause, idx) => {
+          const isAccent = idx >= 3;
+          return (
+            <p class="manifesto-line relative">
+              <!-- Dimmed base layer (aria-hidden so screen readers & contrast audits see semantic full-contrast layer) -->
+              <span class="block text-[#f3f1ec]/[0.18]" aria-hidden="true">
+                {clause}
+              </span>
+              <!-- Illuminated top layer scrubbed cleanly left-to-right by GSAP ScrollTrigger -->
+              <span
+                data-manifesto-lit
+                class:list={[
+                  'manifesto-lit absolute inset-0 block',
+                  isAccent ? 'text-[#e7d6be]' : 'text-[#f3f1ec]',
+                ]}
+              >
+                {clause}
+              </span>
+            </p>
+          );
+        })}
+      </div>
+
+      <!-- Quiet 3-Column Architectural Fact Strip (zero boxes, zero 01 · badges) -->
+      <dl class="mt-16 grid gap-8 border-t border-[#f3f1ec]/10 pt-10 sm:mt-20 sm:grid-cols-3 sm:gap-10">
+        {m.stats.map((stat) => (
+          <div>
+            <dt class="font-editorial text-4xl font-normal tracking-tight text-[#c2a278] sm:text-5xl">
+              {stat.value}
+            </dt>
+            <dd class="mt-2.5 text-sm text-[#a5a198]">
+              {stat.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto-lit {
+    clip-path: inset(0 100% 0 0);
+    will-change: clip-path;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manifesto-lit {
+      clip-path: inset(0 0% 0 0) !important;
+    }
+  }
+</style>

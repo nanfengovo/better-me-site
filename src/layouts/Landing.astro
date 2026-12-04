@@ -5,10 +5,8 @@ import type { SiteCopy } from '../i18n/types';
 import { getBuildTimeRelease } from '../lib/release';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Trust from '../components/Trust.astro';
-import Compare from '../components/Compare.astro';
-import OrbitalShowcase from '../components/OrbitalShowcase.astro';
-import FeatureDetailModal from '../components/FeatureDetailModal.astro';
+import Manifesto from '../components/Manifesto.astro';
+import PinnedShowcase from '../components/PinnedShowcase.astro';
 import DevelopersCorner from '../components/DevelopersCorner.astro';
 import AuthorNote from '../components/AuthorNote.astro';
 import FAQ from '../components/FAQ.astro';
@@ -35,7 +33,6 @@ const enUrl = `${siteOrigin}${base}en/`;
 const canonicalUrl = copy.lang === 'zh' ? zhUrl : enUrl;
 const ogImageUrl = copy.lang === 'zh' ? `${siteOrigin}${base}og.png` : `${siteOrigin}${base}og-en.png`;
 
-// Optional cookie-free analytics (inactive when env vars are unset)
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '';
 const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
@@ -98,37 +95,50 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
   </head>
   <body class="text-text antialiased">
     <Header copy={copy} />
+
     <main>
-      <div data-theme-band="dark">
+      <!-- Chapter 1: Matte Obsidian Charcoal (#0B0C0E) — Hero Wipe + Scroll-Lit Manifesto -->
+      <div data-theme-band="dark" data-sheet-recede class="sheet-recede relative z-0 bg-[#0b0c0e]">
         <Hero copy={copy} releaseTag={release.tag} />
-        <Compare copy={copy} />
+        <Manifesto copy={copy} />
       </div>
 
-      <div data-theme-band="bone" class="theme-light band-bone">
-        <Trust copy={copy} />
-        <OrbitalShowcase copy={copy} />
-      </div>
+      <!-- Chapter 2: Warm Alabaster Paper (#F3F1EC) — Pinned 01-05 Curtain-Wipe Live Showcase -->
+      <PinnedShowcase copy={copy} />
 
-      <div data-theme-band="dark">
-        <DevelopersCorner copy={copy} />
-      </div>
+      <!-- Chapter 3: Matte Charcoal (#111214) — Minimal Borderless Sandbox Architecture Accordion -->
+      <DevelopersCorner copy={copy} />
 
-      <div data-theme-band="bone" class="theme-light band-bone">
+      <!-- Chapter 4: Warm Alabaster Paper (#F3F1EC) — Sincere Maker Note + Hairline FAQ -->
+      <div
+        data-theme-band="paper"
+        class="sheet-cover band-paper relative z-25 shadow-[0_-24px_60px_rgba(0,0,0,0.28)]"
+      >
         <AuthorNote copy={copy} />
         <FAQ copy={copy} />
       </div>
 
-      <div data-theme-band="dark">
-        <DownloadCTA
-          copy={copy}
-          releaseTag={release.tag}
-          changelogUrl={release.htmlUrl}
-          releaseAssets={release.assets}
-        />
-      </div>
+      <!-- Chapter 5: Matte Obsidian Charcoal (#0B0C0E) — Monumental Download Finale -->
+      <DownloadCTA
+        copy={copy}
+        releaseTag={release.tag}
+        changelogUrl={release.htmlUrl}
+        releaseAssets={release.assets}
+      />
     </main>
 
-    <FeatureDetailModal copy={copy} />
+    <!-- Quiet Floating Keycap Feedback HUD -->
+    <div
+      data-key-hud
+      hidden
+      role="status"
+      aria-live="polite"
+      class="key-hud pointer-events-none fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-[#c2a278]/40 bg-[#141518]/94 px-4 py-2 text-xs text-[#f3f1ec] shadow-[0_18px_46px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+    >
+      <span data-key-hud-combo class="font-mono font-semibold text-[#c2a278]"></span>
+      <span data-key-hud-label class="text-[#a5a198]"></span>
+    </div>
+
     <InstallGuide copy={copy} />
     <CommandPalette copy={copy} />
     <LaunchVideoModal copy={copy} />
@@ -137,14 +147,10 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
 
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll';
+      import { initScrollChoreography } from '../scripts/scroll-choreography';
       import { initAnalyticsListeners } from '../scripts/analytics';
       import { initDownloadExperience } from '../scripts/download';
-      import { initHeroUnfold } from '../scripts/hero-unfold';
-      import { initVolumetricRays } from '../scripts/volumetric-rays';
-      import { initCompareStage } from '../scripts/compare-stage';
-      import { initCinemaScroll } from '../scripts/cinema-scroll';
       import { initAppleMotion } from '../scripts/apple-motion';
-      import { initOrbitalShowcase } from '../scripts/orbital-showcase';
       import { initGroundingDemo } from '../scripts/grounding-demo';
       import { initLaunchVideo } from '../scripts/launch-video';
       import { initAtsCompare } from '../scripts/ats-compare';
@@ -153,14 +159,10 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       import { initKeycaps } from '../scripts/keycaps';
 
       initSmoothScroll();
+      initScrollChoreography();
       initAnalyticsListeners();
       initDownloadExperience();
-      initHeroUnfold();
-      initVolumetricRays();
-      initCompareStage();
-      initCinemaScroll();
       initAppleMotion();
-      initOrbitalShowcase();
       initGroundingDemo();
       initLaunchVideo();
 
@@ -195,74 +197,18 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
         );
         revealEls.forEach((el) => revealObserver.observe(el));
       }
-
-      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-video]');
-      if (videos.length > 0 && 'IntersectionObserver' in window) {
-        // Lazy-set poster even under reduced-motion
-        const posterObserver = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const video = entry.target as HTMLVideoElement;
-                if (video.dataset.poster && !video.poster) {
-                  video.poster = video.dataset.poster;
-                }
-                obs.unobserve(video);
-              }
-            });
-          },
-          { rootMargin: '600px 0px', threshold: 0 }
-        );
-        videos.forEach((v) => posterObserver.observe(v));
-
-        if (!prefersReduced) {
-          const videoObserver = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                const video = entry.target as HTMLVideoElement;
-                if (entry.isIntersecting) {
-                  if (video.preload === 'none') video.preload = 'metadata';
-                  if (video.dataset.userPaused !== 'true') {
-                    video.play().catch(() => {});
-                  }
-                } else {
-                  video.pause();
-                }
-              });
-            },
-            { rootMargin: '600px 0px', threshold: 0.2 }
-          );
-          videos.forEach((v) => videoObserver.observe(v));
-        }
-      }
-
-      // Spotlight border effect (single delegated rAF listener)
-      if (!prefersReduced) {
-        let spotRaf = 0;
-        let lastX = 0;
-        let lastY = 0;
-        let lastEl: HTMLElement | null = null;
-        document.addEventListener(
-          'pointermove',
-          (e) => {
-            const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.spotlight');
-            if (!card) return;
-            lastEl = card;
-            lastX = e.clientX;
-            lastY = e.clientY;
-            if (!spotRaf) {
-              spotRaf = requestAnimationFrame(() => {
-                spotRaf = 0;
-                if (!lastEl) return;
-                const rect = lastEl.getBoundingClientRect();
-                lastEl.style.setProperty('--mx', `${lastX - rect.left}px`);
-                lastEl.style.setProperty('--my', `${lastY - rect.top}px`);
-              });
-            }
-          },
-          { passive: true }
-        );
-      }
     </script>
   </body>
 </html>
+
+<style>
+  .key-hud {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 200ms var(--ease-expo), transform 220ms var(--ease-expo);
+  }
+  .key-hud.is-open {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>

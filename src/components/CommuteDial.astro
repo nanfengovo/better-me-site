@@ -13,18 +13,18 @@ const cd = copy.commuteDial;
   data-commute-dial
   data-currency={cd.currency}
   data-hourly-unit={cd.hourlyUnit}
-  class="glass-blur liquid-edge p-6"
+  class="rounded-2xl border border-[#f3f1ec]/12 bg-[#16171a] p-4 text-[#f3f1ec] sm:p-5"
 >
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h3 class="text-base font-semibold text-text">{cd.title}</h3>
-      <span class="mono-chip mt-2">{cd.badge}</span>
+      <h3 class="text-sm font-semibold text-[#f3f1ec] sm:text-base">{cd.title}</h3>
+      <span class="mt-1 inline-block font-mono text-[11px] text-[#a5a198]">{cd.badge}</span>
     </div>
 
     <div
       role="group"
       aria-label={cd.badge}
-      class="relative inline-flex rounded-full border border-white/[0.14] bg-black/30 p-1"
+      class="relative inline-flex rounded-full border border-[#f3f1ec]/14 bg-[#0b0c0e] p-1"
     >
       <span data-cd-indicator class="cd-indicator" aria-hidden="true"></span>
       {cd.tiers.map((tier) => (
@@ -45,51 +45,51 @@ const cd = copy.commuteDial;
     </div>
   </div>
 
-  <div class="mt-6 grid items-center gap-6 sm:grid-cols-[180px_1fr]">
+  <div class="mt-4 grid items-center gap-4 sm:grid-cols-[120px_1fr]">
     <!-- Concentric Isochrone SVG -->
-    <div class="mx-auto flex h-[176px] w-[176px] items-center justify-center">
+    <div class="mx-auto flex h-[116px] w-[116px] items-center justify-center">
       <svg viewBox="0 0 200 200" class="h-full w-full" aria-hidden="true">
         <circle cx="100" cy="100" r="84" data-commute-ring="60" class="cd-ring" />
         <circle cx="100" cy="100" r="64" data-commute-ring="45" class="cd-ring" />
         <circle cx="100" cy="100" r="44" data-commute-ring="30" class="cd-ring is-active is-selected" />
         <circle cx="100" cy="100" r="24" data-commute-ring="15" class="cd-ring is-active" />
-        <circle cx="100" cy="100" r="5" fill="#7dd3fc" />
+        <circle cx="100" cy="100" r="5" fill="#c2a278" />
       </svg>
     </div>
 
     <!-- Readouts -->
-    <div class="grid gap-3 sm:grid-cols-2">
-      <div class="rounded-2xl border border-white/[0.1] bg-black/25 p-4">
-        <div class="text-[11px] text-text-muted">{cd.salaryLabel}</div>
-        <div class="mt-1 font-mono text-lg font-semibold text-text-secondary">
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      <div class="rounded-xl border border-[#f3f1ec]/10 bg-[#0b0c0e]/70 px-3.5 py-2.5">
+        <div class="text-[11px] text-[#9a958c]">{cd.salaryLabel}</div>
+        <div class="mt-0.5 font-mono text-base font-semibold text-[#c5c0b6]">
           {cd.currency}25,000
         </div>
       </div>
 
-      <div class="rounded-2xl border border-white/[0.1] bg-black/25 p-4">
-        <div class="text-[11px] text-text-muted">{cd.rentLabel}</div>
-        <div data-commute-rent class="mt-1 font-mono text-lg font-semibold text-warning">
+      <div class="rounded-xl border border-[#f3f1ec]/10 bg-[#0b0c0e]/70 px-3.5 py-2.5">
+        <div class="text-[11px] text-[#9a958c]">{cd.rentLabel}</div>
+        <div data-commute-rent class="mt-0.5 font-mono text-base font-semibold text-[#d8b580]">
           {cd.currency}4,900
         </div>
       </div>
 
-      <div class="rounded-2xl border border-accent/30 bg-accent-soft p-4">
-        <div class="text-[11px] text-accent">{cd.disposableLabel}</div>
-        <div data-commute-disposable class="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
+      <div class="rounded-xl border border-[#c2a278]/30 bg-[#c2a278]/10 px-3.5 py-2.5">
+        <div class="text-[11px] text-[#c2a278]">{cd.disposableLabel}</div>
+        <div data-commute-disposable class="mt-0.5 font-mono text-xl font-semibold text-[#f3f1ec] tabular-nums">
           {cd.currency}20,100
         </div>
       </div>
 
-      <div class="rounded-2xl border border-success/30 bg-success-soft p-4">
-        <div class="text-[11px] text-success">{cd.hourlyLabel}</div>
-        <div data-commute-hourly class="mt-1 font-mono text-2xl font-bold text-success tabular-nums">
+      <div class="rounded-xl border border-[#86a57c]/32 bg-[#86a57c]/12 px-3.5 py-2.5">
+        <div class="text-[11px] text-[#9ab88f]">{cd.hourlyLabel}</div>
+        <div data-commute-hourly class="mt-0.5 font-mono text-xl font-semibold text-[#9ab88f] tabular-nums">
           {cd.currency}101.5{cd.hourlyUnit}
         </div>
       </div>
     </div>
   </div>
 
-  <p class="mt-4 border-t border-white/[0.08] pt-3 font-mono text-[11px] text-text-muted">
+  <p class="mt-3.5 border-t border-[#f3f1ec]/10 pt-2.5 font-mono text-[10.5px] text-[#9a958c]">
     {cd.footnote}
   </p>
 </div>
@@ -102,42 +102,42 @@ const cd = copy.commuteDial;
     left: 0;
     width: 0;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    transition: transform 450ms var(--ease-spring), width 450ms var(--ease-spring);
+    background: #f3f1ec;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 420ms var(--ease-spring), width 420ms var(--ease-spring);
   }
   .cd-pill {
-    color: var(--text-3);
+    color: #a5a198;
   }
   .cd-pill:hover {
-    color: var(--text);
+    color: #f3f1ec;
   }
   .cd-pill.is-active {
-    color: #05070a;
+    color: #0b0c0e;
   }
   .cd-ring {
     transform-box: fill-box;
     transform-origin: center;
     transform: scale(0.9);
-    opacity: 0.55;
-    fill: rgba(125, 211, 252, 0.02);
-    stroke: rgba(255, 255, 255, 0.14);
+    opacity: 0.5;
+    fill: rgba(194, 162, 120, 0.02);
+    stroke: rgba(243, 241, 236, 0.14);
     stroke-width: 1.2;
     transition:
-      transform 500ms var(--ease-spring),
-      opacity 500ms var(--ease-spring),
-      fill 420ms var(--ease-spring),
-      stroke 420ms var(--ease-spring),
-      stroke-width 420ms var(--ease-spring);
+      transform 460ms var(--ease-spring),
+      opacity 460ms var(--ease-spring),
+      fill 380ms var(--ease-spring),
+      stroke 380ms var(--ease-spring),
+      stroke-width 380ms var(--ease-spring);
   }
   .cd-ring.is-active {
     transform: scale(1);
     opacity: 1;
-    fill: rgba(125, 211, 252, 0.08);
-    stroke: rgba(125, 211, 252, 0.52);
+    fill: rgba(194, 162, 120, 0.09);
+    stroke: rgba(194, 162, 120, 0.55);
   }
   .cd-ring.is-selected {
-    stroke: #7dd3fc;
+    stroke: #c2a278;
     stroke-width: 2;
   }
   @media (prefers-reduced-motion: reduce) {

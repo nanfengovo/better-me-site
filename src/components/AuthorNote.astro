@@ -11,27 +11,24 @@ const { copy } = Astro.props;
 const a = copy.author;
 ---
 
-<!-- Warm Bone Editorial Author Promise + Deep Midnight 4-Dot Anchor Card (Andrew.cards #faq card craft) -->
-<section id="author" aria-label={a.heading} class="bg-[#e9e7e4] pt-20 pb-12 text-[#161e2e] sm:pt-28 sm:pb-16">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+<!-- Sincere Indie Maker Note on Warm Alabaster Paper (#F3F1EC) -->
+<section id="author" aria-label={a.heading} class="pt-20 pb-14 text-[#141413] sm:pt-28 sm:pb-18">
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
     <div class="grid items-start gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#525866]">
+        <p class="text-xs font-medium tracking-[0.06em] text-[#755632]">
           {a.eyebrow}
         </p>
-        <h2 data-word-blur class="section-h2 font-editorial mt-3 text-[#161e2e]">
+        <h2 class="section-h2 font-editorial mt-3 text-[#141413]">
           {a.heading}
         </h2>
-        <p class="mt-4 max-w-[400px] text-sm leading-relaxed text-[#464e61]">
+        <p class="mt-4 max-w-[400px] text-sm leading-relaxed text-[#57544d]">
           {a.note}
         </p>
       </div>
 
       <div class="lg:col-span-7">
-        <div
-          data-tilt-card
-          class="card-4dot card-4dot--solid tilt-card relative overflow-hidden rounded-[10px] bg-[#161e2e] p-7 text-[#f8f3ef] shadow-[0_28px_72px_-24px_rgba(22,30,46,0.45)] sm:p-9"
-        >
+        <div class="rounded-[20px] bg-[#141413] p-7 text-[#f3f1ec] shadow-[0_28px_68px_-28px_rgba(20,20,19,0.42)] sm:p-9">
           <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
             <Image
               src={avatarImg}
@@ -39,32 +36,28 @@ const a = copy.author;
               width={128}
               height={128}
               loading="lazy"
-              class="h-16 w-16 shrink-0 rounded-xl border border-white/20 object-cover sm:h-18 sm:w-18"
+              class="h-15 w-15 shrink-0 rounded-xl border border-[#f3f1ec]/15 object-cover"
             />
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="font-editorial text-xl font-semibold text-[#f8f3ef]">{a.name}</h3>
-                <span class="font-mono text-xs text-[#c9c3b7]">{a.handle}</span>
+                <h3 class="font-editorial text-xl font-medium text-[#f3f1ec]">{a.name}</h3>
+                <span class="font-mono text-xs text-[#c2a278]">{a.handle}</span>
               </div>
-              <p class="mt-1 text-xs font-medium text-[#a8b0be]">{a.role}</p>
+              <p class="mt-1 text-xs text-[#a5a198]">{a.role}</p>
             </div>
           </div>
 
-          <p class="mt-6 text-sm leading-relaxed text-[#f8f3ef]/90 sm:text-base">
+          <p class="mt-6 text-sm leading-[1.78] text-[#f3f1ec]/88 sm:text-[15.5px]">
             {a.bio}
           </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.12] pt-6">
+          <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-[#f3f1ec]/10 pt-6">
             <a
               href="https://github.com/nanfengovo/better-me-site/issues"
               target="_blank"
               rel="noopener noreferrer"
-              class="andrew-btn andrew-btn--white min-h-[40px] px-5 text-xs sm:text-sm"
+              class="ed-btn ed-btn--light min-h-[40px] px-5 text-xs sm:text-sm"
             >
-              <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
               <span class="btn-roll-mask">
                 <span class="btn-roll-track">
                   <span>{a.issuesLabel}</span>
@@ -76,19 +69,15 @@ const a = copy.author;
               href="https://github.com/nanfengovo"
               target="_blank"
               rel="noopener noreferrer"
-              class="andrew-btn andrew-btn--outline-light min-h-[40px] px-4 text-xs sm:text-sm"
+              class="ed-btn ed-btn--ghost-light min-h-[40px] px-4 text-xs sm:text-sm"
             >
-              <span class="btn-dot btn-dot-tl" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-tr" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-bl" aria-hidden="true"></span>
-              <span class="btn-dot btn-dot-br" aria-hidden="true"></span>
-              <span>{a.githubLabel}</span>
+              {a.githubLabel}
             </a>
             <a
               href="https://github.com/nanfengovo/better-me-site/releases"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-2 py-1 text-xs font-medium text-[#c9c3b7] underline decoration-[#c9c3b7]/40 underline-offset-4 transition-colors hover:text-white"
+              class="px-2 py-1 text-xs font-medium text-[#c2a278] underline decoration-[#c2a278]/40 underline-offset-4 transition-colors hover:text-[#f3f1ec]"
             >
               {a.releasesLabel} ↗
             </a>
