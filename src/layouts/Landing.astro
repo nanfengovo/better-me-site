@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
 import PinnedShowcase from '../components/PinnedShowcase.astro';
+import OrbitalPanorama from '../components/OrbitalPanorama.astro';
 import DevelopersCorner from '../components/DevelopersCorner.astro';
 import AuthorNote from '../components/AuthorNote.astro';
 import FAQ from '../components/FAQ.astro';
@@ -99,14 +100,15 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
     <main>
       <!-- Chapter 1: Matte Obsidian Charcoal (#0B0C0E) — Hero Wipe + Scroll-Lit Manifesto -->
       <div data-theme-band="dark" data-sheet-recede class="sheet-recede relative z-0 bg-[#0b0c0e]">
-        <Hero copy={copy} releaseTag={release.tag} />
+        <Hero copy={copy} />
         <Manifesto copy={copy} />
       </div>
 
-      <!-- Chapter 2: Warm Alabaster Paper (#F3F1EC) — Pinned 01-05 Curtain-Wipe Live Showcase -->
+      <!-- Chapter 2: Warm Alabaster Paper (#F3F1EC) — Single-DOM 01-05 Pinned Showcase + 3D Orbital Depth-Fog Ring -->
       <PinnedShowcase copy={copy} />
+      <OrbitalPanorama copy={copy} />
 
-      <!-- Chapter 3: Matte Charcoal (#111214) — Minimal Borderless Sandbox Architecture Accordion -->
+      <!-- Chapter 3: Matte Charcoal (#111214) — 3-Tab Architecture Spec Board + Sandbox Parallax Clip Reveal -->
       <DevelopersCorner copy={copy} />
 
       <!-- Chapter 4: Warm Alabaster Paper (#F3F1EC) — Sincere Maker Note + Hairline FAQ -->
@@ -148,6 +150,8 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll';
       import { initScrollChoreography } from '../scripts/scroll-choreography';
+      import { initOrbitalPanorama } from '../scripts/orbital-panorama';
+      import { initOpticalTilt } from '../scripts/optical-tilt';
       import { initAnalyticsListeners } from '../scripts/analytics';
       import { initDownloadExperience } from '../scripts/download';
       import { initAppleMotion } from '../scripts/apple-motion';
@@ -167,6 +171,8 @@ const plausibleScriptUrl = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https
       initLaunchVideo();
 
       const deferInit = () => {
+        initOrbitalPanorama();
+        initOpticalTilt();
         initAtsCompare();
         initCommuteDial();
         initCommandPalette();

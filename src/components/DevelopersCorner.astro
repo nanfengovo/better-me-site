@@ -7,19 +7,64 @@ interface Props {
 
 const { copy } = Astro.props;
 const dev = copy.developers;
+const isZh = copy.lang === 'zh';
+
+const archTabs = [
+  {
+    id: 'sandbox',
+    code: '01',
+    title: isZh ? '运行时沙箱' : 'Runtime Sandbox',
+    subtitle: isZh ? 'QuickJS WASM · 断网 iframe 微应用' : 'QuickJS WASM · Airgapped Micro-Apps',
+    statusTag: isZh ? 'ISOLATION · 逐次销毁' : 'ISOLATION · EPHEMERAL',
+    metrics: [
+      { value: '16 MB', label: isZh ? '单次堆内存上限' : 'Per-call heap cap' },
+      { value: '2s / 4s', label: isZh ? 'CPU / 墙钟硬中断' : 'CPU / wall hard limit' },
+      { value: '0', label: isZh ? '文件与网络桥接' : 'FS & net bridges' },
+    ],
+    specs: [dev.items[0], dev.items[1]],
+  },
+  {
+    id: 'sovereignty',
+    code: '02',
+    title: isZh ? '本地数据主权' : 'Local Data Sovereignty',
+    subtitle: isZh ? 'SQLite 隔离 · 标准格式 · OS 沙箱' : 'SQLite · Open Formats · OS Sandbox',
+    statusTag: isZh ? 'STORAGE · 100% 本机' : 'STORAGE · ON-DEVICE',
+    metrics: [
+      { value: '100%', label: isZh ? '本地 SQLite 隔离' : 'Local SQLite isolation' },
+      { value: '6', label: isZh ? '开放标准导出格式' : 'Open export formats' },
+      { value: 'SHA256', label: isZh ? '全平台可核验发布' : 'Verifiable builds' },
+    ],
+    specs: [dev.items[3], dev.items[5]],
+  },
+  {
+    id: 'mcp',
+    code: '03',
+    title: isZh ? 'MCP 与实测基准' : 'MCP & Benchmarks',
+    subtitle: isZh ? '本地 stdio 协议 · 6.72× 冷启动 · Docker' : 'Local stdio MCP · 6.72× p50 · Docker',
+    statusTag: isZh ? 'TELEMETRY · 实测数据' : 'TELEMETRY · MEASURED',
+    metrics: [
+      { value: '6.72×', label: isZh ? '桌面冷启动 p50 提速' : 'Cold-start p50 speedup' },
+      { value: '-56.4%', label: isZh ? 'Web 首屏急切加载' : 'Initial eager web load' },
+      { value: '~708ms', label: isZh ? '本地 Vision OCR / 屏' : 'Local Vision OCR' },
+    ],
+    specs: [dev.items[2], dev.items[4]],
+  },
+];
 ---
 
-<!-- Minimal Borderless Hairline Architecture Accordion on Matte Charcoal Obsidian (#111214) -->
+<!-- 3-Tab Architecture Spec Board + Sandbox Parallax Clip-Path Reveal on Matte Charcoal (#111214) -->
 <section
   id="developers"
   aria-label={dev.summary}
   data-theme-band="dark"
   data-sheet-recede
-  class="sheet-cover sheet-recede relative z-20 bg-[#111214] py-20 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.28)] sm:py-28"
+  data-arch-root
+  class="sheet-cover sheet-recede relative z-20 bg-[#111214] py-24 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.28)] sm:py-32"
 >
-  <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
-    <div class="grid items-start gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
+  <div class="mx-auto max-w-[1220px] px-5 sm:px-8">
+    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left 5 Cols: Editorial Header + 3 Crisp Architectural Pillar Tabs -->
+      <div class="lg:col-span-5">
         <p class="text-xs font-medium tracking-[0.06em] text-[#c2a278]">
           {dev.eyebrow}
         </p>
@@ -27,65 +72,170 @@ const dev = copy.developers;
           {dev.summary}
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-[#a5a198]">
-          {dev.summaryHint}
+          {isZh
+            ? '面向开发者与安全审计者：按架构层切换核查隔离边界、协议授权与实测基准。'
+            : 'For engineers & security reviewers: switch layers to inspect sandbox limits, protocols, and measured telemetry.'}
         </p>
-      </div>
 
-      <div class="border-t border-[#f3f1ec]/12 lg:col-span-8">
-        {dev.items.map((item) => (
-          <details data-developers-details class="dev-row group border-b border-[#f3f1ec]/12">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left select-none transition-colors hover:text-white sm:py-6">
+        <div
+          role="tablist"
+          aria-label={dev.summary}
+          aria-orientation="vertical"
+          class="mt-8 space-y-2.5 border-t border-[#f3f1ec]/10 pt-6"
+        >
+          {archTabs.map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`arch-tab-${tab.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`arch-panel-${tab.id}`}
+              data-arch-tab={i}
+              class:list={[
+                'arch-tab group flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border px-4 py-4 text-left transition-all duration-300',
+                i === 0 ? 'is-active' : '',
+              ]}
+            >
               <div class="min-w-0">
-                <span class="block font-mono text-[11px] font-medium text-[#c2a278]">
-                  {item.chip}
-                </span>
-                <span class="mt-1 block text-base font-medium text-[#f3f1ec] sm:text-[17px]">
-                  {item.title}
-                </span>
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-[11px] font-medium text-[#c2a278]">{tab.code}</span>
+                  <span class="text-base font-medium text-[#f3f1ec]">{tab.title}</span>
+                </div>
+                <p class="mt-1 truncate font-mono text-[11px] text-[#9a958c]">
+                  {tab.subtitle}
+                </p>
               </div>
               <span
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#f3f1ec]/16 text-sm text-[#a5a198] transition-transform duration-300 group-open:rotate-45 group-open:text-[#f3f1ec]"
                 aria-hidden="true"
+                class="arch-arrow shrink-0 font-mono text-xs text-[#c2a278] transition-transform duration-300"
               >
-                +
+                →
               </span>
-            </summary>
-            <div class="dev-body pb-6 pr-8 text-sm leading-relaxed text-[#a5a198]">
-              {item.desc}
-            </div>
-          </details>
-        ))}
+            </button>
+          ))}
+        </div>
+      </div>
 
-        <p data-ecosystem-note class="mt-8 text-xs leading-relaxed text-[#9a958c] sm:text-sm">
-          {dev.ecosystemNote}
-        </p>
+      <!-- Right 7 Cols: Dark Monospace Architecture Spec Board with Sandbox Parallax Clip-Path Reveal + Optical Rivets -->
+      <div class="lg:col-span-7">
+        <div
+          data-sandbox-reveal
+          data-optical-tilt="gentle"
+          class="sandbox-board optical-rivets overflow-hidden rounded-[22px] border border-[#f3f1ec]/14 bg-[#0b0c0e] shadow-[0_36px_96px_-28px_rgba(0,0,0,0.78)]"
+        >
+          <div data-sandbox-parallax class="p-6 sm:p-8">
+            {archTabs.map((tab, i) => (
+              <div
+                id={`arch-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`arch-tab-${tab.id}`}
+                data-arch-panel={i}
+                hidden={i !== 0}
+                class="arch-panel"
+              >
+                <!-- Top Monospace Spec Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f3f1ec]/10 pb-4 font-mono text-[11px]">
+                  <span class="inline-flex items-center gap-2 text-[#c2a278]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#86a57c]" aria-hidden="true"></span>
+                    <span>{tab.statusTag}</span>
+                  </span>
+                  <span class="text-[#9a958c]">LAYER {tab.code} / 03</span>
+                </div>
+
+                <!-- 3 High-Contrast Monospace Telemetry Figures -->
+                <dl class="mt-6 grid grid-cols-3 gap-3 border-b border-[#f3f1ec]/10 pb-6 sm:gap-5">
+                  {tab.metrics.map((m) => (
+                    <div class="rounded-xl border border-[#f3f1ec]/10 bg-[#141518] px-3.5 py-3.5 sm:px-4">
+                      <dt class="font-mono text-xl font-semibold tracking-tight text-[#f3f1ec] tabular-nums sm:text-2xl">
+                        {m.value}
+                      </dt>
+                      <dd class="mt-1.5 text-[11px] leading-snug text-[#9a958c]">
+                        {m.label}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <!-- 2 Surgical Technical Spec Entries -->
+                <div class="mt-6 space-y-5">
+                  {tab.specs.map((spec) => (
+                    <div class="rounded-xl border border-[#f3f1ec]/08 bg-[#121316]/80 p-4 sm:p-5">
+                      <div class="font-mono text-[11px] font-medium text-[#c2a278]">
+                        {spec.chip}
+                      </div>
+                      <h3 class="mt-1 text-base font-medium text-[#f3f1ec]">
+                        {spec.title}
+                      </h3>
+                      <p class="mt-2 font-mono text-xs leading-[1.75] text-[#b5b0a6] sm:text-[13px]">
+                        {spec.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <!-- Quiet Ecosystem Boundary Note -->
+            <p data-ecosystem-note class="mt-6 border-t border-[#f3f1ec]/10 pt-5 text-xs leading-relaxed text-[#9a958c]">
+              {dev.ecosystemNote}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .dev-row summary::-webkit-details-marker {
-    display: none;
+  .arch-tab {
+    border-color: rgba(243, 241, 236, 0.08);
+    background: rgba(243, 241, 236, 0.02);
   }
 
-  .dev-row[open] .dev-body {
-    animation: dev-fade 240ms var(--ease-expo);
+  .arch-tab:hover {
+    border-color: rgba(194, 162, 120, 0.34);
+    background: rgba(243, 241, 236, 0.045);
   }
 
-  @keyframes dev-fade {
+  .arch-tab.is-active {
+    border-color: rgba(194, 162, 120, 0.56);
+    background: rgba(194, 162, 120, 0.09);
+  }
+
+  .arch-tab .arch-arrow {
+    opacity: 0.3;
+    transform: translateX(-4px);
+  }
+
+  .arch-tab.is-active .arch-arrow,
+  .arch-tab:hover .arch-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .sandbox-board {
+    will-change: clip-path, transform;
+  }
+
+  .arch-panel:not([hidden]) {
+    animation: spec-curtain 360ms var(--ease-expo);
+  }
+
+  @keyframes spec-curtain {
     from {
       opacity: 0;
-      transform: translateY(-4px);
+      clip-path: inset(12% 0 0 0);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
+      clip-path: inset(0 0 0 0);
       transform: translateY(0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .dev-row[open] .dev-body {
+    .arch-panel:not([hidden]) {
       animation: none;
     }
   }

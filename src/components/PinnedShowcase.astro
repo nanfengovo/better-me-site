@@ -15,9 +15,11 @@ interface Props {
 
 const { copy } = Astro.props;
 const items = copy.showcase.items;
+const isZh = copy.lang === 'zh';
 ---
 
-<!-- Pinned 01-05 Vertical Scroll-Scrubbing Stage on Warm Alabaster Paper (#F3F1EC, replaces 3D Carousel & Hidden Modal) -->
+<!-- Single-DOM 01-05 Pinned Vertical Scroll-Scrubbing Stage on Warm Alabaster Paper (#F3F1EC) -->
+<!-- Zero duplicate mobile markup: lg+ pins via gsap.matchMedia + CSS Grid; <lg flows cleanly vertically -->
 <section
   id="journey"
   aria-label={copy.showcase.sectionTitle}
@@ -34,12 +36,15 @@ const items = copy.showcase.items;
   <span id="step-5" class="sr-only" aria-hidden="true"></span>
   <span id="desktop" class="sr-only" aria-hidden="true"></span>
 
-  <!-- Desktop GSAP Pinned Stage (>= lg) -->
-  <div id="pinnedFeatures" data-pinned-desktop class="hidden lg:block">
-    <div class="pinned-inner mx-auto grid h-[100svh] max-w-[1320px] grid-cols-12 items-center gap-12 px-8 pt-10">
-      <!-- Left 5 cols: Tabular Step Progress + Masked Sliding Editorial Copy -->
-      <div class="col-span-5 flex flex-col justify-center">
-        <div class="mb-9 flex items-center gap-5 font-mono text-xs" role="tablist" aria-label={copy.showcase.sectionTitle}>
+  <div id="pinnedFeatures" data-pinned-desktop>
+    <div class="pinned-inner mx-auto max-w-[1320px] px-5 py-16 sm:px-8 lg:flex lg:h-[100svh] lg:items-center lg:py-0 lg:pt-8">
+      <div class="showcase-grid flex w-full flex-col gap-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-12">
+        <!-- Desktop Step Progress Tabs (col 1..5, row 1) -->
+        <div
+          class="hidden font-mono text-xs lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mb-7 lg:flex lg:items-center lg:gap-5 lg:self-end"
+          role="tablist"
+          aria-label={copy.showcase.sectionTitle}
+        >
           {items.map((item, i) => (
             <button
               type="button"
@@ -54,24 +59,31 @@ const items = copy.showcase.items;
               ]}
             >
               <span class="block text-sm font-medium">{item.num}</span>
-              <span class="step-underline absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#8c6a43]"></span>
+              <span class="step-underline absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#755632]"></span>
             </button>
           ))}
         </div>
 
-        <div class="copy-stack relative min-h-[270px]">
-          {items.map((item, i) => (
+        <!-- Single Semantic Loop for All 5 Steps (lg:contents splits copy to col 1..5 and fixed 16:10 visual to col 6..12) -->
+        {items.map((item, i) => (
+          <article class="showcase-step border-b border-[#141413]/10 pb-12 last:border-b-0 last:pb-0 lg:contents">
             <div
               data-copy-step={i}
-              class:list={['copy-item', i === 0 ? 'is-active' : '']}
+              class:list={[
+                'copy-item lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start',
+                i === 0 ? 'is-active' : '',
+              ]}
             >
-              <p class="text-xs font-medium tracking-[0.06em] text-[#755632]">
-                {item.shortLabel}
-              </p>
+              <div class="flex items-baseline gap-2.5 lg:block">
+                <span class="font-mono text-xs font-medium text-[#755632] lg:hidden">{item.num}</span>
+                <p class="text-xs font-medium tracking-[0.06em] text-[#755632]">
+                  {item.shortLabel}
+                </p>
+              </div>
               <h2 class="showcase-h2 font-editorial mt-3 text-[#141413]">
                 {item.title}
               </h2>
-              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.72] text-[#57544d] xl:text-base">
+              <p class="mt-4 max-w-[440px] text-[15px] leading-[1.72] text-[#57544d] xl:text-base">
                 {item.desc}
               </p>
               {item.footnote && (
@@ -80,181 +92,119 @@ const items = copy.showcase.items;
                 </p>
               )}
             </div>
-          ))}
-        </div>
 
-        <p data-scroll-cue class="mt-8 flex items-center gap-2 text-xs text-[#6b675f] transition-opacity duration-300">
-          <span class="inline-block h-px w-6 bg-[#141413]/25" aria-hidden="true"></span>
-          <span>{copy.lang === 'zh' ? '继续向下滚动，逐屏展开实机体验' : 'Scroll down to move through each live view'}</span>
-        </p>
-      </div>
-
-      <!-- Right 7 cols: Curtain-Wipe Live Interactive Main Canvas -->
-      <div class="col-span-7">
-        <div class="visual-stack dark-island relative h-[min(600px,74svh)] w-full overflow-hidden rounded-[22px] bg-[#121316] shadow-[0_36px_96px_-30px_rgba(20,20,19,0.28)]">
-          <!-- 01: Live Grounding Guard Demo right on main canvas -->
-          <div
-            data-visual-step="0"
-            class="visual-card is-active absolute inset-0 flex items-center justify-center bg-[#121316] p-6 xl:p-8"
-            style="z-index: 1;"
-          >
-            <div data-visual-media class="w-full">
-              <GroundingDemo copy={copy} />
-            </div>
-          </div>
-
-          <!-- 02: Live Draggable Visual vs ATS Parser Split Slider -->
-          <div
-            data-visual-step="1"
-            class="visual-card absolute inset-0 flex items-center justify-center bg-[#17181b] p-5 xl:p-7"
-            style="z-index: 2; clip-path: inset(100% 0% 0% 0%);"
-          >
-            <div data-visual-media class="w-full">
-              <AtsCompare copy={copy} />
-            </div>
-          </div>
-
-          <!-- 03: 3D Job Atlas Panorama + Live Effective Hourly Wage Dial -->
-          <div
-            data-visual-step="2"
-            class="visual-card absolute inset-0 flex flex-col justify-between gap-4 bg-[#121316] p-5 xl:p-6"
-            style="z-index: 3; clip-path: inset(100% 0% 0% 0%);"
-          >
-            <div data-visual-media class="flex h-full flex-col justify-between gap-4">
-              <div class="relative flex-1 overflow-hidden rounded-2xl border border-[#f3f1ec]/12 bg-[#0b0c0e]">
-                <Picture
-                  src={atlasPanoramaImg}
-                  formats={['avif', 'webp']}
-                  widths={[640, 1024]}
-                  sizes="58vw"
-                  alt={items[2].title}
-                  loading="eager"
-                  class="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div class="shrink-0">
-                <CommuteDial copy={copy} />
-              </div>
-            </div>
-          </div>
-
-          <!-- 04: Real Bilingual Mock Interview & Today Hub -->
-          <div
-            data-visual-step="3"
-            class="visual-card absolute inset-0 flex items-center justify-center bg-[#151619] p-6 xl:p-8"
-            style="z-index: 4; clip-path: inset(100% 0% 0% 0%);"
-          >
-            <div data-visual-media class="w-full overflow-hidden rounded-2xl border border-[#f3f1ec]/14 shadow-2xl">
-              <Picture
-                src={mockInterviewImg}
-                formats={['avif', 'webp']}
-                widths={[640, 1024]}
-                sizes="58vw"
-                alt={items[3].title}
-                loading="eager"
-                class="block h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-
-          <!-- 05: Native Desktop Shell + Live Interactive 3D Keycaps -->
-          <div
-            data-visual-step="4"
-            class="visual-card absolute inset-0 flex flex-col justify-between gap-4 bg-[#121316] p-5 xl:p-6"
-            style="z-index: 5; clip-path: inset(100% 0% 0% 0%);"
-          >
-            <div data-visual-media class="flex h-full flex-col justify-between gap-4">
-              <div class="relative flex-1 overflow-hidden rounded-2xl border border-[#f3f1ec]/12 bg-[#0b0c0e]">
-                <Picture
-                  src={shortcutsImg}
-                  formats={['avif', 'webp']}
-                  widths={[640, 1024]}
-                  sizes="58vw"
-                  alt={items[4].title}
-                  loading="eager"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
-              <div class="shrink-0">
-                <Keycaps copy={copy} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile & Tablet Serene Stacked Editorial Showcase (< lg) -->
-  <div class="mx-auto max-w-[820px] px-5 py-16 sm:px-8 lg:hidden">
-    <div class="divide-y divide-[#141413]/12">
-      {items.map((item, idx) => (
-        <article class="py-12 first:pt-2 last:pb-2">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-xs font-medium text-[#755632]">{item.num}</span>
-            <span class="text-xs font-medium text-[#57544d]">{item.shortLabel}</span>
-          </div>
-          <h2 class="section-h2 font-editorial mt-2.5 text-[#141413]">{item.title}</h2>
-          <p class="mt-3.5 text-sm leading-relaxed text-[#57544d] sm:text-base">{item.desc}</p>
-
-          <div class="dark-island mt-6">
-            {idx === 0 && <GroundingDemo copy={copy} />}
-            {idx === 1 && <AtsCompare copy={copy} />}
-            {idx === 2 && (
-              <div class="space-y-4">
-                <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
-                  <Picture
-                    src={atlasPanoramaImg}
-                    formats={['avif', 'webp']}
-                    widths={[480, 760]}
-                    sizes="100vw"
-                    alt={item.title}
-                    loading="lazy"
-                    class="block h-auto w-full"
-                  />
+            <!-- Strictly Unified 16:10 Matte Obsidian Frame across all 5 steps -->
+            <div
+              data-visual-step={i}
+              class:list={[
+                'visual-card dark-island relative mt-6 w-full overflow-hidden rounded-[22px] bg-[#121316] shadow-[0_36px_96px_-30px_rgba(20,20,19,0.28)] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:aspect-[16/10] lg:self-center',
+                i === 0 ? 'is-active' : '',
+              ]}
+              style={`z-index: ${i + 1};`}
+            >
+              {i === 0 && (
+                <div data-visual-media class="flex h-full w-full items-center justify-center bg-[#121316] p-4 sm:p-6 xl:p-7">
+                  <GroundingDemo copy={copy} />
                 </div>
-                <CommuteDial copy={copy} />
-              </div>
-            )}
-            {idx === 3 && (
-              <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
-                <Picture
-                  src={mockInterviewImg}
-                  formats={['avif', 'webp']}
-                  widths={[480, 760]}
-                  sizes="100vw"
-                  alt={item.title}
-                  loading="lazy"
-                  class="block h-auto w-full"
-                />
-              </div>
-            )}
-            {idx === 4 && (
-              <div class="space-y-4">
-                <div class="overflow-hidden rounded-2xl border border-[#141413]/12 bg-[#121316]">
-                  <Picture
-                    src={shortcutsImg}
-                    formats={['avif', 'webp']}
-                    widths={[480, 760]}
-                    sizes="100vw"
-                    alt={item.title}
-                    loading="lazy"
-                    class="block h-auto w-full"
-                  />
+              )}
+
+              {i === 1 && (
+                <div data-visual-media class="aspect-[16/10] h-full w-full bg-[#141518] lg:aspect-auto">
+                  <AtsCompare copy={copy} />
                 </div>
-                <Keycaps copy={copy} />
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
+              )}
+
+              {i === 2 && (
+                <div data-visual-media class="relative flex h-full w-full flex-col bg-[#0b0c0e] sm:block">
+                  <div class="aspect-[16/10] w-full overflow-hidden sm:aspect-auto sm:h-full">
+                    <Picture
+                      src={atlasPanoramaImg}
+                      formats={['avif', 'webp']}
+                      widths={[640, 1024]}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      alt={item.title}
+                      loading="lazy"
+                      class="block h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <div class="p-3 sm:absolute sm:inset-x-3.5 sm:bottom-3.5 sm:z-20 sm:p-0">
+                    <CommuteDial copy={copy} />
+                  </div>
+                </div>
+              )}
+
+              {i === 3 && (
+                <div data-visual-media class="relative flex h-full w-full flex-col bg-[#0b0c0e] sm:block">
+                  <div class="aspect-[16/10] w-full overflow-hidden sm:aspect-auto sm:h-full">
+                    <Picture
+                      src={mockInterviewImg}
+                      formats={['avif', 'webp']}
+                      widths={[640, 1024]}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      alt={item.title}
+                      loading="lazy"
+                      class="block h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <!-- Matching Compact Translucent Verbatim Drill HUD -->
+                  <div class="p-3 sm:absolute sm:inset-x-3.5 sm:bottom-3.5 sm:z-20 sm:p-0">
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#f3f1ec]/16 bg-[#111214]/90 px-4 py-3 text-[#f3f1ec] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.78)] backdrop-blur-xl">
+                      <div class="flex items-center gap-2.5">
+                        <span class="h-2 w-2 shrink-0 rounded-full bg-[#86a57c]" aria-hidden="true"></span>
+                        <span class="font-mono text-xs font-medium text-[#f3f1ec]">
+                          {isZh ? '逐字原答诊断 · 深挖真实凭证 #EV-104' : 'Verbatim critique · Grounded in #EV-104'}
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-3 font-mono text-[11px]">
+                        <span class="text-[#c2a278]">
+                          {isZh ? '中英双语追问' : 'Bilingual follow-up'}
+                        </span>
+                        <span class="rounded-full border border-[#86a57c]/34 bg-[#86a57c]/14 px-2.5 py-0.5 text-[#b4d2aa]">
+                          {isZh ? '支持本地离线' : 'Offline ready'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {i === 4 && (
+                <div data-visual-media class="relative flex h-full w-full flex-col bg-[#0b0c0e] sm:block">
+                  <div class="aspect-[16/10] w-full overflow-hidden sm:aspect-auto sm:h-full">
+                    <Picture
+                      src={shortcutsImg}
+                      formats={['avif', 'webp']}
+                      widths={[640, 1024]}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      alt={item.title}
+                      loading="lazy"
+                      class="block h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div class="p-3 sm:absolute sm:inset-x-3.5 sm:bottom-3.5 sm:z-20 sm:p-0">
+                    <Keycaps copy={copy} />
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+
+        <!-- Shared Machined Optical-Rivet Frame Overlay locking the 16:10 desktop stage -->
+        <div
+          aria-hidden="true"
+          data-stage-chrome
+          class="optical-rivets pointer-events-none hidden rounded-[22px] border border-[#f3f1ec]/15 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:block lg:aspect-[16/10] lg:self-center"
+          style="z-index: 20;"
+        ></div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .step-dot {
-    color: rgba(20, 20, 19, 0.32);
+    color: rgba(20, 20, 19, 0.34);
   }
 
   .step-dot:hover {
@@ -282,37 +232,46 @@ const items = copy.showcase.items;
     text-wrap: balance;
   }
 
-  .copy-item {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: translateY(24px);
-    pointer-events: none;
-    transition:
-      opacity 480ms var(--ease-expo),
-      transform 520ms var(--ease-expo);
+  /* Desktop Pinned Overlay Stacking (lg+ only; mobile remains clean vertical flow) */
+  @media (min-width: 1024px) {
+    .showcase-grid {
+      grid-template-rows: auto minmax(260px, auto);
+    }
+
+    .copy-item {
+      opacity: 0;
+      transform: translateY(22px);
+      pointer-events: none;
+      transition:
+        opacity 460ms var(--ease-expo),
+        transform 500ms var(--ease-expo);
+    }
+
+    .copy-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .visual-card {
+      pointer-events: none;
+      will-change: clip-path;
+    }
+
+    .visual-card:not([data-visual-step="0"]) {
+      clip-path: inset(100% 0% 0% 0%);
+    }
+
+    .visual-card.is-active {
+      pointer-events: auto;
+    }
+
+    [data-visual-media] {
+      will-change: transform;
+    }
   }
 
-  .copy-item.is-active {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .visual-card {
-    pointer-events: none;
-    will-change: clip-path;
-  }
-
-  .visual-card.is-active {
-    pointer-events: auto;
-  }
-
-  [data-visual-media] {
-    will-change: transform;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .copy-item {
       transform: none !important;
       transition: opacity 150ms ease;

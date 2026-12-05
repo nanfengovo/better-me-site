@@ -13,12 +13,14 @@ export function initCommuteDial() {
     const rentEl = root.querySelector<HTMLElement>('[data-commute-rent]');
     const dispEl = root.querySelector<HTMLElement>('[data-commute-disposable]');
     const hourlyEl = root.querySelector<HTMLElement>('[data-commute-hourly]');
-    if (!dispEl || !hourlyEl) return;
+    if (!hourlyEl) return;
 
     let currentRent = 4900;
     let currentDisp = 20100;
     let currentHourly = 101.5;
+    let activeMinutes = 30;
     let activeBtn: HTMLButtonElement | undefined;
+    let manualLock = false;
     let rafId = 0;
 
     const currency = root.dataset.currency || '¥';
@@ -43,11 +45,14 @@ export function initCommuteDial() {
 
     const renderNumbers = (rent: number, disp: number, hourly: number) => {
       if (rentEl) rentEl.textContent = `${currency}${Math.round(rent).toLocaleString('en-US')}`;
-      dispEl.textContent = `${currency}${Math.round(disp).toLocaleString('en-US')}`;
+      if (dispEl) dispEl.textContent = `${currency}${Math.round(disp).toLocaleString('en-US')}`;
       hourlyEl.textContent = `${currency}${hourly.toFixed(1)}${hourlyUnit}`;
     };
 
     const selectTier = (minutes: number, rent: number, roundTripHours: number, instant = false) => {
+      if (minutes === activeMinutes && !instant && activeBtn) return;
+      activeMinutes = minutes;
+
       const nextDisp = SALARY - rent;
       const nextHourly = nextDisp / (22 * (8 + roundTripHours));
 
@@ -81,7 +86,7 @@ export function initCommuteDial() {
       const startDisp = currentDisp;
       const startHourly = currentHourly;
       const startTime = performance.now();
-      const duration = 400;
+      const duration = 380;
 
       const step = (now: number) => {
         const t = Math.min(1, (now - startTime) / duration);
@@ -99,11 +104,36 @@ export function initCommuteDial() {
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
+        manualLock = true;
         const minutes = Number(btn.dataset.commuteTier || 30);
         const rent = Number(btn.dataset.rent || 4900);
         const roundTripHours = Number(btn.dataset.hours || 1);
         selectTier(minutes, rent, roundTripHours, false);
       });
+    });
+
+    // Vertical scroll sub-scrubbing across Step 03 (yields cleanly to manual clicks)
+    window.addEventListener('betterme:commute-scrub', (e) => {
+      if (manualLock) return;
+      const minutes = (e as CustomEvent<{ minutes?: number }>).detail?.minutes;
+      if (typeof minutes !== 'number') return;
+      const btn = buttons.find((b) => Number(b.dataset.commuteTier) === minutes);
+      if (!btn) return;
+      selectTier(
+        minutes,
+        Number(btn.dataset.rent || 4900),
+        Number(btn.dataset.hours || 1),
+        false
+      );
+    });
+
+    window.addEventListener('betterme:step-change', (e) => {
+      const idx = (e as CustomEvent<{ idx?: number }>).detail?.idx;
+      if (idx === 2 && activeBtn) {
+        requestAnimationFrame(() => moveIndicator(activeBtn, true));
+      } else if (idx !== 2) {
+        manualLock = false;
+      }
     });
 
     window.addEventListener(
@@ -113,13 +143,6 @@ export function initCommuteDial() {
       },
       { passive: true }
     );
-
-    window.addEventListener('betterme:feature-open', (e) => {
-      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
-      if (id === 'atlas' && activeBtn) {
-        requestAnimationFrame(() => moveIndicator(activeBtn, true));
-      }
-    });
 
     const def = buttons.find((b) => b.dataset.commuteTier === '30') || buttons[0];
     if (def) {

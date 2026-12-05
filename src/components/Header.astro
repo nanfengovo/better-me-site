@@ -60,8 +60,15 @@ const pillChapters = [
       ))}
     </nav>
 
-    <!-- Right: Language Switch + Understated Download CTA + Mobile Trigger -->
-    <div class="flex items-center gap-3">
+    <!-- Right: Try Online + Language Switch + Understated Download CTA + Mobile Trigger -->
+    <div class="flex items-center gap-4">
+      <a
+        href={appHref}
+        data-try-online-source="header"
+        class="header-link hidden text-xs font-medium tracking-wide no-underline transition-colors duration-200 lg:inline-flex"
+      >
+        {copy.nav.tryOnline}
+      </a>
       <a
         href={switchHref}
         class="header-link hidden text-xs font-medium tracking-wide no-underline transition-colors duration-200 sm:inline-flex"
@@ -122,6 +129,7 @@ const pillChapters = [
 <aside
   id="site-menu-drawer"
   data-menu-drawer
+  data-lenis-prevent
   aria-label="Mobile navigation"
   aria-hidden="true"
   class="site-drawer fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col justify-between bg-[#f3f1ec] px-7 pt-20 pb-8 text-[#141413] shadow-[-20px_0_60px_rgba(0,0,0,0.35)] md:hidden"

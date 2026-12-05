@@ -1,0 +1,143 @@
+---
+import { Picture } from 'astro:assets';
+import type { SiteCopy } from '../i18n/types';
+import studioDarkImg from '../assets/media/02-resume-studio-dark-hd.png';
+import studioLightImg from '../assets/media/01-resume-studio-light-hd.png';
+import copilotImg from '../assets/media/03-writing-copilot.png';
+import designImg from '../assets/media/04-resume-design.png';
+import studioEnImg from '../assets/media/04-resume-studio-en-hd.png';
+import atlasPanoramaImg from '../assets/media/05-atlas-panorama.png';
+import atlasRadarImg from '../assets/media/06-atlas-3d-nearby-radar.png';
+import isochroneImg from '../assets/media/atlas-commute-isochrone.png';
+import inventoryImg from '../assets/media/inventory-factbase.png';
+import interviewImg from '../assets/media/mock-interview.png';
+import todayImg from '../assets/media/today-hub.png';
+import autopilotImg from '../assets/media/10-autopilot-studio.png';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isZh = copy.lang === 'zh';
+
+const ringCards = [
+  { img: studioDarkImg, label: isZh ? '深色简历工作室' : 'Dark Resume Studio', step: 'guard' },
+  { img: copilotImg, label: isZh ? '防编造 AI 润色' : 'Grounded Writing Copilot', step: 'guard' },
+  { img: designImg, label: isZh ? '119 套实时 A4 版式' : '119 Live A4 Layouts', step: 'write' },
+  { img: studioEnImg, label: isZh ? '英文海外简历排版' : 'English ATS Layout', step: 'write' },
+  { img: atlasPanoramaImg, label: isZh ? '3D 岗位全景地图' : '3D Job Atlas Panorama', step: 'atlas' },
+  { img: atlasRadarImg, label: isZh ? '实景办公楼雷达' : 'Verified Office Radar', step: 'atlas' },
+  { img: isochroneImg, label: isZh ? '15–60 分钟通勤圈' : 'Commute Isochrone Ring', step: 'atlas' },
+  { img: inventoryImg, label: isZh ? '个人经历库底稿' : 'Single Master Record', step: 'guard' },
+  { img: interviewImg, label: isZh ? '中英文模拟面试' : 'Bilingual Mock Drills', step: 'interview' },
+  { img: todayImg, label: isZh ? '今日中枢与跟进' : 'Today Hub Pipeline', step: 'interview' },
+  { img: autopilotImg, label: isZh ? '多步编排与沙箱' : 'Human-in-Loop Autopilot', step: 'desktop' },
+  { img: studioLightImg, label: isZh ? '晨光白排版视图' : 'Morning Light Studio', step: 'desktop' },
+];
+---
+
+<!-- 3D Orbital Panorama Ring on Warm Alabaster Paper (#F3F1EC): Real Z-Depth Fog + Lenis Scroll Angular Momentum -->
+<section
+  id="panorama"
+  aria-label={isZh ? '全景工作台环绕展厅' : '3D Workspace Panorama'}
+  data-orbital-panorama
+  data-theme-band="paper"
+  class="band-paper relative z-10 overflow-hidden border-t border-[#141413]/10 py-20 sm:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8">
+    <div
+      data-orbital-stage
+      class="orbital-stage relative mx-auto h-[400px] w-full cursor-grab select-none active:cursor-grabbing sm:h-[500px] lg:h-[580px]"
+    >
+      <!-- Quiet Editorial Centerpiece hovering cleanly inside the open hollow of the 3D ring -->
+      <div class="pointer-events-none absolute inset-x-0 top-[36%] z-[48] mx-auto max-w-[540px] -translate-y-1/2 px-4 text-center">
+        <h2 class="font-editorial text-[clamp(1.65rem,3vw,2.65rem)] leading-[1.14] font-medium tracking-[-0.025em] text-[#141413]">
+          {isZh ? '一处底稿，全景联动' : 'Twelve views, one desk'}
+        </h2>
+        <p class="mx-auto mt-2.5 max-w-[360px] text-xs leading-relaxed text-[#57544d] sm:text-sm">
+          {isZh
+            ? '从履历盘点、版式排版到 3D 地图与模拟面试，全部在本地协同运转。'
+            : 'Inventory, layouts, 3D commute mapping, and mock interviews working as one local desk.'}
+        </p>
+      </div>
+
+      <!-- 12 Real BetterMe Screens Projected in 3D Elliptical Depth with Authentic #F3F1EC Atmospheric Fog -->
+      <div class="orbital-track absolute inset-0" data-orbital-ring>
+        {ringCards.map((card, i) => (
+          <button
+            type="button"
+            data-orbital-card={i}
+            data-orbital-label={card.label}
+            data-orbital-step={card.step}
+            aria-label={card.label}
+            class="orbital-card group absolute top-1/2 left-1/2 overflow-hidden rounded-xl border border-[#141413]/14 bg-[#141518] shadow-[0_22px_48px_-18px_rgba(20,20,19,0.42)] focus-visible:outline-2 focus-visible:outline-[#755632]"
+          >
+            <Picture
+              src={card.img}
+              formats={['avif', 'webp']}
+              widths={[280, 440]}
+              sizes="(max-width: 640px) 160px, 230px"
+              alt={card.label}
+              loading="lazy"
+              class="pointer-events-none block h-full w-full object-cover object-top"
+            />
+            <!-- True Distance Atmospheric Fog Veil (opacity driven continuously by real Z-depth) -->
+            <span
+              data-fog-veil
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-[#f3f1ec] transition-none"
+              style="opacity: 0;"
+            ></span>
+            <!-- Subtle Champagne Specular Rim on Front Focus -->
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-[#f3f1ec]/18 transition-colors duration-300 group-hover:ring-[#c2a278]/75"
+            ></span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Soft Edge Ambient Vignette blending horizontally into Warm Alabaster Paper -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-0 z-[105] w-14 bg-gradient-to-r from-[#f3f1ec] to-transparent sm:w-28"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 right-0 z-[105] w-14 bg-gradient-to-l from-[#f3f1ec] to-transparent sm:w-28"
+      ></div>
+    </div>
+
+    <!-- Quiet Live Front-Card Caption (zero noisy instructions) -->
+    <div class="mt-2 flex items-center justify-center gap-3 text-center">
+      <span class="h-1.5 w-1.5 rounded-full bg-[#755632]" aria-hidden="true"></span>
+      <p
+        data-orbital-caption
+        class="font-editorial text-sm font-medium tracking-[0.01em] text-[#141413] sm:text-base"
+      >
+        {ringCards[0].label}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .orbital-stage {
+    perspective: 1400px;
+  }
+
+  .orbital-track {
+    transform-style: preserve-3d;
+  }
+
+  .orbital-card {
+    width: clamp(138px, 16vw, 224px);
+    aspect-ratio: 16 / 10;
+    margin-left: calc(clamp(138px, 16vw, 224px) * -0.5);
+    margin-top: calc(clamp(138px, 16vw, 224px) * -0.3125);
+    will-change: transform, opacity;
+    cursor: pointer;
+    backface-visibility: hidden;
+  }
+</style>

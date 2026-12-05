@@ -12,16 +12,8 @@ export function initAtsCompare() {
     let target = 50;
     let rafId = 0;
     let dragging = false;
-    let hinted = false;
-    let userInteracted = false;
-    let nudgeTimer1: number | undefined;
-    let nudgeTimer2: number | undefined;
-
-    const cancelNudge = () => {
-      userInteracted = true;
-      window.clearTimeout(nudgeTimer1);
-      window.clearTimeout(nudgeTimer2);
-    };
+    let hovered = false;
+    let manualLock = false;
 
     const render = (val: number) => {
       const clamped = Math.min(96, Math.max(4, val));
@@ -37,14 +29,16 @@ export function initAtsCompare() {
         rafId = 0;
         return;
       }
-      current += diff * 0.18;
+      current += diff * 0.2;
       render(current);
       rafId = requestAnimationFrame(stepLoop);
     };
 
-    const animateTo = (next: number) => {
+    const animateTo = (next: number, immediate = false) => {
       target = Math.min(96, Math.max(4, next));
-      if (prefersReduced) {
+      if (prefersReduced || immediate) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
         current = target;
         render(current);
         return;
@@ -59,8 +53,15 @@ export function initAtsCompare() {
       animateTo(pct);
     };
 
+    root.addEventListener('pointerenter', () => {
+      hovered = true;
+    });
+    root.addEventListener('pointerleave', () => {
+      hovered = false;
+    });
+
     handle.addEventListener('pointerdown', (e) => {
-      cancelNudge();
+      manualLock = true;
       dragging = true;
       handle.setPointerCapture(e.pointerId);
       handle.focus();
@@ -84,49 +85,46 @@ export function initAtsCompare() {
 
     root.addEventListener('pointerdown', (e) => {
       if (e.target === handle || handle.contains(e.target as Node)) return;
-      cancelNudge();
+      manualLock = true;
       updateFromClientX(e.clientX);
     });
 
     handle.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        cancelNudge();
+        manualLock = true;
         animateTo(target + 5);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        cancelNudge();
+        manualLock = true;
         animateTo(target - 5);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        cancelNudge();
+        manualLock = true;
         animateTo(4);
       } else if (e.key === 'End') {
         e.preventDefault();
-        cancelNudge();
+        manualLock = true;
         animateTo(96);
       }
     });
 
-    render(50);
+    // Vertical scroll sub-scrubbing (yields immediately to user drag/hover/keyboard)
+    window.addEventListener('betterme:ats-scrub', (e) => {
+      if (dragging || hovered || manualLock) return;
+      const pos = (e as CustomEvent<{ pos?: number }>).detail?.pos;
+      if (typeof pos === 'number') {
+        animateTo(pos);
+      }
+    });
 
-    if (!prefersReduced) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          if (!hinted && !userInteracted && entries.some((e) => e.isIntersecting)) {
-            hinted = true;
-            obs.disconnect();
-            nudgeTimer1 = window.setTimeout(() => {
-              if (!dragging && !userInteracted && target === 50) animateTo(38);
-              nudgeTimer2 = window.setTimeout(() => {
-                if (!dragging && !userInteracted && Math.abs(target - 38) < 1) animateTo(50);
-              }, 480);
-            }, 220);
-          }
-        },
-        { threshold: 0.35 }
-      );
-      obs.observe(root);
-    }
+    window.addEventListener('betterme:step-change', (e) => {
+      const idx = (e as CustomEvent<{ idx?: number }>).detail?.idx;
+      if (idx !== 1) {
+        manualLock = false;
+      }
+    });
+
+    render(50);
   });
 }

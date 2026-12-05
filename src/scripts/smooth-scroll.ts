@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
 let tickerBound = false;
+let scrollLockCount = 0;
 
 export function initSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
@@ -31,6 +32,20 @@ export function initSmoothScroll() {
 }
 
 export const getLenis = () => lenis;
+
+export function lockPageScroll() {
+  scrollLockCount += 1;
+  document.documentElement.classList.add('scroll-locked');
+  lenis?.stop();
+}
+
+export function unlockPageScroll() {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.documentElement.classList.remove('scroll-locked');
+    lenis?.start();
+  }
+}
 
 export function scrollToEl(el: Element, immediate = false) {
   if (lenis) {

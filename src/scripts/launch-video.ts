@@ -1,4 +1,4 @@
-import { getLenis } from './smooth-scroll';
+import { lockPageScroll, unlockPageScroll } from './smooth-scroll';
 import { trackEvent } from './analytics';
 
 export function initLaunchVideo() {
@@ -34,10 +34,15 @@ export function initLaunchVideo() {
     video.load();
   };
 
+  let isLocked = false;
+
   const openModal = (source: string) => {
     ensureSources();
-    getLenis()?.stop();
     if (!dialog.open) {
+      if (!isLocked) {
+        isLocked = true;
+        lockPageScroll();
+      }
       dialog.showModal();
     }
     trackEvent('video_play', { source });
@@ -46,13 +51,15 @@ export function initLaunchVideo() {
 
   const closeModal = () => {
     video.pause();
-    getLenis()?.start();
     if (dialog.open) dialog.close();
   };
 
   dialog.addEventListener('close', () => {
     video.pause();
-    getLenis()?.start();
+    if (isLocked) {
+      isLocked = false;
+      unlockPageScroll();
+    }
   });
 
   closeBtn?.addEventListener('click', closeModal);

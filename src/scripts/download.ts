@@ -1,4 +1,4 @@
-import { getLenis } from './smooth-scroll';
+import { lockPageScroll, unlockPageScroll } from './smooth-scroll';
 import { trackEvent } from './analytics';
 
 export type PlatformTarget = 'mac-arm' | 'mac-x64' | 'win-x64' | 'linux-x64';
@@ -242,6 +242,7 @@ export function initDownloadExperience() {
   // Dialog & Install Guide wiring
   const dialog = document.getElementById('install-guide-dialog') as HTMLDialogElement | null;
   const guideFileLabel = document.getElementById('install-guide-filename');
+  let guideLocked = false;
   const openInstallGuide = (target: PlatformTarget, assetName?: string) => {
     if (!dialog) return;
     const os = guideOsForTarget(target);
@@ -260,7 +261,10 @@ export function initDownloadExperience() {
       guideFileLabel.textContent = assetName || `BetterMe (${release.tag})`;
     }
     if (!dialog.open) {
-      getLenis()?.stop();
+      if (!guideLocked) {
+        guideLocked = true;
+        lockPageScroll();
+      }
       dialog.showModal();
       trackEvent('install_guide_open', { os });
     }
@@ -268,7 +272,10 @@ export function initDownloadExperience() {
 
   if (dialog) {
     dialog.addEventListener('close', () => {
-      getLenis()?.start();
+      if (guideLocked) {
+        guideLocked = false;
+        unlockPageScroll();
+      }
     });
     dialog.querySelectorAll<HTMLButtonElement>('[data-guide-tab]').forEach((tab) => {
       tab.addEventListener('click', () => {

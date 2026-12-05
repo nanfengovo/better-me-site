@@ -8,12 +8,13 @@ const { title = 'BetterMe', class: className = '' } = Astro.props;
 ---
 
 <div
+  data-optical-tilt="gentle"
   class:list={[
-    'min-w-0 max-w-full overflow-hidden rounded-[20px] border border-[#f3f1ec]/[0.14] bg-[#141518] shadow-[0_42px_110px_-24px_rgba(0,0,0,0.82)]',
+    'optical-rivets min-w-0 max-w-full overflow-hidden rounded-[20px] border border-[#f3f1ec]/[0.14] bg-[#141518] shadow-[0_42px_110px_-24px_rgba(0,0,0,0.82)]',
     className,
   ]}
 >
-  <div class="flex items-center justify-between gap-3 border-b border-[#f3f1ec]/[0.09] bg-[#16171a] px-4 py-2.5">
+  <div class="flex items-center justify-between gap-3 border-b border-[#f3f1ec]/[0.09] bg-[#16171a] px-6 py-2.5">
     <div class="flex min-w-0 items-center gap-2">
       <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff5f57]/90" aria-hidden="true"></span>
       <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#febc2e]/90" aria-hidden="true"></span>

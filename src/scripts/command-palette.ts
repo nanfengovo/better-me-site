@@ -1,4 +1,4 @@
-import { getLenis, scrollToEl } from './smooth-scroll';
+import { lockPageScroll, unlockPageScroll, scrollToEl } from './smooth-scroll';
 import { trackEvent } from './analytics';
 
 export function initCommandPalette() {
@@ -40,23 +40,30 @@ export function initCommandPalette() {
     renderSelection();
   };
 
+  let isLocked = false;
+
   const openPalette = () => {
     if (!dialog.open) {
       input.value = '';
       filterItems('');
-      getLenis()?.stop();
+      if (!isLocked) {
+        isLocked = true;
+        lockPageScroll();
+      }
       dialog.showModal();
       requestAnimationFrame(() => input.focus());
     }
   };
 
   const closePalette = () => {
-    getLenis()?.start();
     if (dialog.open) dialog.close();
   };
 
   dialog.addEventListener('close', () => {
-    getLenis()?.start();
+    if (isLocked) {
+      isLocked = false;
+      unlockPageScroll();
+    }
   });
 
   const executeItem = (el: HTMLButtonElement | undefined) => {
