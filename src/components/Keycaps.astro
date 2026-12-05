@@ -9,29 +9,27 @@ const { copy } = Astro.props;
 const d = copy.desktop;
 ---
 
-<!-- Compact Translucent Floating Shortcut Keycap Dock inside 16:10 Native Desktop Frame -->
-<div class="rounded-2xl border border-[#f3f1ec]/16 bg-[#111214]/90 px-3.5 py-2.5 text-[#f3f1ec] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.78)] backdrop-blur-xl">
-  <div class="flex flex-wrap items-center justify-between gap-2">
-    <div class="flex flex-wrap items-center gap-2">
-      {d.keycaps.map((cap) => (
-        <button
-          type="button"
-          data-keycap
-          data-combo={cap.combo}
-          data-label={cap.label}
-          data-detail={cap.detail}
-          data-opens-palette={cap.opensPalette ? 'true' : undefined}
-          class="keycap-3d group flex cursor-pointer items-center gap-2 rounded-xl px-2.5 py-1.5 text-left"
-        >
-          <span class="font-mono text-[11px] font-bold tracking-tight text-[#f3f1ec] group-hover:text-[#c2a278]">
-            {cap.combo}
-          </span>
-          <span class="text-[11px] font-medium text-[#b5b0a6]">
-            {cap.label}
-          </span>
-        </button>
-      ))}
-    </div>
+<!-- Compact Translucent Floating Shortcut Keycap Dock (horizontal touch rail on mobile, wrap on sm+) -->
+<div class="rounded-2xl border border-[#f3f1ec]/16 bg-[#111214]/90 px-3 py-2.5 text-[#f3f1ec] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.78)] backdrop-blur-xl sm:px-3.5">
+  <div class="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+    {d.keycaps.map((cap) => (
+      <button
+        type="button"
+        data-keycap
+        data-combo={cap.combo}
+        data-label={cap.label}
+        data-detail={cap.detail}
+        data-opens-palette={cap.opensPalette ? 'true' : undefined}
+        class="keycap-3d group flex min-h-[36px] shrink-0 cursor-pointer items-center gap-2 rounded-xl px-2.5 py-1.5 text-left sm:min-h-0"
+      >
+        <span class="font-mono text-[11px] font-bold tracking-tight text-[#f3f1ec] group-hover:text-[#c2a278]">
+          {cap.combo}
+        </span>
+        <span class="whitespace-nowrap text-[11px] font-medium text-[#b5b0a6]">
+          {cap.label}
+        </span>
+      </button>
+    ))}
   </div>
 </div>
 

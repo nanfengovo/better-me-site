@@ -33,8 +33,8 @@ const pillChapters = [
 ---
 
 <!-- Quiet Minimalist Editorial Header (no numbered prefixes, no cluttered toolbar badges) -->
-<header id="site-header" class="site-header fixed inset-x-0 top-0 z-40">
-  <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:px-8">
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)]">
+  <div class="mx-auto flex h-14 max-w-[1320px] items-center justify-between px-4 sm:h-16 sm:px-8">
     <!-- Left: Brand Identity -->
     <a href={homeHref} class="header-brand inline-flex items-center gap-2.5 text-[#f3f1ec] no-underline transition-colors duration-300">
       <Image
@@ -78,7 +78,7 @@ const pillChapters = [
 
       <a
         href="#download"
-        class="header-cta ed-btn ed-btn--light min-h-[36px] px-4 text-xs sm:px-5"
+        class="header-cta ed-btn ed-btn--light min-h-[34px] px-3.5 text-xs sm:min-h-[36px] sm:px-5"
       >
         <span class="btn-roll-mask">
           <span class="btn-roll-track">
@@ -132,10 +132,20 @@ const pillChapters = [
   data-lenis-prevent
   aria-label="Mobile navigation"
   aria-hidden="true"
-  class="site-drawer fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col justify-between bg-[#f3f1ec] px-7 pt-20 pb-8 text-[#141413] shadow-[-20px_0_60px_rgba(0,0,0,0.35)] md:hidden"
+  class="site-drawer fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col justify-between bg-[#f3f1ec] px-7 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] text-[#141413] shadow-[-20px_0_60px_rgba(0,0,0,0.35)] md:hidden"
 >
   <div>
-    <p class="text-xs font-medium text-[#6b675f]">{copy.nav.drawerCaption}</p>
+    <div class="flex items-center justify-between gap-3">
+      <p class="text-xs font-medium text-[#6b675f]">{copy.nav.drawerCaption}</p>
+      <button
+        type="button"
+        data-drawer-close
+        aria-label={copy.nav.menuClose}
+        class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#141413]/14 text-lg leading-none text-[#141413] transition-colors hover:bg-[#141413]/5"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
     <nav class="mt-8 flex flex-col gap-4">
       {navLinks.map((link) => (
         <a

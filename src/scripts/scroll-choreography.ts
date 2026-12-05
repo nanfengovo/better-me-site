@@ -34,7 +34,7 @@ export function initScrollChoreography() {
       setMenuOpen(document.documentElement.dataset.menuOpen !== 'true')
     );
     backdrop.addEventListener('click', () => setMenuOpen(false));
-    drawer.querySelectorAll<HTMLElement>('[data-drawer-link]').forEach((link) => {
+    drawer.querySelectorAll<HTMLElement>('[data-drawer-link], [data-drawer-close]').forEach((link) => {
       link.addEventListener('click', () => setMenuOpen(false));
     });
     document.addEventListener('keydown', (e) => {

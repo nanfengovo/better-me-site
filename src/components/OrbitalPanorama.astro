@@ -98,22 +98,34 @@ const ringCards = [
 ---
 
 <!-- 3D Orbital Floating Gallery on Warm Alabaster Paper (#F3F1EC) -->
-<!-- Pure WebP/AVIF textures (0 PNG), scroll push-in depth, lerp 0.07 damped camera tilt, tactile hover levitation -->
+<!-- Pure WebP/AVIF textures (0 PNG), responsive mobile touch ring, lively drift, lerp 0.07 tilt, hover/tap levitation -->
 <section
   id="panorama"
   aria-label={isZh ? '全景工作台 3D 悬浮展厅' : '3D Floating Workspace Panorama'}
   data-orbital-panorama
   data-theme-band="paper"
-  class="band-paper relative z-10 overflow-hidden border-t border-[#141413]/10 py-24 sm:py-32"
+  class="band-paper relative z-10 overflow-hidden border-t border-[#141413]/10 py-16 sm:py-28 lg:py-32"
 >
   <div class="mx-auto max-w-[1400px] px-4 sm:px-8">
+    <!-- Mobile Header sits cleanly ABOVE the 3D ring so cards never collide with text on 390px screens -->
+    <div class="mx-auto mb-3 max-w-[340px] px-2 text-center sm:hidden">
+      <h2 class="font-editorial text-[1.75rem] leading-[1.15] font-medium tracking-[-0.025em] text-[#141413]">
+        {isZh ? '一处底稿，全景联动' : 'Twelve views, one desk'}
+      </h2>
+      <p class="mt-2 text-xs leading-relaxed text-[#57544d]">
+        {isZh
+          ? '从履历盘点、版式排版到 3D 地图与模拟面试，全部在本机协同运转。'
+          : 'Inventory, layouts, 3D commute mapping, and mock interviews working as one local desk.'}
+      </p>
+    </div>
+
     <div
       data-orbital-stage
-      class="orbital-stage relative mx-auto h-[420px] w-full cursor-grab select-none active:cursor-grabbing sm:h-[520px] lg:h-[610px]"
+      class="orbital-stage relative mx-auto h-[290px] w-full cursor-grab select-none active:cursor-grabbing sm:h-[520px] lg:h-[610px]"
     >
-      <!-- Quiet Editorial Centerpiece hovering inside the open hollow of the 3D ring -->
-      <div class="pointer-events-none absolute inset-x-0 top-[35%] z-[48] mx-auto max-w-[560px] -translate-y-1/2 px-4 text-center">
-        <h2 class="font-editorial text-[clamp(1.65rem,3vw,2.7rem)] leading-[1.14] font-medium tracking-[-0.025em] text-[#141413]">
+      <!-- Desktop/Tablet Editorial Centerpiece hovering inside the wide open hollow of the 3D ring -->
+      <div class="pointer-events-none absolute inset-x-0 top-[35%] z-[48] mx-auto hidden max-w-[560px] -translate-y-1/2 px-4 text-center sm:block">
+        <h2 class="font-editorial text-[clamp(1.75rem,3vw,2.7rem)] leading-[1.14] font-medium tracking-[-0.025em] text-[#141413]">
           {isZh ? '一处底稿，全景联动' : 'Twelve views, one desk'}
         </h2>
         <p class="mx-auto mt-2.5 max-w-[380px] text-xs leading-relaxed text-[#57544d] sm:text-sm">
@@ -134,7 +146,7 @@ const ringCards = [
               data-orbital-sub={card.sub}
               data-orbital-step={card.step}
               aria-label={`${card.label} — ${card.sub}`}
-              class="orbital-card group absolute top-1/2 left-1/2 overflow-hidden rounded-[14px] border border-[#141413]/15 bg-[#141518] focus-visible:outline-2 focus-visible:outline-[#755632]"
+              class="orbital-card group absolute top-1/2 left-1/2 overflow-hidden rounded-[12px] border border-[#141413]/15 bg-[#141518] focus-visible:outline-2 focus-visible:outline-[#755632] sm:rounded-[14px]"
             >
               <Picture
                 src={card.img}
@@ -142,24 +154,24 @@ const ringCards = [
                 fallbackFormat="webp"
                 quality={82}
                 widths={[480, 960]}
-                sizes="(max-width: 640px) 180px, 260px"
+                sizes="(max-width: 640px) 160px, 260px"
                 alt={card.label}
                 loading="lazy"
                 decoding="async"
                 class="pointer-events-none block h-full w-full object-cover object-top"
               />
-              <!-- True Z-Depth Atmospheric Fog Veil (dissolves rear arc cleanly into #F3F1EC, clears to 0 on hover levitation) -->
+              <!-- True Z-Depth Atmospheric Fog Veil (dissolves rear arc cleanly into #F3F1EC, clears to 0 on hover/tap levitation) -->
               <span
                 data-fog-veil
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 bg-[#f3f1ec]"
                 style="opacity: 0;"
               ></span>
-              <!-- Subtle Specular Champagne Rim on Hover Levitation -->
+              <!-- Subtle Specular Champagne Rim on Hover/Tap Levitation -->
               <span
                 data-hover-rim
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 rounded-[14px] ring-1 ring-inset ring-[#f3f1ec]/18 transition-all duration-300"
+                class="pointer-events-none absolute inset-0 rounded-[12px] ring-1 ring-inset ring-[#f3f1ec]/18 transition-all duration-300 sm:rounded-[14px]"
               ></span>
             </button>
           ))}
@@ -167,13 +179,13 @@ const ringCards = [
       </div>
     </div>
 
-    <!-- Quiet Live Editorial Focus Readout (syncs smoothly on hover levitation & ring focus) -->
-    <div class="mt-3 flex flex-col items-center justify-center gap-1 text-center">
+    <!-- Quiet Live Editorial Focus Readout (syncs smoothly on hover/tap levitation & ring focus) -->
+    <div class="mt-2 flex flex-col items-center justify-center gap-1 text-center sm:mt-3">
       <div class="flex items-center justify-center gap-2.5">
         <span class="h-1.5 w-1.5 rounded-full bg-[#755632]" aria-hidden="true"></span>
         <p
           data-orbital-caption
-          class="font-editorial text-base font-medium tracking-[0.01em] text-[#141413] transition-opacity duration-200 sm:text-[17px]"
+          class="font-editorial text-[15px] font-medium tracking-[0.01em] text-[#141413] transition-opacity duration-200 sm:text-[17px]"
         >
           {ringCards[0].label}
         </p>
@@ -191,14 +203,16 @@ const ringCards = [
 <style>
   .orbital-stage {
     perspective: 1550px;
+    /* Allow natural vertical thumb scrolling on mobile while keeping horizontal swipe silky */
+    touch-action: pan-y;
     /* 4-edge feathered mask vignette so cards dissolve smoothly at all boundaries without harsh rectangular clipping */
     -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
     mask-composite: intersect;
   }
 
@@ -209,20 +223,28 @@ const ringCards = [
   }
 
   .orbital-card {
-    width: clamp(144px, 16.5vw, 232px);
+    width: clamp(128px, 34vw, 232px);
     aspect-ratio: 16 / 10;
-    margin-left: calc(clamp(144px, 16.5vw, 232px) * -0.5);
-    margin-top: calc(clamp(144px, 16.5vw, 232px) * -0.3125);
-    box-shadow: 0 22px 48px -18px rgba(20, 20, 19, 0.36);
+    margin-left: calc(clamp(128px, 34vw, 232px) * -0.5);
+    margin-top: calc(clamp(128px, 34vw, 232px) * -0.3125);
+    box-shadow: 0 20px 44px -16px rgba(20, 20, 19, 0.34);
     will-change: transform, opacity;
     cursor: pointer;
     backface-visibility: hidden;
-    transition: box-shadow 360ms var(--ease-expo);
+    transition: box-shadow 340ms var(--ease-expo);
+  }
+
+  @media (min-width: 640px) {
+    .orbital-card {
+      width: clamp(164px, 16.5vw, 232px);
+      margin-left: calc(clamp(164px, 16.5vw, 232px) * -0.5);
+      margin-top: calc(clamp(164px, 16.5vw, 232px) * -0.3125);
+    }
   }
 
   .orbital-card.is-levitating {
     box-shadow:
-      0 34px 72px -16px rgba(20, 20, 19, 0.52),
+      0 32px 68px -16px rgba(20, 20, 19, 0.52),
       0 0 0 1px rgba(194, 162, 120, 0.65);
   }
 

@@ -17,10 +17,10 @@ export function initOrbitalPanorama() {
   const total = cards.length;
   const stepAngle = (Math.PI * 2) / total;
 
-  // Serene, meditative drift (~3x slower than showroom carousel; motion grows organically from scroll & hover)
-  const BASE_DRIFT = 0.00052;
+  // Slightly livelier yet still graceful & meditative orbital drift (user-requested speed bump)
+  const BASE_DRIFT = 0.00105;
   const CAM_LERP = 0.07;
-  const HOVER_LERP = 0.095;
+  const HOVER_LERP = 0.1;
 
   let angle = 0;
   let angularVelocity = BASE_DRIFT;
@@ -32,17 +32,20 @@ export function initOrbitalPanorama() {
   let smoothScrollDepth = 0.5;
 
   let hoveredIdx = -1;
+  let tappedIdx = -1;
   let isStageHovered = false;
   let isDragging = false;
   let dragStartX = 0;
+  let dragStartY = 0;
   let lastDragX = 0;
   let dragMoved = false;
+  let dragAxisLocked: 'none' | 'x' | 'y' = 'none';
   let lastScrollY = window.scrollY;
   let inView = false;
   let rafId = 0;
   let activeCaptionIdx = 0;
 
-  // Per-card spring-lerped hover levitation progress [0..1]
+  // Per-card spring-lerped hover/tap levitation progress [0..1]
   const hoverLift = new Float32Array(total);
 
   const syncCaption = (idx: number) => {
@@ -66,12 +69,15 @@ export function initOrbitalPanorama() {
     const rect = stage.getBoundingClientRect();
     const stageW = rect.width || 1100;
     const stageH = rect.height || 580;
+    const isNarrow = stageW < 640;
 
     // Scroll-coupled camera push-in (translateZ) and subtle perspective pitch unfold
-    smoothScrollDepth += (scrollDepthProgress - smoothScrollDepth) * 0.08;
-    const depthCentered = smoothScrollDepth - 0.5; // -0.5 entering -> 0 centered -> +0.5 leaving
-    const pushScale = 0.94 + Math.cos(depthCentered * Math.PI) * 0.085; // swells gracefully as user scrolls center
-    const scrollPitch = -depthCentered * 6.5;
+    smoothScrollDepth += (scrollDepthProgress - smoothScrollDepth) * 0.085;
+    const depthCentered = smoothScrollDepth - 0.5;
+    const pushScale = isNarrow
+      ? 0.96 + Math.cos(depthCentered * Math.PI) * 0.045
+      : 0.94 + Math.cos(depthCentered * Math.PI) * 0.085;
+    const scrollPitch = -depthCentered * (isNarrow ? 3.5 : 6.5);
 
     // Damped mouse camera tilt (lerp 0.07 -> restrained ±4° with half-second silk return)
     camRotX += (targetCamRotX - camRotX) * CAM_LERP;
@@ -81,16 +87,18 @@ export function initOrbitalPanorama() {
       cameraEl.style.transform = `scale(${pushScale.toFixed(4)}) rotateX(${(camRotX + scrollPitch).toFixed(2)}deg) rotateY(${camRotY.toFixed(2)}deg)`;
     }
 
-    const radiusX = Math.min(stageW * 0.44, 575);
-    const radiusY = Math.min(stageH * 0.275, 152);
+    // Responsive 3D amphitheater radii: spacious horizontal fan on mobile so 12 cards stay legible
+    const radiusX = isNarrow ? Math.max(stageW * 0.52, 188) : Math.min(stageW * 0.44, 575);
+    const radiusY = isNarrow ? Math.min(stageH * 0.25, 68) : Math.min(stageH * 0.275, 152);
+    const focusIdx = hoveredIdx >= 0 ? hoveredIdx : tappedIdx;
 
     let bestZ = -Infinity;
     let bestIdx = 0;
-    let anyHovered = false;
+    let anyFocused = false;
     for (let i = 0; i < total; i++) {
-      const targetLift = i === hoveredIdx ? 1 : 0;
+      const targetLift = i === focusIdx ? 1 : 0;
       hoverLift[i] += (targetLift - hoverLift[i]) * HOVER_LERP;
-      if (hoverLift[i] > 0.02) anyHovered = true;
+      if (hoverLift[i] > 0.02) anyFocused = true;
     }
 
     for (let i = 0; i < total; i++) {
@@ -105,33 +113,34 @@ export function initOrbitalPanorama() {
         bestIdx = i;
       }
 
-      // Weightless organic floating breath wave (very slow & calm)
-      const breathY = prefersReduced ? 0 : Math.sin(nowMs * 0.0011 + i * 0.92) * 4.5;
+      // Weightless organic floating breath wave
+      const breathY = prefersReduced ? 0 : Math.sin(nowMs * 0.0014 + i * 0.92) * (isNarrow ? 3 : 4.5);
 
-      // Tactile hover levitation: hovered card floats up (-22px), scales up (+0.17), straightens softly toward viewer
+      // Tactile hover/tap levitation: focused card floats up, scales up, straightens softly toward viewer
       const x = sinT * radiusX;
-      const y = cosT * radiusY + breathY - lift * 22;
-      const zLiftPx = lift * 95;
-      const rotY = -sinT * 54 * (1 - lift * 0.62);
-      const rotX = cosT * 4.2 * (1 - lift * 0.75);
+      const y = cosT * radiusY + breathY - lift * (isNarrow ? 16 : 22);
+      const zLiftPx = lift * (isNarrow ? 65 : 95);
+      const rotY = -sinT * (isNarrow ? 48 : 54) * (1 - lift * 0.62);
+      const rotX = cosT * (isNarrow ? 3.2 : 4.2) * (1 - lift * 0.75);
 
-      const baseScale = 0.61 + 0.43 * ((cosT + 1) * 0.5);
-      const siblingYield = anyHovered && i !== hoveredIdx ? 0.965 : 1;
-      const scale = baseScale * siblingYield + lift * 0.17;
+      const baseScale = isNarrow
+        ? 0.56 + 0.48 * ((cosT + 1) * 0.5)
+        : 0.61 + 0.43 * ((cosT + 1) * 0.5);
+      const siblingYield = anyFocused && i !== focusIdx ? 0.96 : 1;
+      const scale = baseScale * siblingYield + lift * (isNarrow ? 0.14 : 0.17);
 
       // Authentic Z-depth atmospheric fog (#F3F1EC), clearing smoothly to 0 when levitating
-      const depthRatio = (1 - cosT) * 0.5; // 0 front -> 1 rear
-      const rawFog = Math.min(0.85, Math.pow(depthRatio, 1.15) * 0.87);
+      const depthRatio = (1 - cosT) * 0.5;
+      const rawFog = Math.min(0.86, Math.pow(depthRatio, 1.12) * 0.88);
       const fogAlpha = rawFog * (1 - lift * 0.96);
 
-      const baseOpacity = Math.max(0.48, 1 - Math.pow(depthRatio, 1.55) * 0.5);
-      const siblingOpacityFactor = anyHovered && i !== hoveredIdx ? 0.86 : 1;
+      const baseOpacity = Math.max(isNarrow ? 0.36 : 0.48, 1 - Math.pow(depthRatio, 1.45) * (isNarrow ? 0.62 : 0.5));
+      const siblingOpacityFactor = anyFocused && i !== focusIdx ? 0.85 : 1;
       const cardOpacity = Math.min(1, baseOpacity * siblingOpacityFactor + lift * (1 - baseOpacity));
 
       const rawBlur = depthRatio > 0.5 ? ((depthRatio - 0.5) / 0.5) * 1.35 : 0;
       const blurPx = rawBlur * (1 - lift);
 
-      // Levitated card rises gracefully above neighboring cards
       const baseZIndex = Math.round((cosT + 1) * 50);
       const zIndex = lift > 0.15 ? 120 + Math.round(lift * 20) : baseZIndex;
 
@@ -149,7 +158,7 @@ export function initOrbitalPanorama() {
       }
     }
 
-    syncCaption(hoveredIdx >= 0 ? hoveredIdx : bestIdx);
+    syncCaption(focusIdx >= 0 ? focusIdx : bestIdx);
 
     root.dataset.orbitalAngle = angle.toFixed(4);
     root.dataset.orbitalVelocity = angularVelocity.toFixed(5);
@@ -182,12 +191,13 @@ export function initOrbitalPanorama() {
     return;
   }
 
-  // Gentle scroll-driven angular momentum & push-in depth coupled directly to user's wheel
+  // Responsive scroll-driven angular momentum & push-in depth coupled directly to user's wheel/scroll
   const injectScrollImpulse = (vel: number) => {
     scrollDepthProgress = computeScrollProgress();
     if (!inView || isDragging || hoveredIdx >= 0) return;
-    const impulse = Math.max(-0.042, Math.min(0.042, vel * 0.00034));
-    angularVelocity = Math.max(-0.048, Math.min(0.048, angularVelocity + impulse));
+    if (Math.abs(vel) > 1.5 && tappedIdx >= 0) tappedIdx = -1;
+    const impulse = Math.max(-0.055, Math.min(0.055, vel * 0.00044));
+    angularVelocity = Math.max(-0.062, Math.min(0.062, angularVelocity + impulse));
   };
 
   const lenis = getLenis();
@@ -204,15 +214,15 @@ export function initOrbitalPanorama() {
         const curY = window.scrollY;
         const delta = curY - lastScrollY;
         lastScrollY = curY;
-        injectScrollImpulse(delta * 0.55);
+        injectScrollImpulse(delta * 0.6);
       },
       { passive: true }
     );
   }
 
-  // Restrained damped mouse camera tilt (±4° with lerp: 0.07)
+  // Restrained damped mouse camera tilt (±4° with lerp: 0.07) on fine-pointer desktop
   stage.addEventListener('pointerenter', () => {
-    isStageHovered = true;
+    if (finePointer) isStageHovered = true;
   });
 
   stage.addEventListener(
@@ -221,10 +231,10 @@ export function initOrbitalPanorama() {
       if (!finePointer) return;
       const rect = stage.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetCamRotY = nx * 8; // ±4°
-      targetCamRotX = -ny * 7; // ±3.5°
+      targetCamRotY = nx * 8;
+      targetCamRotX = -ny * 7;
     },
     { passive: true }
   );
@@ -236,10 +246,12 @@ export function initOrbitalPanorama() {
     targetCamRotY = 0;
   });
 
-  // Per-card hover levitation & calm focus pause
+  // Per-card hover levitation (desktop) & tap-to-levitate then tap-to-jump (touch mobile)
   cards.forEach((card, i) => {
-    card.addEventListener('pointerenter', () => {
-      hoveredIdx = i;
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' || finePointer) {
+        hoveredIdx = i;
+      }
     });
     card.addEventListener('pointerleave', () => {
       if (hoveredIdx === i) hoveredIdx = -1;
@@ -255,32 +267,58 @@ export function initOrbitalPanorama() {
         e.preventDefault();
         return;
       }
+      if (!finePointer && tappedIdx !== i) {
+        e.preventDefault();
+        tappedIdx = i;
+        return;
+      }
+      tappedIdx = -1;
       const stepId = card.dataset.orbitalStep || 'guard';
       window.dispatchEvent(new CustomEvent('betterme:open-feature', { detail: { id: stepId } }));
     });
   });
 
-  // Silky horizontal pointer drag with soft inertial decay
+  // Axis-aware horizontal drag/swipe (never steals vertical page scroll on mobile touch!)
   stage.addEventListener('pointerdown', (e) => {
     isDragging = true;
     dragMoved = false;
+    dragAxisLocked = 'none';
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     lastDragX = e.clientX;
-    angularVelocity = 0;
   });
 
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastDragX;
-    lastDragX = e.clientX;
-    if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
-    angle += dx * 0.0036;
-    angularVelocity = dx * 0.0032;
-  });
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!isDragging) return;
+      const totalDx = Math.abs(e.clientX - dragStartX);
+      const totalDy = Math.abs(e.clientY - dragStartY);
+
+      if (dragAxisLocked === 'none' && (totalDx > 7 || totalDy > 7)) {
+        dragAxisLocked = totalDx >= totalDy ? 'x' : 'y';
+      }
+      if (dragAxisLocked === 'y') {
+        // User is scrolling vertically on mobile — release drag immediately
+        isDragging = false;
+        return;
+      }
+      if (dragAxisLocked === 'x') {
+        dragMoved = true;
+        tappedIdx = -1;
+        const dx = e.clientX - lastDragX;
+        lastDragX = e.clientX;
+        angle += dx * 0.0044;
+        angularVelocity = dx * 0.0038;
+      }
+    },
+    { passive: true }
+  );
 
   const endDrag = () => {
     if (!isDragging) return;
     isDragging = false;
+    dragAxisLocked = 'none';
   };
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
@@ -292,9 +330,9 @@ export function initOrbitalPanorama() {
     }
 
     if (!isDragging) {
-      // Hovering a specific card pauses rotation gently to 0; hovering arena slows drift down to a whisper
-      const targetDrift = hoveredIdx >= 0 ? 0 : isStageHovered ? BASE_DRIFT * 0.35 : BASE_DRIFT;
-      angularVelocity += (targetDrift - angularVelocity) * 0.05;
+      const focusIdx = hoveredIdx >= 0 ? hoveredIdx : tappedIdx;
+      const targetDrift = focusIdx >= 0 ? 0 : isStageHovered ? BASE_DRIFT * 0.35 : BASE_DRIFT;
+      angularVelocity += (targetDrift - angularVelocity) * 0.055;
       angle += angularVelocity;
     }
 

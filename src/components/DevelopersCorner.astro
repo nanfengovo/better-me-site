@@ -39,7 +39,7 @@ const archTabs = [
   {
     id: 'mcp',
     code: '03',
-    title: isZh ? 'MCP 与实测基准' : 'MCP & Benchmarks',
+    title: isZh ? 'MCP 与基准' : 'MCP & Perf',
     subtitle: isZh ? '本地 stdio 协议 · 6.72× 冷启动 · Docker' : 'Local stdio MCP · 6.72× p50 · Docker',
     statusTag: isZh ? 'TELEMETRY · 实测数据' : 'TELEMETRY · MEASURED',
     metrics: [
@@ -59,10 +59,10 @@ const archTabs = [
   data-theme-band="dark"
   data-sheet-recede
   data-arch-root
-  class="sheet-cover sheet-recede relative z-20 bg-[#111214] py-24 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.28)] sm:py-32"
+  class="sheet-cover sheet-recede relative z-20 bg-[#111214] py-16 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.28)] sm:py-28 lg:py-32"
 >
-  <div class="mx-auto max-w-[1220px] px-5 sm:px-8">
-    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+  <div class="mx-auto max-w-[1220px] px-4 sm:px-8">
+    <div class="grid items-start gap-7 lg:grid-cols-12 lg:gap-12">
       <!-- Left 5 Cols: Editorial Header + 3 Crisp Architectural Pillar Tabs -->
       <div class="lg:col-span-5">
         <p class="text-xs font-medium tracking-[0.06em] text-[#c2a278]">
@@ -77,11 +77,11 @@ const archTabs = [
             : 'For engineers & security reviewers: switch layers to inspect sandbox limits, protocols, and measured telemetry.'}
         </p>
 
+        <!-- Mobile: Compact 3-Column Horizontal Switcher directly above Spec Board; Desktop: Rich Vertical List -->
         <div
           role="tablist"
           aria-label={dev.summary}
-          aria-orientation="vertical"
-          class="mt-8 space-y-2.5 border-t border-[#f3f1ec]/10 pt-6"
+          class="mt-6 grid grid-cols-3 gap-2 border-t border-[#f3f1ec]/10 pt-5 lg:mt-8 lg:block lg:space-y-2.5 lg:pt-6"
         >
           {archTabs.map((tab, i) => (
             <button
@@ -92,22 +92,22 @@ const archTabs = [
               aria-controls={`arch-panel-${tab.id}`}
               data-arch-tab={i}
               class:list={[
-                'arch-tab group flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border px-4 py-4 text-left transition-all duration-300',
+                'arch-tab group flex w-full cursor-pointer flex-col items-start justify-between gap-1 rounded-xl border px-3 py-3 text-left transition-all duration-300 lg:flex-row lg:items-center lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-4',
                 i === 0 ? 'is-active' : '',
               ]}
             >
-              <div class="min-w-0">
-                <div class="flex items-center gap-2.5">
-                  <span class="font-mono text-[11px] font-medium text-[#c2a278]">{tab.code}</span>
-                  <span class="text-base font-medium text-[#f3f1ec]">{tab.title}</span>
+              <div class="min-w-0 w-full">
+                <div class="flex flex-col gap-0.5 lg:flex-row lg:items-center lg:gap-2.5">
+                  <span class="font-mono text-[10px] font-medium text-[#c2a278] lg:text-[11px]">{tab.code}</span>
+                  <span class="truncate text-xs font-medium text-[#f3f1ec] sm:text-sm lg:text-base">{tab.title}</span>
                 </div>
-                <p class="mt-1 truncate font-mono text-[11px] text-[#9a958c]">
+                <p class="mt-1 hidden truncate font-mono text-[11px] text-[#9a958c] lg:block">
                   {tab.subtitle}
                 </p>
               </div>
               <span
                 aria-hidden="true"
-                class="arch-arrow shrink-0 font-mono text-xs text-[#c2a278] transition-transform duration-300"
+                class="arch-arrow hidden shrink-0 font-mono text-xs text-[#c2a278] transition-transform duration-300 lg:inline"
               >
                 →
               </span>
@@ -123,7 +123,7 @@ const archTabs = [
           data-optical-tilt="gentle"
           class="sandbox-board optical-rivets overflow-hidden rounded-[22px] border border-[#f3f1ec]/14 bg-[#0b0c0e] shadow-[0_36px_96px_-28px_rgba(0,0,0,0.78)]"
         >
-          <div data-sandbox-parallax class="p-6 sm:p-8">
+          <div data-sandbox-parallax class="p-4 sm:p-8">
             {archTabs.map((tab, i) => (
               <div
                 id={`arch-panel-${tab.id}`}
@@ -134,7 +134,7 @@ const archTabs = [
                 class="arch-panel"
               >
                 <!-- Top Monospace Spec Strip -->
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f3f1ec]/10 pb-4 font-mono text-[11px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f3f1ec]/10 pb-3.5 font-mono text-[10.5px] sm:pb-4 sm:text-[11px]">
                   <span class="inline-flex items-center gap-2 text-[#c2a278]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#86a57c]" aria-hidden="true"></span>
                     <span>{tab.statusTag}</span>
@@ -142,14 +142,14 @@ const archTabs = [
                   <span class="text-[#9a958c]">LAYER {tab.code} / 03</span>
                 </div>
 
-                <!-- 3 High-Contrast Monospace Telemetry Figures -->
-                <dl class="mt-6 grid grid-cols-3 gap-3 border-b border-[#f3f1ec]/10 pb-6 sm:gap-5">
+                <!-- 3 High-Contrast Monospace Telemetry Figures (zero mid-value line breaks on 390px!) -->
+                <dl class="mt-5 grid grid-cols-3 gap-2 border-b border-[#f3f1ec]/10 pb-5 sm:mt-6 sm:gap-5 sm:pb-6">
                   {tab.metrics.map((m) => (
-                    <div class="rounded-xl border border-[#f3f1ec]/10 bg-[#141518] px-3.5 py-3.5 sm:px-4">
-                      <dt class="font-mono text-xl font-semibold tracking-tight text-[#f3f1ec] tabular-nums sm:text-2xl">
+                    <div class="rounded-xl border border-[#f3f1ec]/10 bg-[#141518] px-2.5 py-3 sm:px-4 sm:py-3.5">
+                      <dt class="whitespace-nowrap font-mono text-base font-semibold tracking-tight text-[#f3f1ec] tabular-nums sm:text-2xl">
                         {m.value}
                       </dt>
-                      <dd class="mt-1.5 text-[11px] leading-snug text-[#9a958c]">
+                      <dd class="mt-1 text-[10px] leading-snug text-[#9a958c] sm:mt-1.5 sm:text-[11px]">
                         {m.label}
                       </dd>
                     </div>

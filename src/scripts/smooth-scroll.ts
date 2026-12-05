@@ -15,6 +15,7 @@ export function initSmoothScroll() {
   lenis = new Lenis({
     lerp: 0.085,
     smoothWheel: true,
+    syncTouch: false,
     anchors: { offset: -72 },
   });
 

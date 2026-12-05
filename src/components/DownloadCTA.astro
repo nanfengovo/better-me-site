@@ -36,7 +36,7 @@ function formatSize(bytes?: number): string {
   id="download"
   aria-label={copy.download.heading}
   data-theme-band="dark"
-  class="sheet-cover relative z-30 overflow-hidden bg-[#0b0c0e] pt-10 pb-20 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.3)] sm:pt-14 sm:pb-28"
+  class="sheet-cover relative z-30 overflow-hidden bg-[#0b0c0e] pt-8 pb-16 text-[#f3f1ec] shadow-[0_-24px_60px_rgba(0,0,0,0.3)] sm:pt-14 sm:pb-28"
 >
   <div class="download-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
@@ -60,7 +60,7 @@ function formatSize(bytes?: number): string {
       </p>
     </div>
 
-    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid gap-3.5 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
       {copy.download.cards.map((card, i) => {
         const asset = releaseAssets.find((a) => ASSET_REGEX[card.id].test(a.name));
         const shaAsset = releaseAssets.find((a) => SHA_REGEX[card.id].test(a.name));
@@ -70,7 +70,7 @@ function formatSize(bytes?: number): string {
           <article
             data-download-card={card.id}
             data-optical-tilt
-            class="dl-card optical-rivets reveal flex flex-col justify-between rounded-2xl border border-[#f3f1ec]/11 bg-[#121316] p-6 transition-colors duration-200 hover:border-[#c2a278]/40"
+            class="dl-card optical-rivets reveal flex flex-col justify-between rounded-2xl border border-[#f3f1ec]/11 bg-[#121316] p-5 transition-colors duration-200 hover:border-[#c2a278]/40 sm:p-6"
             style={`--delay: ${i * 55}ms`}
           >
             <div>
