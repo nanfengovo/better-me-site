@@ -93,35 +93,27 @@ export function initScrollChoreography() {
       );
   }
 
-  // 3. Dual-Layer Lyric-Sweep Editorial Manifesto (#compare)
+  // 3. Dual-Layer Reading-Order Editorial Manifesto (#compare — never splits wrapped lines on mobile)
   const manifestoRoot = document.querySelector<HTMLElement>('[data-manifesto]');
-  const litLines = manifestoRoot
-    ? Array.from(manifestoRoot.querySelectorAll<HTMLElement>('[data-manifesto-lit]'))
+  const manifestoUnits = manifestoRoot
+    ? Array.from(manifestoRoot.querySelectorAll<HTMLElement>('[data-manifesto-unit]'))
     : [];
-  if (!prefersReduced && manifestoRoot && litLines.length > 0) {
-    const mTl = gsap.timeline({
+  if (!prefersReduced && manifestoRoot && manifestoUnits.length > 0) {
+    gsap.to(manifestoUnits, {
+      clipPath: 'inset(0 0% 0 0)',
+      ease: 'none',
+      duration: 0.32,
+      stagger: 0.08,
       scrollTrigger: {
         trigger: manifestoRoot,
         start: 'top 76%',
-        end: 'bottom 55%',
-        scrub: 0.42,
+        end: 'bottom 58%',
+        scrub: 0.35,
       },
     });
-    litLines.forEach((line, idx) => {
-      mTl.fromTo(
-        line,
-        { '--sweep': '0%' },
-        {
-          '--sweep': '125%',
-          ease: 'none',
-          duration: 1,
-        },
-        idx * 0.72
-      );
-    });
   } else {
-    litLines.forEach((line) => {
-      line.style.setProperty('--sweep', '125%');
+    manifestoUnits.forEach((unit) => {
+      unit.style.clipPath = 'inset(0 0% 0 0)';
     });
   }
 

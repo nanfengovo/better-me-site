@@ -38,6 +38,7 @@ function mountSingleGroundingDemo(root: HTMLElement) {
 
   const prefix1 = root.dataset.line1Prefix || '';
   const fakeNum = root.dataset.line1Fake || '30%';
+  const placeholderText = root.dataset.line1Placeholder || '待补证';
   const prefix2 = root.dataset.line2Prefix || '';
   const realNum = root.dataset.line2Real || '60%';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,7 +78,7 @@ function mountSingleGroundingDemo(root: HTMLElement) {
 
   const showFinalStatic = () => {
     line1El.textContent = prefix1;
-    fakeEl.textContent = '[X]%';
+    fakeEl.textContent = placeholderText;
     fakeEl.className = 'gd-num is-x';
     blockedEl.classList.add('is-visible');
     line2El.textContent = prefix2;
@@ -182,7 +183,7 @@ function mountSingleGroundingDemo(root: HTMLElement) {
       schedule(tick, 350);
     } else if (phase === 'strike') {
       phase = 'replaceX';
-      fakeEl.textContent = '[X]%';
+      fakeEl.textContent = placeholderText;
       fakeEl.className = 'gd-num is-x';
       blockedEl.classList.add('is-visible');
       pendingChip.classList.add('is-pulse');
