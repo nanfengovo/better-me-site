@@ -122,11 +122,14 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
             <Picture
               src={studioDark}
               formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              quality={86}
               widths={[760, 1200, 1440]}
               sizes="(max-width: 768px) 100vw, 1120px"
               alt={copy.hero.windowTitle}
               loading="eager"
               fetchpriority="high"
+              decoding="async"
               class="block h-auto w-full"
             />
 
@@ -139,10 +142,13 @@ const defaultMailto = `mailto:?subject=${encodeURIComponent(copy.hero.mobileEmai
               <Picture
                 src={studioLight}
                 formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                quality={86}
                 widths={[760, 1200, 1440]}
                 sizes="(max-width: 768px) 100vw, 1120px"
                 alt={`${copy.hero.windowTitle} (Light)`}
                 loading="eager"
+                decoding="async"
                 class="block h-full w-full object-cover object-top"
               />
             </div>

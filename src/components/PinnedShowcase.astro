@@ -120,10 +120,13 @@ const isZh = copy.lang === 'zh';
                     <Picture
                       src={atlasPanoramaImg}
                       formats={['avif', 'webp']}
+                      fallbackFormat="webp"
+                      quality={84}
                       widths={[640, 1024]}
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       class="block h-full w-full object-cover object-center"
                     />
                   </div>
@@ -139,10 +142,13 @@ const isZh = copy.lang === 'zh';
                     <Picture
                       src={mockInterviewImg}
                       formats={['avif', 'webp']}
+                      fallbackFormat="webp"
+                      quality={84}
                       widths={[640, 1024]}
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       class="block h-full w-full object-cover object-top"
                     />
                   </div>
@@ -174,10 +180,13 @@ const isZh = copy.lang === 'zh';
                     <Picture
                       src={shortcutsImg}
                       formats={['avif', 'webp']}
+                      fallbackFormat="webp"
+                      quality={84}
                       widths={[640, 1024]}
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       class="block h-full w-full object-cover object-top"
                     />
                   </div>

@@ -33,10 +33,13 @@ const ac = copy.atsCompare;
     <Picture
       src={atsVisual}
       formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      quality={84}
       widths={[560, 866]}
       sizes="(max-width: 1024px) 100vw, 760px"
       alt={ac.visualLabel}
       loading="lazy"
+      decoding="async"
       class="pointer-events-none block h-full w-full object-cover object-top"
     />
 
@@ -48,10 +51,13 @@ const ac = copy.atsCompare;
       <Picture
         src={atsParser}
         formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        quality={84}
         widths={[560, 866]}
         sizes="(max-width: 1024px) 100vw, 760px"
         alt={ac.parserLabel}
         loading="lazy"
+        decoding="async"
         class="block h-full w-full object-cover object-top"
       />
     </div>
